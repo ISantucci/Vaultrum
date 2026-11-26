@@ -53,6 +53,10 @@ Puzzle · Puzzle de palabras diario con feedback por letra: regla de colores con
 
 Puzzle · Puzzle de piezas que caen: aleatorizador por bolsa, gravedad por nivel, lock delay, rotación, DAS · EST-022 Mision Lote Juegos Web y Sigilo · En validación
 
+### [[13_Survivors_like|Survivors-like]]
+
+Acción · Survivors-like / bullet heaven: arena contra hordas con ataque automático y build por elecciones; el género completo (Vampire Survivors, Brotato, 20 Minutes Till Dawn, Halls of Torment, DRG: Survivor, HoloCure, Megabonk), los seis ejes de variante y la curva poder-contra-amenaza · EST-025 Mision Survivors-like · En validación
+
 ---
 
 ## Regla

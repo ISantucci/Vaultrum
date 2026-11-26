@@ -38,6 +38,7 @@ Todo el activo vive en la `00_Biblioteca`: una librería real y navegable, orden
 - **Sala de Ciencias aplicadas** (`00_Sala_ciencias_aplicadas`)
   - **Construcción** (`00_Indice_construccion`) — el *mecanismo*: cómo se construye técnicamente un juego. La Biblioteca no es una escuela de juegos: es una escuela de desarrollo de videojuegos.
   - **Medicina** (`00_Indice_medicina`) — el cuerpo humano que el juego anima, modela y riggea; primera rama, la morfología del movimiento.
+  - **Seguridad** (`00_Indice_seguridad`) — cómo se rompieron los sistemas y qué los frenó; defensivo, para quien construye y opera el sistema.
 - **Sala de Referencia** (`00_Sala_de_referencia`)
   - **Fuentes** (`00_Indice_fuentes`) — libros, papers y referencias externas: la materia prima.
   - **Documentación real** (`00_Indice_documentos`) — evidencia primaria de la industria: ficha + URL + licencia, nunca alojada.
@@ -86,6 +87,7 @@ La Escuela es el área con más riesgo de intoxicarse (estudia con libertad, pue
     Juegos/                (análisis por juego, por género)
     Construccion/          (cómo se construye: el estante que abrió ARQ-022)
     Medicina/              (el cuerpo que se anima: el estante que abrió ARQ-036)
+    Seguridad/             (cómo se rompen los sistemas y qué los frena: el estante que abrió ARQ-040)
     Fuentes/               (de dónde salió cada cosa)
     Documentos/            (fichas de papers y libros: referencia + URL, no copias)
   Agentes/                 (Bibliotecario, Investigador, Destilador, Validador)

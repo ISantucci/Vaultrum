@@ -1,6 +1,6 @@
 ## Sala de Ciencias aplicadas
 
-La sala del **mecanismo**: cómo funciona por dentro algo que el juego construye o imita. Se ordena como en una biblioteca real: la clase 6 de la Clasificación Decimal Universal, *Ciencias aplicadas*, pone juntas a la medicina (61) y a la ingeniería (62). Acá pasa lo mismo: la ingeniería del juego y el cuerpo que el juego anima.
+La sala del **mecanismo**: cómo funciona por dentro algo que el juego construye o imita. Se ordena como en una biblioteca real: la clase 6 de la Clasificación Decimal Universal, *Ciencias aplicadas*, pone juntas a la medicina (61) y a la ingeniería (62). Acá pasa lo mismo: la ingeniería del juego y el cuerpo que el juego anima. Y un tercer estante que no es del juego sino de quien lo construye y lo opera: cómo se rompen los sistemas y qué los frena.
 
 ---
 
@@ -19,6 +19,8 @@ Construcción   Programación, al escribir el SOL, el libro del mecanismo que el
 Medicina       Arte, cuando anima, riggea o modela una PERSONA (o un humanoide):
                el libro del movimiento o de la forma que se está haciendo. Un objeto,
                un efecto o una interfaz no abren este estante
+Seguridad      cualquier agente, antes de diseñar u operar algo que navega, guarda
+               llaves o actúa sin una persona delante: el tomo de lo que está haciendo
 ```
 
 ---
@@ -32,6 +34,10 @@ Cómo se construye técnicamente un juego: el paso fijo, la colisión, la matem�
 ### [[00_Indice_medicina|Medicina]]
 
 El cuerpo humano que el juego anima, modela y riggea: anatomía del movimiento, proporciones, masa y equilibrio, marcha, carrera, salto y la cadena cinética de los golpes y los lanzamientos.
+
+### [[00_Indice_seguridad|Seguridad]]
+
+Cómo se rompieron los sistemas a lo largo de la historia y qué los frenó, de los cifrados antiguos a los agentes de IA. Defensivo: explica el mecanismo y la defensa, no cómo repetir un ataque.
 
 ---
 

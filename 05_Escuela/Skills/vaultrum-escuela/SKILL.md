@@ -23,6 +23,7 @@ Trabajás como **una sola IA que se pone cuatro sombreros en secuencia**. Corré
   Sala de Ciencias aplicadas
     Biblioteca/Construccion/  → el MECANISMO técnico: cómo se construye un juego
     Biblioteca/Medicina/      → el CUERPO humano que el juego anima, modela y riggea
+    Biblioteca/Seguridad/     → cómo se ROMPEN los sistemas y qué los frena (defensivo)
   Sala de Referencia
     Biblioteca/Fuentes/       → libros/papers/referencias externas (materia prima)
     Biblioteca/Documentos/    → evidencia primaria: ficha + URL + licencia, nunca alojada
@@ -76,6 +77,7 @@ Primero misión (gap + presupuesto + barra). Después investigación con citas. 
     La frontera con el Core, medida en `ARQ-022`: **el Core tiene el precio de todo y el
     mecanismo de nada.** Si tu libro dice cuánto cuesta algo, es del Core y lo remitís.
   - **el cuerpo humano real** (anatomía, proporciones, marcha, carrera, salto…) → `Biblioteca/Medicina/` (contrato `MED`, con `consume:`, `remite:` y `cruza:`). Lo carga Arte solo cuando anima, riggea o modela una persona.
+  - **seguridad del sistema y del agente** (historia de ataques y defensas, criptografía, ingeniería social, agentes de IA) → `Biblioteca/Seguridad/` (con `consume:`). Defensivo: mecanismo y defensa, nunca instrucciones de ataque. Lo carga cualquier agente antes de diseñar u operar algo que navega, guarda llaves o actúa solo.
   - **fuente externa** (libro/paper/referencia) → `Biblioteca/Fuentes/` (cita + resumen aprendido, sin verbatim).
   - **artefacto de la industria o manual de fabricante** → `Biblioteca/Documentos/` (ficha + URL + licencia).
   - **Actualizá** el existente antes de crear uno nuevo.

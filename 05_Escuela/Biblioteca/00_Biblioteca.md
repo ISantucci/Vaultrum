@@ -32,7 +32,7 @@ Un dato calculado no puede derivar del original, porque no tiene copia. La Bibli
 La experiencia del jugador: lo transversal (Fundamentos) y lo de cada género (Juegos). La abren Producción y las áreas de diseño antes de cerrar el `GDS`.
 
 ### [[00_Sala_ciencias_aplicadas|Sala de Ciencias aplicadas]]
-El mecanismo: cómo se construye un juego (Construcción) y cómo es y se mueve el cuerpo humano que el juego anima (Medicina). La abren los agentes que operan herramientas, solo cuando la tarea lo pide.
+El mecanismo: cómo se construye un juego (Construcción), cómo es y se mueve el cuerpo humano que el juego anima (Medicina) y cómo se rompen y se defienden los sistemas (Seguridad). La abren los agentes que operan herramientas, solo cuando la tarea lo pide.
 
 ### [[00_Sala_de_referencia|Sala de Referencia]]
 La materia prima: fuentes externas catalogadas (Fuentes) y evidencia primaria de la industria (Documentación real). Se consulta en sala: la usa la Escuela, no la producción.

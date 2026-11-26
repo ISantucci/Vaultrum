@@ -14,6 +14,7 @@ import os, re, sys, collections
 
 ESTANTES = [('Fundamentos', 'Fundamentos'), ('Juegos', 'Juegos'),
             ('Construccion', 'Construcción'), ('Medicina', 'Medicina'),
+            ('Seguridad', 'Seguridad'),
             ('Fuentes', 'Fuentes'), ('Documentos', 'Documentación real')]
 BASE = '05_Escuela/Biblioteca'
 VOCABULARIO = ['En estudio', 'En destilación', 'En validación', 'En la Biblioteca', 'A actualizar',
