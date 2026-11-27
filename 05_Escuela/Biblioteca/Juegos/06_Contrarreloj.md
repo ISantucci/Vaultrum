@@ -2,7 +2,8 @@
 tipo: juego
 genero: Arcade
 subtipo: Contrarreloj — el reloj como rival (cuenta regresiva, time trial, duración fija)
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · lectura independiente que firma (2026-11-27) · aprobado por el owner (2026-11-27)
 mision: EST-019_Mision_Endless_runner_y_contrarreloj
 cruza: 05_Endless_runner, 02_Plataformero_2D, 06_Dificultad_y_curva, 12_Pacing_y_estructura, 14_UI_HUD_y_menus, 15_Muerte_reintento_y_checkpoints, 16_Audio_como_gameplay, 01_Bucle_de_simulacion
 ---
@@ -66,7 +67,7 @@ El reloj es la forma más directa de subir la activación del jugador, y la acti
 
 - **Yerkes–Dodson.** El rendimiento sube con la activación hasta un punto y después cae. En tareas simples o bien aprendidas el punto óptimo está alto; en tareas nuevas o complejas, en una activación moderada. Es una correlación con críticas —flow y la teoría de la reversión la discuten—, no una ley causal.
 - **Yıldırım (2015).** 106 estudiantes jugaron dos minutos de un shooter en tercera persona, con y sin cuenta regresiva. La presión de tiempo **solo** subió el flow; no cambió el disfrute, el rendimiento, la competencia percibida ni la motivación. Los que no llegaron a tiempo reportaron *más* flow. La autora concluye que hay un límite óptimo. Evidencia débil: tesis de maestría, un solo juego. `58_Time_Pressure_Yildirim`
-- **North y Hargreaves (1999).** En un juego de manejo, una música más activadora —sumada a una tarea secundaria— hizo los tiempos de vuelta *más lentos*. La señal de urgencia compite por los mismos recursos que la tarea.
+- **North y Hargreaves (1999).** En un juego de manejo, una música más activadora, como también una tarea secundaria de cuenta hacia atrás, hizo los tiempos de vuelta *más lentos*. La señal de urgencia compite por los mismos recursos que la tarea.
 
 **La relación que queda: la presión se dosifica según cuánto domina el jugador la tarea.** Reloj holgado, o ninguno, mientras aprende el espacio; reloj ajustado cuando ya lo domina. B lo resuelve por estructura: la primera pasada es para pasar, la medalla viene después. A lo resuelve con el presupuesto: holgado en el primer tramo. *Destilación propia*, cruzada con `06_Dificultad_y_curva` (presentar → consolidar → combinar → examinar): **el reloj es una forma de examen.**
 
@@ -77,12 +78,12 @@ El reloj es la forma más directa de subir la activación del jugador, y la acti
 | # | Table-stake | Por qué es obligatorio |
 |---|-------------|------------------------|
 | 1 | **El reloj cuenta tiempo de simulación, no reloj de pared** | Igual a cualquier FPS, se detiene con la pausa y se puede reproducir. Un reloj de pared hace que el récord dependa de la máquina. Trackmania corre su física determinista a 100 Hz y valida un replay re-simulándolo entero. `01_Bucle_de_simulacion`, `65_Fix_Your_Timestep` |
-| 2 | **Regla de inicio y fin declarada antes de que exista el primer récord** | Qué cuenta y qué no —cargas, cinemáticas, muertes, menús— es una decisión de diseño, y cambiarla después invalida lo guardado: Celeste la cambió en la v1.2.1.0 y tuvo que borrar los tiempos de speedrun. Arranca con el primer input o al cruzar la largada, nunca al cargar; termina en un evento inequívoco. `34_Celeste` (changelog), `69_LiveSplit_core` |
+| 2 | **Regla de inicio y fin declarada antes de que exista el primer récord** | Qué cuenta y qué no —cargas, cinemáticas, muertes, menús— es una decisión de diseño, y cambiarla después invalida lo guardado: Celeste la cambió en la v1.2.1.0 y tuvo que borrar los tiempos de speedrun. (B) Arranca con el primer input o al cruzar la largada; (A, C) arranca cuando el jugador recibe el control; nunca al cargar; termina en un evento inequívoco. `34_Celeste` (changelog), `69_LiveSplit_core` |
 | 3 | **La pausa congela el reloj y no regala tiempo** | Si pausar sirve para pensar o reposicionarse, la pausa se vuelve técnica. Celeste agregó un buffer de 0.1 s al despausar |
 | 4 | **Reloj legible de un vistazo:** posición fija, dígitos de ancho fijo, precisión según el subtipo | Se lee en la periferia mientras se juega. A: segundos o unidades. B: la precisión que el paso de simulación sostenga (ver *El reloj* en el baseline). Un número que cambia de ancho tiembla. Celeste agrandó los milisegundos de su reloj. `14_UI_HUD_y_menus` |
 | 5 | **(A, C) Aviso de urgencia en un umbral** | Super Mario Bros.: a 100 unidades suena un aviso y la música se acelera. Sin aviso, el cero llega como sorpresa y se lee injusto. Va por el bus de advertencia de `16_Audio_como_gameplay` |
 | 6 | **(A) La recarga es un evento visible** | Out Run da tiempo extra en cada checkpoint; mostrarlo como "+N" junto al reloj, como evento, es la recompensa del tramo. *Destilación propia sobre Out Run* |
-| 7 | **(A, C) El sobrante vale** | Super Mario Bros. convierte el tiempo que sobra en puntos; Super Monkey Ball da puntos por segundo sobrante y duplica si se termina en menos de la mitad. Sin conversión el reloj solo castiga; con ella, también premia el margen |
+| 7 | **(A) El sobrante vale** | Super Mario Bros. convierte el tiempo que sobra en puntos; Super Monkey Ball da puntos por segundo sobrante y duplica, según lo que se recuerda del juego y no se pudo confirmar en fuente pública, si se termina en menos de la mitad. Sin conversión el reloj solo castiga; con ella, también premia el margen |
 | 8 | **(B) Una referencia contra la cual correr** | Mejor tiempo propio, ghost o medalla. Sin referencia, un tiempo es un número sin significado. Trackmania, Neon White |
 | 9 | **(B) Delta en cada checkpoint, con signo además de color** | Dice *dónde* se gana o se pierde, no solo cuánto. LiveSplit usa cuatro estados —adelante y ganando, adelante y perdiendo, atrás y recuperando, atrás y perdiendo— más dorado para el mejor segmento. Signo y texto, nunca solo color. `69_LiveSplit_core` |
 | 10 | **(B) Reinicio instantáneo desde cualquier punto, en una tecla** | El intento es la unidad: un reinicio con menú multiplica el tiempo sin jugar. Acá ≤ 1 s, más estricto que el ≤ 1.5 s de `15_Muerte_reintento_y_checkpoints`, porque el intento entero dura segundos. *Destilación propia* |
@@ -180,8 +181,8 @@ EL RELOJ
 
 LA PRESIÓN (A, C)
 [ ] Me avisa una vez cuando queda poco, y lo escucho sin mirarlo
-[ ] Cuando recargo tiempo, lo veo
-[ ] Lo que sobra me da algo
+[ ] (A) Cuando recargo tiempo, lo veo
+[ ] (A) Lo que sobra me da algo
 [ ] Al terminar el tiempo, veo el cierre de mi jugada, no un corte
 
 LA MARCA (B)
@@ -206,7 +207,7 @@ LA MARCA (B)
 - **El macroreloj (D) queda afuera.** Majora's Mask, Dead Rising o Minit usan el tiempo como estructura narrativa y de planificación, con otras reglas —qué se conserva al reiniciar, horarios de los NPC, guardado—. Misión de profundización.
 - **Las carreras contra rivales** —otros autos, otros jugadores en simultáneo— no están cubiertas: ahí el rival no es el reloj.
 - **El leaderboard en línea y el antitrampa** son infraestructura, no experiencia: fuera de este libro.
-- **No verificado y declarado:** la fórmula por defecto de medallas de Trackmania, los 60 s por nivel de Super Monkey Ball, los ghosts del staff de Mario Kart, el time attack de Sonic y el reinicio instantáneo de Neon White. Ninguna table-stake se apoya en ellos.
+- **No verificado y declarado:** la fórmula por defecto de medallas de Trackmania, los 60 s por nivel de Super Monkey Ball, el doble bonus de Super Monkey Ball por terminar en menos de la mitad y el reinicio instantáneo de Neon White. Ninguna table-stake se apoya en ellos.
 - La evidencia sobre presión de tiempo es **chica**: una tesis de maestría con un solo juego y un estudio de 1999. Alcanza para pedir dosificación, no para fijar umbrales.
 - **Ninguna table-stake se validó contra un contrarreloj jugado.** El primer proyecto que lo use es la validación; si su `VE` encuentra un faltante, el libro se actualiza.
 

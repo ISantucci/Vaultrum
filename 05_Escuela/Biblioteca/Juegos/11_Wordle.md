@@ -2,7 +2,8 @@
 tipo: juego
 genero: Puzzle
 subtipo: Puzzle de palabras diario con feedback por letra (un intento por día, el mismo puzzle para todos)
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · lectura independiente que firma (2026-11-27) · aprobado por el owner (2026-11-27)
 mision: EST-022_Mision_Lote_Juegos_Web_y_Sigilo
 cruza: 01_Loop_de_experiencia, 02_Game_feel, 03_Definicion_de_terminado, 06_Dificultad_y_curva, 08_Progresion_y_recompensa, 09_Onboarding_y_tutorial, 10_Input_y_respuesta, 12_Pacing_y_estructura, 14_UI_HUD_y_menus, 15_Muerte_reintento_y_checkpoints
 ---
@@ -86,7 +87,7 @@ LOOP DE SESIÓN  (1 por día)     jugar → compartir la grilla → volver maña
 
 ## La regla de colores con letras repetidas
 
-Es el punto donde más implementaciones fallan. Las dos reglas, según el análisis consultado: **(1)** un verde le gana a un amarillo; **(2)** cada letra marcada como presente (verde o amarilla) tiene que corresponder a **una copia distinta** de esa letra en la respuesta. `wordle-boss, Algorithm Overview`
+Es un punto donde la implementación ingenua falla (destilación propia). Las dos reglas, según el análisis consultado: **(1)** un verde le gana a un amarillo; **(2)** cada letra marcada como presente (verde o amarilla) tiene que corresponder a **una copia distinta** de esa letra en la respuesta. `wordle-boss, Algorithm Overview`
 
 **Algoritmo de dos pasadas** (la forma estándar que cumple las dos reglas):
 
@@ -128,7 +129,7 @@ Curaduría posterior: el NYT sacó palabras consideradas ofensivas o inoportunas
 
 ## El puzzle del día, igual para todos
 
-**Sin servidor, el puzzle se deriva del día.** El Wordle original corría entero en JavaScript del lado del cliente (Wikipedia; un análisis de ingeniería inversa no encontró pedidos de red al adivinar o ganar). `Medium, re-hacking Wordle` La forma, según las dos fuentes que la describen: una **fecha de origen fija** (19 de junio de 2021) y la fecha de hoy dan un **número de día**, y ese número indexa la lista de respuestas. Cómo se calcula el índice exacto (módulo, orden) **no lo describe ninguna fuente leída**: es destilación propia que sirva `índice = días desde el origen, con el módulo del largo de la lista`.
+**Sin servidor, el puzzle se deriva del día.** El Wordle original corría entero en JavaScript del lado del cliente (Wikipedia; un análisis de ingeniería inversa no encontró pedidos de red al adivinar o ganar). `Medium, re-hacking Wordle` La forma, según las dos fuentes que la describen: una **fecha de origen fija** (19 de junio de 2021) y la fecha de hoy dan un **número de día**, y ese número indexa la lista de respuestas. Cómo se calcula el índice exacto (módulo, orden) **no lo describe ninguna fuente leída**: es destilación propia, a modo de propuesta: `índice = días desde el origen, con el módulo del largo de la lista`.
 
 ```txt
 número de día = días enteros entre la fecha de origen y hoy      (el mismo para todos los que comparten fecha)
@@ -239,7 +240,7 @@ DÍA Y ESTADO
 [ ] Si cierro y vuelvo, mi partida de hoy está como la dejé
 [ ] Una vez terminada, veo cuándo hay otro puzzle y no puedo repetir hoy
 [ ] Si el almacenamiento falla, el juego se puede jugar y avisa que no guarda
-[ ] La racha se corta por días no jugados, no por horas
+[ ] La racha se corta por días no jugados (comparando números de día, no horas) y por partida perdida (decisión propia)
 
 COMPARTIR Y ACCESIBILIDAD
 [ ] La grilla copiada no contiene la palabra ni letras, y lleva el número de día
@@ -250,7 +251,7 @@ COMPARTIR Y ACCESIBILIDAD
 FEEL
 [ ] El revelado es letra por letra, y no puedo tipear encima
 [ ] Tipear una letra responde en el cuadro en que la aprieto
-[ ] Ganar, perder y fin del día se sienten distintos
+[ ] Ganar, perder y fin del día tienen cada uno su propia animación o mensaje, distinto de los otros dos
 ```
 
 Un Wordle que revela colores pero falla el caso de letras repetidas o el estado tras recargar no está terminado: es la demo técnica que obliga a gastar prompts en trabajo remedial.
@@ -276,7 +277,7 @@ Un Wordle que revela colores pero falla el caso de letras repetidas o el estado 
 - **No verificado:** el cálculo exacto del índice diario del original (solo se leyó que usa una fecha de origen); si el original usaba la hora local del jugador (el libro lo toma como decisión propia); el formato "X/6" al perder; el reparto de colores exacto de cada cuadrado en cada modo; la cifra de 12.972 (viene de una nota que cita la lista, no de una lista que yo haya abierto); los tamaños de listas **en español** y las reglas, la cantidad de intentos y las listas de Quordle.
 - **Las cifras de Wikipedia y AP no coinciden** en el tamaño de la lista filtrada (≈2.000 / ≈2.500, y ≈13.000 contra ≈12.000 de partida) ni en el de respuestas (2.309 / 2.315 − 7): se citan ambas.
 - **No se leyó el video ni el texto de 3Blue1Brown**: la página consultada no traía el contenido y el análisis de información se apoya en dos notas que lo reseñan o lo replican con otra lista. Los bits de este libro son aritmética propia; la cifra de 6,21 bits es de otra lista.
-- **No cubierto:** estrategia óptima de resolución (solvers), generación de listas en español, anti-trampa, y la historia de ingresos o de usuarios más allá de los números citados.
+- **No cubierto:** estrategia óptima de resolución (solvers); y el baseline no aplica tal cual a ilimitado/práctica, multijugador ni varios tableros (ver Variantes), generación de listas en español, anti-trampa, y la historia de ingresos o de usuarios más allá de los números citados.
 - **Ninguna table-stake se validó con jugadores ni con un clon propio.** El primer Wordle que pase por la cadena es la validación: si su `VE` encuentra un faltante, el libro se actualiza.
 
 ---

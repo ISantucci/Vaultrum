@@ -2,7 +2,8 @@
 tipo: juego
 genero: Puzzle
 subtipo: Puzzle de piezas que caen sobre una matriz (líneas completas, ritmo creciente)
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · lectura independiente que firma (2026-11-27) · aprobado por el owner (2026-11-27)
 mision: EST-022_Mision_Lote_Juegos_Web_y_Sigilo
 cruza: 02_Game_feel, 03_Definicion_de_terminado, 06_Dificultad_y_curva, 08_Progresion_y_recompensa, 10_Input_y_respuesta, 14_UI_HUD_y_menus, 15_Muerte_reintento_y_checkpoints, 16_Audio_como_gameplay, 01_Bucle_de_simulacion, 02_Colision_y_consulta_espacial, 05_Endless_runner
 ---
@@ -72,7 +73,7 @@ Lo que un Tetris **no puede no tener** para estar terminado.
 | 5 | **Rotar, mover y soltar responden en el cuadro en que se aprieta** | El jugador ubica a decenas de movimientos por partida; un cuadro de retraso a gravedad alta es una pieza mal puesta. `10_Input_y_respuesta` |
 | 6 | **Autorepetición del movimiento lateral (DAS/ARR)** | Cruzar el tablero sin tocar diez veces la tecla; sin ella el ancho del tablero cuesta más que cualquier decisión. Ver el capítulo |
 | 7 | **Rotación con patadas (wall kicks) o una regla clara de qué pasa si no entra** | Sin ella, una pieza pegada a la pared o al piso simplemente no gira (Tetris Wiki, *SRS*) y el jugador pierde piezas por un detalle de colisión, no de decisión |
-| 8 | **Preview de la siguiente pieza** | Planificar un movimiento adelante es lo que convierte el juego en puzzle y no en reflejo. La Guideline lo muestra con la próxima arriba; muestra hasta seis en algunos juegos |
+| 8 | **Preview de las siguientes piezas (al menos tres)** | Planificar un movimiento adelante es lo que convierte el juego en puzzle y no en reflejo. La Guideline lo muestra con la próxima arriba; muestra hasta seis en algunos juegos |
 | 9 | **Ghost piece (sombra de aterrizaje)** | Reduce errores de ubicación, sobre todo a quien suelta rápido (Tetris Wiki, *Ghost piece*). La Hard Drop wiki la lista como regla indispensable de la Guideline; la Tetris Wiki la presenta como ayuda que a veces se puede desactivar |
 | 10 | **Hard drop (suelta instantánea) y soft drop (caída acelerada)** | El jugador decide su propio ritmo cuando ya resolvió la pieza; sin ellos espera la gravedad |
 | 11 | **Fin de partida legible y reintento en una tecla** | Un tablero lleno no tiene por qué mostrar quién lo mató: el game over tiene que decir "no entró la pieza" y dejar volver rápido. `15_Muerte_reintento_y_checkpoints` |
@@ -153,7 +154,7 @@ move reset      cualquier movimiento o giro, tope de 15       tiempo para ajusta
 step reset      solo bajar una fila                           casi no deja ajustar
 ```
 
-Tope de 15 y modo de reseteo: de la página de la Guideline de la Tetris Wiki (los demás wikis consultados no dan el 15; ver Límites). **Relación:** el delay compra tiempo de ajuste; el tope de reseteos impide que ese tiempo se estire sin fin. Equivalencias propias: 0.5 s = 30 cuadros a 60 Hz. Más corto aprieta (TGM2 usa hasta 15 cuadros en su modo de más presión y TGM3 baja a 8, Tetris Wiki y Hard Drop wiki, *Lock delay*). Un juego propio que no tiene lock delay **debe** tenerlo si tiene gravedad alta; si no, es el NES con gravedad lenta.
+Tope de 15 y modo de reseteo: de la página de la Guideline de la Tetris Wiki (los demás wikis consultados no dan el 15; ver Límites). **Relación:** el delay compra tiempo de ajuste; el tope de reseteos impide que ese tiempo se estire sin fin. Equivalencias propias: 0.5 s = 30 cuadros a 60 Hz. Más corto aprieta (TGM2 baja a 15 cuadros en su modo de más presión y TGM3 baja a 8, Tetris Wiki y Hard Drop wiki, *Lock delay*). Un juego propio que no tiene lock delay **debe** tenerlo si tiene gravedad alta; si no, queda como el NES a nivel 29: la pieza cae una fila por cuadro y no hay margen para moverla.
 
 ---
 
@@ -167,7 +168,7 @@ Además, el estado de aparición de J, L, S, T y Z "flota" sobre su caja, y por 
 
 ## Hold, ghost piece y preview
 
-- **Hold:** guarda la pieza activa; si ya había una, se intercambian y la que volvió aparece arriba. No se puede usar otra vez hasta que la pieza trabe (Hard Drop wiki, *Hold piece*; Tetris Wiki, *Guideline*). Nació en *The New Tetris* para facilitar el modo cuadrados, y es controvertido: algunos lo consideran demasiado fácil (Hard Drop wiki). Reescribe la estrategia: convierte la pieza equivocada en una pieza para después.
+- **Hold:** guarda la pieza activa; si ya había una, se intercambian y la que volvió aparece arriba. No se puede usar otra vez hasta que la pieza trabe (Hard Drop wiki, *Hold piece*; Tetris Wiki, *Guideline*). Aparece en los Tetris nuevos «a partir de *The New Tetris*» (Hard Drop wiki); el motivo original y su fama de ventaja no se leyeron en la fuente (Hard Drop wiki). Reescribe la estrategia: convierte la pieza equivocada en una pieza para después.
 - **Ghost piece:** dibuja dónde aterrizaría la pieza. No afecta a la jugabilidad y puede apagarse (Tetris Wiki). Se recomienda que la pieza activa se dibuje por encima.
 - **Preview:** la Guideline muestra las próximas con la más cercana arriba y recomienda al menos tres; la cantidad exacta es decisión de cada juego (Hard Drop wiki, que marca "recomendado, no obligatorio"). **Relación:** cuantas más piezas se ven, más se planifica y menos pesa el azar; con una sola, el juego es casi reflejo.
 
@@ -269,7 +270,7 @@ CONTROL
 [ ] Veo al menos las próximas tres piezas
 
 RITMO Y PARTIDA
-[ ] El nivel 1 se puede jugar sin apuro; el 10 aprieta; el tope no es imposible de jugar
+[ ] El nivel 1 baja una fila por segundo; el 10 a 0.064 s por fila; en el tope (nivel 15, ≈ 2.4 G) la pieza todavía se puede mover porque el lock delay de 0.5 s funciona
 [ ] La pieza no traba al instante al tocar: da tiempo de corregir, y ese tiempo no se estira para siempre
 [ ] Veo puntaje, nivel y líneas, y el nivel sube cuando debe
 [ ] Cuatro líneas de una vez se sienten distinto, suenan distinto y puntúan más que cuatro de a una
@@ -309,7 +310,7 @@ Un Tetris que se mueve y limpia líneas pero no tilda **Control** y **Ritmo y pa
 - **No cubiertos:** T-spins en detalle, la tabla completa de patadas del SRS, estrategia competitiva (aperturas, finesse), el punto de vista de un diseño de entry delay, la economía de un versus. El juego de ritmo-musical de *Tetris Effect* se citó como referencia, no se destiló.
 - El "efecto Tetris" (Stickgold) se cita como contexto y no como regla de diseño; su relación con el diseño es del autor de este libro, y los números son los de la nota de prensa.
 - **Fecha de origen (1984 o 1985):** la ficha de Pajitnov en Wikipedia da el 6 de junio de 1985 como cierre de la primera versión; la página *Tetris* de Wikipedia recoge que las fuentes varían (junio de 1984; primavera de 1985 según un documental de la BBC; 1985 según una entrevista de 1993; 1984 según un recuerdo de Pajitnov reportado en 2024) y no la resuelve. Este libro no la resuelve tampoco: ningún número de diseño depende de ella.
-- **Nada se validó con jugadores ni con un Tetris propio.** Las fuentes dicen qué hace cada juego, no cuánto tiempo de reacción tiene una persona.
+- **Nada se validó con jugadores ni con un Tetris propio.** Las fuentes dicen qué hace cada juego, no cuánto tiempo de reacción tiene una persona. **No aplica** este baseline a un rompecabezas de piezas sin gravedad (ver *Loop de experiencia*) ni, sin pasar antes por *Variantes*, al NES clásico, a Sprint/Ultra o al versus.
 
 ---
 
@@ -325,7 +326,7 @@ Todas consultadas el 2026-10-13.
 - Tetris Wiki, *Scoring* — https://tetris.wiki/Scoring (puntaje Guideline y NES)
 - Tetris Wiki, *Top out*, *Garbage*, *Ghost piece*, *Hard drop*, *Line clear*, *Lock delay*, *Drop*, *DAS* — https://tetris.wiki/ (misma wiki, una página por tema)
 - Hard Drop wiki, *Tetris Guideline*, *Hold piece*, *DAS*, *Lock delay* — https://harddrop.com/wiki/Tetris_Guideline (y las otras tres bajo la misma ruta)
-- Tetris Concept, *Randomizer Theory* (foro, 2007) — https://tetrisconcept.net/threads/randomizer-theory.512/ (sequía máxima 12 con bolsa, historial de TGM, efecto del hold)
+- Tetris Concept, *Randomizer Theory* (foro, 2007) — https://tetrisconcept.net/threads/randomizer-theory.512/ (hueco de 13 imposible para la I, o sea sequía máxima 12; historial de TGM; efecto del hold)
 - Gamertag Mythras, *Tetris Randomizers Explained* — https://gamertagmythras.com/blog/tetris/tetris-randomizers-explained (comparativa NES / bolsa / TGM; cifras sin recalcular)
 - Stickgold et al. (2000), nota de prensa en ScienceDaily — https://sciencedaily.com/releases/2000/10/001013073843.htm (efecto Tetris: 27 participantes, 17 con sueños de piezas)
 - Wikipedia, *Alexey Pajitnov* — https://en.wikipedia.org/wiki/Alexey_Pajitnov (primera versión terminada el 6 de junio de 1985, Electronika 60, pentominós, sin niveles ni puntaje)

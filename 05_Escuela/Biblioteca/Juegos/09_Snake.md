@@ -2,7 +2,8 @@
 tipo: juego
 genero: Arcade
 subtipo: Snake de grilla (un jugador, crecimiento por comida, muerte por choque)
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · lectura independiente que firma (2026-11-27) · aprobado por el owner (2026-11-27)
 mision: EST-022_Mision_Lote_Juegos_Web_y_Sigilo
 cruza: 02_Game_feel, 03_Definicion_de_terminado, 06_Dificultad_y_curva, 09_Onboarding_y_tutorial, 10_Input_y_respuesta, 14_UI_HUD_y_menus, 15_Muerte_reintento_y_checkpoints, 16_Audio_como_gameplay, 01_Bucle_de_simulacion, 05_Endless_runner, 01_Pong
 ---
@@ -135,7 +136,7 @@ La victoria se evalúa **justo después de crecer**, no en el tick siguiente: si
 
 **Alcanzable.** Si la comida cae en una celda que el cuerpo dejó cerrada, se vuelve a sortear; con obstáculos, la conectividad se verifica al generar (ver *Variantes*).
 
-**Ganable.** O'Hagan demuestra que una grilla con un lado par tiene un ciclo hamiltoniano (un recorrido que pasa por todas las celdas y vuelve): recorrerlo en bucle da el puntaje perfecto. En grillas impares por impar no existe; hay un ciclo de largo `celdas − 1` y el perfecto exige pisar la celda salteada. **Tablero de victoria con un lado par**; en impar×impar, O'Hagan advierte evitar comidas en celdas que vuelvan la partida injugable. En su estudio (N = 18, movimiento por turnos), el 6×6 par dio el puntaje máximo en 47.8% de las partidas, contra 35.6% del 5×5 y 3.33% del 7×7.
+**Ganable.** O'Hagan recoge, citando a Diestel et al., que una grilla con un lado par tiene un ciclo hamiltoniano (un recorrido que pasa por todas las celdas y vuelve): recorrerlo en bucle da el puntaje perfecto. En grillas impares por impar no existe; hay un ciclo de largo `celdas − 1` y el perfecto exige pisar la celda salteada. **Tablero de victoria con un lado par**; en impar×impar, O'Hagan advierte evitar comidas en celdas que vuelvan la partida injugable. En su estudio (N = 18, movimiento por turnos), el 6×6 par dio el puntaje máximo en 47.8% de las partidas, contra 35.6% del 5×5 y 3.33% del 7×7.
 
 ---
 ## Muros y wrap-around
@@ -152,7 +153,7 @@ La diferencia no es cosmética: **con muros, la grilla efectiva es menor** (el b
 ## Choque, desgaste y muerte
 **Regla de la cola.** Moverse a la celda que ocupa la cola **es legal si ese tick la cola se libera** (no hay crecimiento pendiente); es un choque si la serpiente está creciendo. Destilación propia: sin esta regla, una serpiente en círculo de 2×2 muere sin motivo visible.
 
-**Gracia (baseline).** Si el próximo paso es contra el muro (no contra el cuerpo: eso es el castigo del género, y es lo que deja sin gracia al wrap-around) y la gracia no se usó en ese tramo, el juego **no avanza ese tick**, deja entrar un input y reevalúa; si el paso sigue siendo letal en el tick siguiente, muere. Armanto la describe como una demora de pocos milisegundos (sin valor publicado); la de ≤ 1 tick es nuestra versión en pasos, *a calibrar en playtest*.
+**Gracia (baseline).** Si el próximo paso es contra el muro (no contra el cuerpo: eso es el castigo del género, y es lo que deja sin gracia al wrap-around) y la gracia no se usó en esa aproximación, el juego **no avanza ese tick**, deja entrar un input y reevalúa; si el paso sigue siendo letal en el tick siguiente, muere. Armanto la describe como una demora de pocos milisegundos (sin valor publicado); la de ≤ 1 tick es nuestra versión en pasos, *a calibrar en playtest*.
 
 **Al morir:**
 
@@ -183,7 +184,7 @@ largo   libres   densidad   tiempo de memoria (tick 150 ms)
 
 **Dos efectos distintos:** (1) a más densidad, menos libres, y cada giro tiene menos destinos seguros; (2) a más largo, un tramo recorrido tarda más en volver a estar libre, y el jugador tiene que **planificar con la forma del cuerpo en el futuro**. La velocidad, con el largo, no suma: se multiplica, porque a igual largo un tick menor es el mismo cuerpo en menos tiempo real.
 
-**Tamaño de la grilla.** Más celdas con el mismo tick: más tiempo de cruce (ancho × tick) y más comidas hasta llenar: la partida es más larga, no más difícil por turno. Menos celdas: el tablero se llena antes y las decisiones se vuelven espaciales antes. En O'Hagan, con movimiento automático el 5×5 fue el más difícil para 13 de 18 y nadie llegó al máximo en ninguna grilla; por turnos, la 7×7 puntuó 56.1% del máximo contra 81.7% de la 5×5 (en automático, 19.8% contra 24.7%), y la urgencia percibida fue, en promedio entre tamaños, 5.39 (automático) contra 2.15. **Se lee: el tick pesa más en la experiencia que el tamaño.** Vale para lados de 5 a 7 y 18 participantes; no se extrapola a 20×20.
+**Tamaño de la grilla.** Más celdas con el mismo tick: más tiempo de cruce (ancho × tick) y más comidas hasta llenar: la partida es más larga, no más difícil por turno. Menos celdas: el tablero se llena antes y las decisiones se vuelven espaciales antes. En O'Hagan, con movimiento automático el 5×5 fue el más difícil para 13 de 18 y nadie llegó al máximo en ninguna grilla; por turnos, la 7×7 puntuó 56.1% del máximo contra 81.7% de la 5×5 (en automático, 19.8% contra 24.7%), y la urgencia percibida fue, en promedio entre tamaños, 5.39 (automático) contra 2.15. **Se lee: que el movimiento sea automático (presión de tiempo) pesa más en la experiencia que el tamaño; el estudio no varió la duración del tick.** Vale para lados de 5 a 7 y 18 participantes; no se extrapola a 20×20.
 
 **Consecuencia de diseño:** si la dificultad crece sola con la densidad, **el tick constante es una curva legítima**: el tick no hace falta como rampa. La rampa de velocidad es una variante, no el baseline.
 
@@ -197,11 +198,11 @@ Punto de partida, no dogma; todo **destilación propia, a calibrar en playtest**
 | Largo inicial `L0` | ≥ 3 (se lee como serpiente); en desgaste, `L0 > d` | 3 → 397 libres | derivado |
 | Dirección inicial | cuerpo detrás de la cabeza | derecha, quieta hasta el primer input | — |
 | Crecimiento por comida | — | +1 celda | O'Hagan: "usualmente +1" en su implementación (Nokia: no verificado) |
-| Tick, niveles | cruce = ancho × tick | 200 / 150 / 100 ms ⇒ cruce 4.0 / 3.0 / 2.0 s | referencia: Nokia ofrecía niveles. 100 ms es nivel experto: bajo el piso de 110 ms si la reacción es 331 ms |
+| Tick, niveles | cruce = ancho × tick | 200 / 150 / 100 ms (por defecto 150) ⇒ cruce 4.0 / 3.0 / 2.0 s | referencia: Nokia ofrecía niveles. 100 ms es nivel experto: bajo el piso de 110 ms si la reacción es 331 ms |
 | Tick, piso | `≥ reacción / k` | 85 ms (3 × 85 = 255 ms ≥ 250) | reacción de diseño 0.25 s, supuesto del bot de `05_Endless_runner` (no de Shelton y Kumar) |
 | Tick durante la partida | constante | no cambia con la comida | la dificultad la pone la densidad |
 | Cola de input | corta, 1 por tick, validada contra la última | 2 | ver *Cola de input* |
-| Gracia al borde | ≤ 1 tick, una vez por tramo | 1 tick | Armanto: pocos ms, valor no publicado |
+| Gracia al borde | ≤ 1 tick, una vez por aproximación al muro (se recarga al girar o al comer) | 1 tick | Armanto: pocos ms, valor no publicado |
 | Regla de la cola | libre si la cola se mueve ese tick | sí | — |
 | Comida | sorteo entre libres, una a la vez, alcanzable | 1 | O'Hagan (procedimiento típico) |
 | Victoria | 0 libres | `largo = 400` | — |
@@ -226,7 +227,7 @@ Una variante no le agrega una fila al baseline: **lo pone entero bajo sospecha**
 | **Modo sin muerte** | Muerte, game over, reintento, puntaje, la meta | Sin game over, **la meta cambia**: llenar el tablero, no sobrevivir. El choque deja el tick sin avanzar; si no hay paso legal, se recorta cola (misma regla anti-traba). El récord pasa a ser el tiempo en llenar |
 | **Multijugador tipo Blockade / Tron** | Casi todo | Dos cabezas. Blockade (Gremlin, 1976; diseño de Lane Hauck, programación de Hauck y Ago Kiss): dos jugadores, cada flecha deja una estela sólida; chocar contra cualquier pared, de uno u otro o el borde, da un punto al rival; la partida termina tras un número de choques por jugador que fija el operador, de 3 a 6 (Wikipedia). **No hay comida**: se asume que la estela crece por tick (Wikipedia solo dice que es un muro continuo; no verificado). Libres bajan 2 por tick ⇒ ronda de ≤ `(total − L1 − L2) / 2` ticks: con 400 celdas y L = 3 cada uno, ≤ 197 ticks = **≤ 29.6 s a 150 ms**. Ya no valen: comida, victoria por llenado, regla de la cola (la estela no se libera), puntaje por comida. Hay que resolver cabeza contra cabeza (misma celda) y cruce de cabezas (intercambio de celdas) |
 
-**Chequeo cruzado:** (1) `L0 = 3` mata al primer choque en el baseline, y eso es coherente; en desgaste, solo si `d ≥ 3`, así que el baseline de desgaste usa `d = 1`. (2) El tick de 85 ms del piso asume k = 3; si una variante mide k distinto, el piso se recalcula. (3) La gracia del baseline no aparece en ninguna variante que cambie la muerte. (4) La cola de input es la misma en todas, salvo el multijugador, donde hay una por jugador.
+**Chequeo cruzado:** (1) En el baseline cualquier choque mata, sea cual sea `L0`; en desgaste el primer choque mata solo si `largo − d < 1`, o sea con `L0 = 3` solo si `d ≥ 3`, así que el baseline de desgaste usa `d = 1`. (2) El tick de 85 ms del piso asume k = 3; si una variante mide k distinto, el piso se recalcula. (3) La gracia del baseline no aparece en ninguna variante que cambie la muerte. (4) La cola de input es la misma en todas, salvo el multijugador, donde hay una por jugador.
 
 ---
 ## Definición de Terminado
@@ -253,7 +254,7 @@ CHOQUE Y ESTADOS
 [ ] Elijo la velocidad antes de empezar, o veo cómo sube
 FEEL
 [ ] Comer, pausar y chocar suenan distinto entre sí
-[ ] La cabeza se distingue del cuerpo de un vistazo
+[ ] La cabeza se distingue del cuerpo por color o forma, también en una captura en escala de grises
 [ ] Lo que dibuja la grilla coincide con lo que mata
 ```
 
@@ -271,9 +272,10 @@ FEEL
 - Libro de **experiencia y diseño**; la implementación (estructura de la serpiente, colisión) es materia del `SOL` y de `01_Bucle_de_simulacion`.
 - **Ningún número se midió sobre un juego corriendo.** Todos los parámetros del baseline son destilación propia, a calibrar en playtest. No hay validación con jugadores ni con un Snake propio.
 - **No verificado:** velocidad, tamaño de grilla y puntaje del Snake de Nokia (las fuentes leídas no los dan); cuántas celdas crece por comida ni cuánto vale cada una **en el Snake de Nokia** (O'Hagan da "usualmente +1" para su propia implementación, que es de donde sale el +1 del baseline); si en Blockade la estela crece a cada tick (se asume; Wikipedia no lo dice); la grilla, la velocidad y si las estelas de Blockade son permanentes (lo leído solo dice que la estela es sólida); qué hace Nokia al llenar el tablero; el intervalo real entre dos pulsaciones de un jugador (el tamaño 2 de la cola y el piso de tick no están calibrados contra eso).
-- **Discrepancia de fechas:** Wikipedia (género y Blockade) fecha el Snake de Nokia en 1998; It's Nice That dice que se lanzó en 1997 en el 6110; MEL dice que el 6110 salió en diciembre de 1997 y a la venta a principios de 1998. El año de diseño no se fija: el libro dice solo "Nokia 6110, 1997–1998".
+- **Discrepancia de fechas:** Wikipedia (género y Blockade) fecha el Snake de Nokia en 1998; It's Nice That dice que se lanzó en 1997 en el 6110; MEL dice que el 6110 salió en diciembre de 1997 y a la venta a principios de 1998. El año de diseño no se fija: cualquier texto derivado debe decir solo "Nokia 6110, 1997–1998".
 - Las fuentes de input buffering son comentarios de foros y blogs de desarrolladores (itch.io, DEV Community, Launchpad, GameDev.net), no una referencia canónica; describen el síntoma, y la solución (cola de 2, validar contra la última) es destilación propia sobre ellos.
 - El estudio de O'Hagan es una tesis con 18 participantes en grillas de 5, 6 y 7 de lado: orienta, no calibra.
+- **No aplica sin reescribir el baseline** a snakes de movimiento continuo (sin grilla ni tick), a juegos donde la cabeza puede frenar o retroceder, ni a multijugador competitivo (ver *Variantes*).
 
 ---
 ## Fuentes

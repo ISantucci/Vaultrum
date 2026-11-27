@@ -2,14 +2,15 @@
 tipo: juego
 genero: Sigilo
 subtipo: Sigilo top-down 2D con conos de visión, estados de alerta y evasión
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · lectura independiente que firma (2026-11-27) · aprobado por el owner (2026-11-27)
 mision: EST-022_Mision_Lote_Juegos_Web_y_Sigilo
 cruza: 01_Loop_de_experiencia, 02_Game_feel, 06_Dificultad_y_curva, 09_Onboarding_y_tutorial, 10_Input_y_respuesta, 11_Camara_y_encuadre, 12_Pacing_y_estructura, 14_UI_HUD_y_menus, 15_Muerte_reintento_y_checkpoints, 16_Audio_como_gameplay, 01_Bucle_de_simulacion, 02_Colision_y_consulta_espacial, 05_Endless_runner
 ---
 
 # Libro 07 — Stealth
 
-> Séptimo libro del estante de Juegos. Género: Sigilo / stealth top-down 2D (la línea de Metal Gear de 1987 y de Metal Gear Solid).
+> Séptimo libro del estante de Juegos. Género: Sigilo / stealth top-down 2D (la línea de Metal Gear de 1987; Metal Gear Solid, que es 3D, se usa solo como referencia de estados y radar).
 > Lo **transversal** vive en los Fundamentos. Acá va lo **específico**: qué pasa cuando el jugador no gana por reflejos sino por **leer a un enemigo que percibe**, y el juego tiene que dejarle leer esa percepción.
 > **IP:** conceptos destilados + cita. Metal Gear y Metal Gear Solid son propiedad de Konami; no se copia texto, arte ni sonido. Ninguna cifra del baseline es de un juego comercial: los números son **destilación propia, a calibrar en playtest**, salvo los marcados con fuente (las cifras sueltas de juegos que aparecen en el texto, como los 18 meses de Thief, van con su cita).
 > **Medido:** nada. Este libro no tiene bot ni juego corriendo detrás (a diferencia de `05_Endless_runner`). Todo el baseline es hipótesis coherente, no medición. Ver *Límites*.
@@ -38,7 +39,7 @@ cruza: 01_Loop_de_experiencia, 02_Game_feel, 06_Dificultad_y_curva, 09_Onboardin
 
 ## Loop de experiencia
 
-El sigilo invierte la relación del acción: en acción el enemigo empuja al jugador; en sigilo el jugador **empieza sin ser detectado** y lo que hace es perturbar un mundo que ya funciona solo. Por eso el placer es planear y anticipar, no reaccionar (Anderson, en Alexander, 2012). La tensión vive en el **margen**: cuánto ruido puedo hacer, cuánto me puedo acercar. Si el jugador no conoce el margen, no hay tensión sino adivinanza.
+El sigilo invierte la relación de la acción: en acción el enemigo empuja al jugador; en sigilo el jugador **empieza sin ser detectado** y lo que hace es perturbar un mundo que ya funciona solo. Por eso el placer es planear y anticipar, no reaccionar (Anderson, en Alexander, 2012). La tensión vive en el **margen**: cuánto ruido puedo hacer, cuánto me puedo acercar. Si el jugador no conoce el margen, no hay tensión sino adivinanza.
 
 ```txt
 LOOP ATÓMICO    (≈3–10 s)     observar el patrón del guardia → elegir el momento → moverse un tramo → quedar a cubierto
@@ -135,7 +136,7 @@ Es el eje de diseño más importante después de la forma del cono, y no es una 
 
 ```txt
 PATRULLA ──(medidor > f_aviso, o ruido oído)──► SOSPECHA ──(medidor = 1)──► ALERTA
-   ▲                                               │ (medidor vuelve a 0)       │ (sin línea de visión ≥ T_perdido)
+   ▲                                               │ (medidor en 0 + t_barrido, a PATRULLA)       │ (sin línea de visión ≥ T_perdido)
    │                                               ▼                            ▼
    └────────────── (cuenta de evasión llega a 0) ◄─────────────────────────── EVASIÓN ──(lo ven de nuevo)──► ALERTA
 ```
@@ -155,9 +156,9 @@ Tiempos del baseline (todos *destilación propia, a calibrar*), con la relación
 | Evasión → Patrulla | cuenta en 0 | — | los guardias vuelven a su ruta |
 | Alerta → Capturado | contacto (radio ≈ 0.8 u) | — | pierde la sala |
 
-**Alerta en la sala vs global.** Alerta alerta a *todos los guardias de la sala* (el análogo del "!" de Metal Gear: solo los de esa pantalla). La alerta global —refuerzos de otras salas— es una **variante** (cámara, disparo): reescribe `T_ev` y la table-stake 8.
+**Alerta en la sala vs global.** El estado Alerta pone en Alerta a *todos los guardias de la sala* (el análogo del "!" de Metal Gear: solo los de esa pantalla). La alerta global —refuerzos de otras salas— es una **variante** (cámara, disparo): reescribe `T_ev` y la table-stake 8.
 
-**Memoria de una sola posición.** En Alerta el guardia va a la *última posición vista*. Durante la línea de visión la actualiza cada cuadro; sin ella no la conoce. Los guardias no se comunican por un canal secreto: avisar es un evento visible (el "!").
+**Memoria de una sola posición.** En Alerta el guardia va a la *última posición vista*. Durante la línea de visión la actualiza cada cuadro; sin ella no la conoce. Dentro de la sala no hay canal secreto: el "!" del guardia que vio al jugador pone en Alerta a todos los de la sala y todos van a la última posición que vio ese guardia (un solo evento visible, no un aviso oculto): avisar es un evento visible (el "!").
 
 ---
 
@@ -276,7 +277,7 @@ Checklist del género. Se corre **sobre el juego corriendo**, no sobre el códig
 ```txt
 PERCEPCIÓN Y LECTURA
 [ ] Veo el cono de cada guardia, y la parte que tapa una pared no se pinta
-[ ] El cono dibujado coincide con donde me detecta (lo pruebo con el centro del cuerpo sobre el borde; solo el roce de un costado puede no detectar)
+[ ] El cono dibujado coincide con donde me detecta (lo pruebo con el centro del cuerpo una fracción de celda (≈ 0.1 u) dentro del borde, y debe detectar, y otra fracción fuera, y no debe detectar; solo el roce de un costado puede no detectar)
 [ ] Al entrar al cono veo un medidor que se llena, y puedo salir antes de que llene
 [ ] Antes de que el medidor llegue a 1 el guardia se detiene y se gira: tengo aviso
 [ ] Reconozco de un vistazo patrulla, sospecha, alerta y evasión, sin leer texto

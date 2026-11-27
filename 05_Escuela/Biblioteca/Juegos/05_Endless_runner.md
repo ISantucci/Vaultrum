@@ -2,7 +2,8 @@
 tipo: juego
 genero: Arcade
 subtipo: Endless runner lateral (auto-run, un carril, un golpe)
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · lectura independiente que firma (2026-11-27) · aprobado por el owner (2026-11-27)
 mision: EST-021_Mision_Chrome_Dino_jugado
 cruza: 02_Plataformero_2D, 06_Dificultad_y_curva, 10_Input_y_respuesta, 14_UI_HUD_y_menus, 15_Muerte_reintento_y_checkpoints, 16_Audio_como_gameplay, 02_Colision_y_consulta_espacial, 01_Bucle_de_simulacion
 ---
@@ -67,7 +68,7 @@ Lo que un runner **no puede no tener** para estar terminado.
 |---|-------------|------------------------|
 | 1 | **Auto-run con velocidad creciente y con tope** | Sin rampa no hay partida, hay un loop. Sin tope, la partida termina por imposibilidad física y no por error: el récord deja de medir habilidad. El Dino sube de 6 a 13 px/cuadro en 117 s y frena ahí (57 s si arranca mientras el T-Rex parpadea: ver *Baseline*); Canabalt va de 100 a 800 px/s. `66_Chrome_Dino_codigo_fuente`, `67_Tuning_Canabalt` |
 | 2 | **Zona limpia al arrancar y después de cada reintento** | Los primeros segundos son para tomar el control, no para reaccionar. Dino: 3 s sin obstáculos, también tras cada restart |
-| 3 | **Ventana de anticipación mínima garantizada a velocidad máxima** | El piso es una relación: **ventana a tope ≥ reacción + cuánto antes de la llegada abre la ventana de presión** de *ese* salto. Por debajo, la muerte es azar. Dino, medido: 0.68–0.70 s contra 0.25 + 0.43 s, justo en el borde. Canabalt garantiza más de 0.5 s con su salto; Saltsman pone el reflejo en ~0.3 s |
+| 3 | **Ventana de anticipación mínima garantizada a velocidad máxima** | El piso es una relación: **ventana a tope ≥ reacción + cuánto antes de la llegada abre la ventana de presión** de *ese* salto. Por debajo, la muerte es azar. Dino, medido: 0.68–0.70 s contra 0.25 + 0.43 s con el bot de reacción 250 ms, justo en el borde; con la reacción visual simple media publicada (0.331 s, Shelton y Kumar, 2010) el piso sube a 0.76 s y el Dino queda por debajo. Canabalt garantiza más de 0.5 s con su salto; Saltsman pone el reflejo en ~0.3 s |
 | 4 | **Cada obstáculo tiene una sola respuesta cómoda**, legible por forma y altura | El jugador tiene décimas de segundo: no delibera, reconoce. Si un obstáculo admite dos lecturas, el error es del juego. Ver *Las alturas de los voladores* |
 | 5 | **"No hacer nada" es una de las respuestas** | Si todo se pasa saltando, la estrategia óptima es saltar sin parar y el juego desaparece. El volador alto del Dino castiga el salto innecesario, a medias: con el timing de un cactus mata en la mitad o más de los casos, pero un salto completo bien medido le pasa por encima. *Destilación propia; medido en `EST-021`* |
 | 6 | **Huecos derivados del salto, con garantía de que todo patrón es superable** | Un patrón imposible destruye el récord como medida. El Dino calcula el hueco mínimo con la velocidad y el ancho del grupo, y medido cumple: **0 pares imposibles en 3.123** del generador real; Canabalt lo limita a 2/3 de la velocidad horizontal; Smith et al. garantizan la jugabilidad con un modelo físico del salto. Ver *El salto y los huecos* |
@@ -187,7 +188,7 @@ Punto de partida, no dogma. En **tiempo** y en relaciones, para que escale a cua
 | Ventana al arrancar | `D / v0` | 1.2–1.5 s | Dino 1.48 s (medido) |
 | Ventana a velocidad máxima | `D / vmax` ≥ reacción + apertura de la ventana de presión | ≈ 0.7 s con un salto como el del Dino; nunca por debajo de la relación | Dino 0.68–0.70 s a 60 Hz y 0.77–0.78 s a 120–144 Hz (medido); Canabalt > 0.5 s, con su salto |
 | v0 y vmax | **se derivan de las dos ventanas**, no se eligen: `v0 = D / ventana al arrancar`, `vmax = D / ventana a tope` | vmax ≈ 2.2 × v0 | Dino 13 / 6 = 2.17. Canabalt (100 → 800 px/s) es el contraste: arranca mucho más lento y sube rápido |
-| Tiempo hasta vmax | — | 90–120 s | Dino 117 s a 60 Hz; 57 s si arranca durante el parpadeo (medido, fila siguiente); Canabalt menos de 70 s, desde un arranque lento |
+| Tiempo hasta vmax | — | 90–120 s | Dino 117 s a 60 Hz; 57 s si arranca durante el parpadeo (medido, ver la fila *Aceleración y avance*); Canabalt menos de 70 s, desde un arranque lento |
 | Forma de la rampa | lineal en el tiempo, o con aceleración decreciente; **nunca creciente** | — | Dino lineal; Canabalt 50 → 30 → 20 → 10 px/s² por tramos |
 | Aceleración y avance | por segundo de simulación, **nunca por cuadro**; **un solo** bucle de actualización; el avance de cada cuadro, **sin truncar** | — | El Dino falla las tres, medido. Acelera por cuadro: tope a 117 s a 60 Hz, 58 a 120, 49 a 144. La tecla que arranca abre un segundo bucle si el T-Rex todavía parpadea, y esa partida acelera al doble (en `chrome://dino`: 120 rAF/s). Y trunca el avance: a tope el mundo va a 780 px/s a 60 Hz (752 con ±0.5 ms de jitter), 720 a 120–144 y 660 a 165, con el puntaje sin truncar. `01_Bucle_de_simulacion` |
 | Zona limpia | al inicio y tras cada reintento | 2.5–3 s | Dino 3 s |
@@ -208,7 +209,7 @@ Punto de partida, no dogma. En **tiempo** y en relaciones, para que escale a cua
 
 ## Al chocar
 
-Responde las tres cosas que cuesta morir en un runner, según el análisis de Jetpack Joyride: **el tiempo perdido, la sensación de fracaso y la fricción para volver a empezar.** `68_Depth_in_Simplicity_Jetpack_Joyride`
+Responde las tres cosas que cuesta morir en un runner, según el análisis de Jetpack Joyride (GDC 2012; los tres costos no se pudieron confirmar con el resumen público de la charla): **el tiempo perdido, la sensación de fracaso y la fricción para volver a empezar.** `68_Depth_in_Simplicity_Jetpack_Joyride`
 
 ```txt
 CHOQUE      sonido de choque + vibración (Dino 200 ms) + sprite de choque. El mundo se detiene.
@@ -230,7 +231,7 @@ Una variante no le agrega una fila al baseline: **lo pone entero bajo sospecha.*
 
 | Variante | Ejemplos | Qué reescribe |
 |----------|----------|---------------|
-| **Runner de carriles** (3D, swipe) | Temple Run, Subway Surfers | Las bandas de altura se reemplazan por ocupación de carriles: en toda ventana queda un carril libre alcanzable con un cambio de carril más el tiempo de reacción. Temple Run agrega un perseguidor visible detrás como presión |
+| **Runner de carriles** (3D, swipe) | Subway Surfers (tres carriles); Temple Run es pariente, con giros por swipe y desplazamiento lateral continuo | Las bandas de altura se reemplazan por ocupación de carriles: en toda ventana queda un carril libre alcanzable con un cambio de carril más el tiempo de reacción. Temple Run agrega un perseguidor visible detrás como presión |
 | **Escudo de un golpe** | Subway Surfers (hoverboard de 30 s: al chocar explota, limpia la zona y salva); Jetpack Joyride (el vehículo dura hasta el próximo choque) | El eje "un golpe = fin". La garantía de patrón superable **no se relaja** por tener escudo |
 | **Metas de sesión** | Jetpack Joyride (tres misiones a la vez; la cumplida se reemplaza); Alto's Adventure (tres objetivos por set) | Agrega un objetivo para cuando el récord queda lejos. Es una economía: `07_Economia_y_balance` |
 | **Mejoras que tocan el salto** | tiendas de power-ups | Todo el capítulo de huecos: el generador calcula con el salto actual |
@@ -247,7 +248,7 @@ Checklist del género. Se corre **sobre el juego corriendo**, no sobre el códig
 VELOCIDAD Y LECTURA
 [ ] Arranco y los primeros segundos no tienen obstáculos
 [ ] La velocidad sube de forma que se nota, y en algún momento deja de subir
-[ ] A velocidad máxima todavía veo cada obstáculo con tiempo de decidir
+[ ] A velocidad máxima la ventana de anticipación (distancia de entrada / velocidad) no baja de reacción + apertura de la ventana de presión (≈ 0.7 s con un salto como el del Dino)
 [ ] El juego va igual de rápido en un monitor de 60 Hz y en uno de 120+ Hz, y la primera partida igual que las siguientes
 [ ] Nada tapa el borde por donde entran los obstáculos
 

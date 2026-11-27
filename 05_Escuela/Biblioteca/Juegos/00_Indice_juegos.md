@@ -22,40 +22,40 @@ Estrategia · Tower defense de colocación libre y cámara fija; economía de la
 
 ### [[05_Endless_runner|Endless runner]]
 
-Arcade · Endless runner lateral (auto-run, un carril, un golpe); la curva de velocidad como curva de dificultad, huecos derivados del salto y alturas por verbo; calibrado contra el Dino corriendo, con la síncopa legible (EST-021) · EST-021 Mision Chrome Dino jugado · En validación
+Arcade · Endless runner lateral (auto-run, un carril, un golpe); la curva de velocidad como curva de dificultad, huecos derivados del salto y alturas por verbo; calibrado contra el Dino corriendo, con la síncopa legible (EST-021) · EST-021 Mision Chrome Dino jugado · En la Biblioteca
 
 ### [[06_Contrarreloj|Contrarreloj]]
 
-Arcade · Contrarreloj — el reloj como rival: cuenta regresiva, time trial y duración fija; medallas, splits y ghosts · EST-019 Mision Endless runner y contrarreloj · En validación
+Arcade · Contrarreloj — el reloj como rival: cuenta regresiva, time trial y duración fija; medallas, splits y ghosts · EST-019 Mision Endless runner y contrarreloj · En la Biblioteca
 
 
 ### [[07_Stealth|Stealth]]
 
-Sigilo · Sigilo top-down 2D con conos de visión, estados de alerta y evasión; detección gradual y legibilidad del sistema (Metal Gear) · EST-022 Mision Lote Juegos Web y Sigilo · En validación
+Sigilo · Sigilo top-down 2D con conos de visión, estados de alerta y evasión; detección gradual y legibilidad del sistema (Metal Gear) · EST-022 Mision Lote Juegos Web y Sigilo · En la Biblioteca
 
 ### [[08_Rhythm_tap|Rhythm tap]]
 
-Ritmo · Rhythm tap de carriles (Piano Tiles): ventanas de acierto, relación entre velocidad de caída y cadencia, latencia de audio en la web · EST-022 Mision Lote Juegos Web y Sigilo · En validación
+Ritmo · Rhythm tap de carriles (Piano Tiles): ventanas de acierto, relación entre velocidad de caída y cadencia, latencia de audio en la web · EST-022 Mision Lote Juegos Web y Sigilo · En la Biblioteca
 
 ### [[09_Snake|Snake]]
 
-Arcade · Snake de grilla por ticks: input buffering y giro de 180°, comida, muros o wrap, desgaste; densidad y largo como dificultad · EST-022 Mision Lote Juegos Web y Sigilo · En validación
+Arcade · Snake de grilla por ticks: input buffering y giro de 180°, comida, muros o wrap, desgaste; densidad y largo como dificultad · EST-022 Mision Lote Juegos Web y Sigilo · En la Biblioteca
 
 ### [[10_2048|2048]]
 
-Puzzle · Puzzle de fusión por deslizamiento en grilla (2048, Threes): reglas de movimiento y fusión, spawn, victoria y game over · EST-022 Mision Lote Juegos Web y Sigilo · En validación
+Puzzle · Puzzle de fusión por deslizamiento en grilla (2048, Threes): reglas de movimiento y fusión, spawn, victoria y game over · EST-022 Mision Lote Juegos Web y Sigilo · En la Biblioteca
 
 ### [[11_Wordle|Wordle]]
 
-Puzzle · Puzzle de palabras diario con feedback por letra: regla de colores con letras repetidas, un intento por día, compartir sin spoilers · EST-022 Mision Lote Juegos Web y Sigilo · En validación
+Puzzle · Puzzle de palabras diario con feedback por letra: regla de colores con letras repetidas, un intento por día, compartir sin spoilers · EST-022 Mision Lote Juegos Web y Sigilo · En la Biblioteca
 
 ### [[12_Tetris|Tetris]]
 
-Puzzle · Puzzle de piezas que caen: aleatorizador por bolsa, gravedad por nivel, lock delay, rotación, DAS · EST-022 Mision Lote Juegos Web y Sigilo · En validación
+Puzzle · Puzzle de piezas que caen: aleatorizador por bolsa, gravedad por nivel, lock delay, rotación, DAS · EST-022 Mision Lote Juegos Web y Sigilo · En la Biblioteca
 
 ### [[13_Survivors_like|Survivors-like]]
 
-Acción · Survivors-like / bullet heaven: arena contra hordas con ataque automático y build por elecciones; el género completo (Vampire Survivors, Brotato, 20 Minutes Till Dawn, Halls of Torment, DRG: Survivor, HoloCure, Megabonk), los seis ejes de variante y la curva poder-contra-amenaza · EST-025 Mision Survivors-like · En validación
+Acción · Survivors-like / bullet heaven: arena contra hordas con ataque automático y build por elecciones; el género completo (Vampire Survivors, Brotato, 20 Minutes Till Dawn, Halls of Torment, DRG: Survivor, HoloCure, Megabonk), los seis ejes de variante y la curva poder-contra-amenaza · EST-025 Mision Survivors-like · En la Biblioteca
 
 ---
 

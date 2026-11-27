@@ -2,7 +2,8 @@
 tipo: juego
 genero: Acción
 subtipo: Survivors-like / bullet heaven — arena contra hordas, ataque automático y build armado por elecciones durante la partida
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · lectura independiente que firma (2026-11-27) · aprobado por el owner (2026-11-27)
 mision: EST-025_Mision_Survivors_like
 cruza: 01_Loop_de_experiencia, 02_Game_feel, 05_Fundamentos_de_experiencia_ludica, 06_Dificultad_y_curva, 07_Economia_y_balance, 08_Progresion_y_recompensa, 10_Input_y_respuesta, 11_Camara_y_encuadre, 12_Pacing_y_estructura, 14_UI_HUD_y_menus, 15_Muerte_reintento_y_checkpoints, 17_Scope_prototipado_y_cierre
 remite: Construccion/02_Colision_y_consulta_espacial, Construccion/01_Bucle_de_simulacion
@@ -52,7 +53,7 @@ Vampire Survivors (2021) lo fija como género. Primera versión: HTML5 con Phase
 2022 en adelante         cientos de variantes; cada una que funciona cambia UN eje (ver abajo)
 ```
 
-El dato del origen importa para cualquier proyecto web: **el juego que fundó el género salió en el navegador, en itch, y ahí no lo encontró nadie.** Lo que lo hizo despegar fue que alguien lo jugara en video. El canal de descubrimiento pesa tanto como el diseño.
+El dato del origen importa para cualquier proyecto web: **el juego que fundó el género salió en el navegador, en itch, y ahí casi no tuvo repercusión.** Lo que lo hizo despegar fue que alguien lo jugara en video. El canal de descubrimiento pesa tanto como el diseño.
 
 ---
 
@@ -83,7 +84,7 @@ Cada juego que funcionó **mantiene el loop y cambia un eje**. Cambiar un eje no
 
 | Eje | Canon (Vampire Survivors) | Variantes | Qué reescribe |
 |-----|---------------------------|-----------|---------------|
-| **1. Control del ataque** | automático: el jugador solo se mueve | apuntado manual y disparo activo (20 Minutes Till Dawn); apuntado manual con asistencia opcional (Brotato, Soulstone Survivors) | carga de input → menos armas simultáneas, menos densidad, el FPS mínimo pesa más; el onboarding cambia |
+| **1. Control del ataque** | automático: el jugador solo se mueve | apuntado manual y disparo activo (20 Minutes Till Dawn); disparo automático por defecto con apuntado manual opcional (Brotato, Soulstone Survivors) | carga de input → menos armas simultáneas, menos densidad, el FPS mínimo pesa más; el onboarding cambia |
 | **2. Estructura temporal** | un reloj continuo (≈30 min) con oleadas internas | oleadas cortas con corte y tienda (Brotato: 20 oleadas de 20 a 90 s); etapas con jefe (Deep Rock Galactic: Survivor) | la cadencia de decisión pasa de continua a **por lote**; aparece el valle entre oleadas |
 | **3. Economía del poder** | XP en gemas → subir de nivel → elegir 1 de 3–4 | materiales que son XP **y** plata, tienda entre oleadas al estilo autochess (Brotato) | dos monedas en una; aparecen precio, re-tirada y bloqueo; el botín no juntado se guarda o se pierde |
 | **4. Espacio** | campo abierto e infinito (Mad Forest) | arena cerrada (Brotato); terreno minable (DRG: Survivor); 3D con relieve, salto y deslizamiento (Megabonk); mazmorra (Halls of Torment) | el movimiento pasa de "ir al hueco" a habilidad; en 3D cambian cámara, oclusión y lectura de altura |
@@ -102,7 +103,7 @@ Lo que cada referencia aporta, para saber a cuál mirar según el eje que se toc
 - **Halls of Torment** (Chasing Carrots, 2023–24) — el **lento**: estética Diablo, ritmo deliberado, objetos recuperables, bendiciones caras como meta. Su crítica más repetida: se siente lento y con poca carga frente al canon.
 - **Deep Rock Galactic: Survivor** (Funday, 2024–25) — el de **segundo verbo**: minar terreno en medio del combate, etapas que terminan en jefe, cámara 2.5D. Muestra cómo un verbo extra da profundidad sin romper el auto-ataque.
 - **HoloCure** (Kay Yu, 2022–23) — el **gratis**: fan game, primero en itch y después en Steam, decenas de personajes con armas propias. Prueba que un survivors-like gratuito con identidad fuerte puede competir con los pagos.
-- **Megabonk** (vedinad, 2025) — el **3D**: tercera persona, mapas procedurales con relieve, salto y deslizamiento; ataque automático y elección de 3 con rarezas. Justifica el 3D haciendo del movimiento una habilidad, con arte low-poly que prioriza claridad.
+- **Megabonk** (vedinad, 2025) — el **3D**: tercera persona, mapas procedurales con relieve, salto y deslizamiento; ataque automático y elección de 3 con rarezas. Justifica el 3D haciendo del movimiento una habilidad, con arte low-poly minimalista (una reseña lo atribuye a eficiencia, no a claridad).
 
 ---
 
@@ -122,7 +123,7 @@ Lo que un survivors-like **no puede no tener** para estar terminado. Si falta un
 | 8 | **Sinergias visibles**: la opción que completa una evolución o combo se marca en la elección | El descubrimiento es parte del placer, pero la combinación tiene que poder perseguirse a propósito |
 | 9 | **La amenaza cambia de forma, no solo de cantidad**: enemigos por rol, élites, hordas y al menos un jefe como hito | Solo cantidad termina en una pared de vida; los roles obligan a moverse distinto |
 | 10 | **Recompensa grande atada a un hito** (cofre del jefe o la élite, ítem garantizado) | Marca los saltos de poder de la curva y da algo que esperar |
-| 11 | **Legibilidad bajo densidad**: personaje, daño entrante y botín distinguibles con cientos de entidades; los efectos propios se pueden atenuar | Es la queja más repetida del género (ver *Legibilidad*). Morir sin ver qué mató rompe la carrera |
+| 11 | **Legibilidad bajo densidad**: personaje, daño entrante y botín distinguibles con cientos de entidades; los efectos propios se pueden atenuar | Es una de las quejas más citadas del género (ver *Legibilidad*). Morir sin ver qué mató rompe la carrera |
 | 12 | **Rendimiento estable en el clímax** | El momento de más enemigos es el de más placer; si ahí cae el frame rate, el juego se rompe donde más importa |
 | 13 | **Partida con final** (tiempo, oleada final o jefe) y **resumen**: build, daño por arma, tiempo, causa de la muerte | Cierra el loop de partida y alimenta la próxima decisión |
 | 14 | **Reintento inmediato** y algo que sobrevive a la derrota (desbloqueo o moneda persistente) | "Una más" necesita que perder no se sienta como tiempo tirado. `15_Muerte_reintento_y_checkpoints` |
@@ -154,7 +155,7 @@ Lo que dice cada fuente sobre esa oscilación:
 
 **Relación de diseño** (no número suelto): la cantidad de elecciones de una partida es `duración / cadencia`; los lugares disponibles son `armas + pasivos`. Si `elecciones ≫ lugares × niveles por objeto`, el build se completa temprano y la segunda mitad es espera — la queja de "los últimos diez minutos solo esperás que termine". Si `elecciones ≪ lugares × niveles`, el build nunca prende. **El largo de la partida se deriva de estas dos cantidades, no al revés.**
 
-En el canon las cuentas cierran casi exactas, y no parece casual: 30 min a una mejora cada ~23 s dan ≈78 elecciones, y 6 armas × 8 niveles + 6 pasivos × 5 niveles dan 78 niveles de objeto. El build se termina justo cuando termina la partida. (Otra fuente cuenta más de cien elecciones por partida contando suerte y extras; el orden de magnitud se sostiene.)
+En el canon las cuentas cierran casi exactas, y no parece casual: 30 min a una mejora cada ~23 s dan ≈78 elecciones, y 6 armas × 8 niveles + 6 pasivos × 5 niveles dan 78 niveles de objeto. El build se termina justo cuando termina la partida. (Hay otra estimación, de más de cien elecciones por partida contando suerte y extras, que no está atribuida a una fuente de la lista y no se verificó; el orden de magnitud se sostiene.)
 
 ---
 
@@ -173,7 +174,7 @@ JERARQUÍA DE LECTURA (de más a menos importante)
   5. los efectos propios            los primeros en atenuarse cuando hay conflicto
 ```
 
-- El **arte de baja definición** (pixel art en 2D, low-poly en 3D) no es solo presupuesto: prioriza claridad sobre realismo. Megabonk lo dice con su estética.
+- El **arte de baja definición** (pixel art en 2D, low-poly en 3D) no es solo presupuesto: puede priorizar claridad sobre realismo (destilación propia; Megabonk usa low-poly minimalista, que una reseña atribuye a eficiencia).
 - **En 3D** se suman tres problemas que el 2D no tiene: oclusión (la cámara y el relieve tapan), altura (un proyectil alto y uno bajo se ven iguales desde arriba) y escala (lo lejano se achica). Cámara alta y fija, sombra de contacto bajo cada amenaza y paleta por rol son las respuestas. `11_Camara_y_encuadre`
 - La opción de **atenuar los efectos propios** es table-stake (16), no un extra.
 
@@ -231,7 +232,7 @@ En este género la cantidad de entidades en pantalla **es** el diseño: si el mo
 - **Arranque castigador o vacío.** Muere antes de tener build, o los primeros minutos son un paseo.
 - **Pantalla ilegible.** Los efectos propios tapan el daño entrante; muertes sin causa visible.
 - **Grind como meta.** La meta-progresión es la única forma de avanzar y la dificultad base es injusta sin ella: la queja de "progresión lenta y repetitiva" aparece en muchas variantes.
-- **Caída de rendimiento en el clímax.**
+- **Caída de rendimiento en el clímax.** El pico de entidades es también el pico de placer; si ahí cae el frame rate, el diseño se rompe donde más importa.
 - **Muerte instantánea sin aviso** de un jefe: castiga la clarividencia, no la habilidad.
 
 ---
@@ -261,7 +262,7 @@ CURVA
 LEGIBILIDAD Y RENDIMIENTO
 [ ] Con la densidad máxima veo mi personaje, el daño que viene y el botín
 [ ] Puedo atenuar mis efectos, los destellos y el temblor
-[ ] El frame rate en el pico de enemigos se sostiene en la plataforma más débil
+[ ] El frame rate en el pico de enemigos se sostiene en el objetivo declarado (fps y entidades máximas, fijados antes de diseñar enemigos) en la plataforma más débil
 
 CIERRE
 [ ] La partida termina (tiempo, oleada final o jefe) y muestra el resumen del build y la causa de la muerte
@@ -292,7 +293,7 @@ CIERRE
 - Julien Boger, *The Secret Sauce of Vampire Survivors* — balance de poder (bullet heaven), cadencia de mejoras (~23 s), elecciones de bajo riesgo, topes de 6+6, varianza de cofres, meta-progresión acumulada. https://jboger.substack.com/p/the-secret-sauce-of-vampire-survivors
 - *Vampire Survivors banish mechanic* (GMDQ) — re-tirar/desterrar como respuesta al pool que crece. https://gmdq.substack.com/p/vampire-survivors-banish-mechanic
 - poncle, página de itch.io de Vampire Survivors (HTML5, Phaser, 31-mar-2021). https://poncle.itch.io/vampire-survivors
-- Wikipedia (espejo), *Vampire Survivors* — Phaser, inspiración en Magic Survival, versión inicial en itch con poca repercusión. https://cavac.at/cavacopedia/Vampire_Survivors
+- Wikipedia, *Vampire Survivors* — Phaser, inspiración en Magic Survival, versión inicial en itch con poca repercusión. https://en.wikipedia.org/wiki/Vampire_Survivors
 - The Outer Haven, reseña de Vampire Survivors — elección de 3 (4 con suerte), evolución arma + pasivo. https://www.theouterhaven.net/2022/10/game-review-vampire-survivors/
 - Thomas Gervraud (Blobfish), nota de prensa de Brotato 1.0 — survivor-like + autochess con tienda. https://www.gamespress.com/fr/Brotato-10-Release · ficha de prensa: https://thomasgervraud.com/press/brotato/
 - Bloxodes Wiki, *Brotato* — 20 oleadas de 20 a 90 s, materiales como XP y plata, jefe en la 20, peligro y modo infinito. https://bloxodes.com/wiki/brotato

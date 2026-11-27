@@ -2,7 +2,8 @@
 tipo: juego
 genero: Ritmo
 subtipo: Rhythm tap de carriles (4 carriles, un toque por nota, velocidad creciente; el error es tocar mal o dejar pasar)
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · lectura independiente que firma (2026-11-27) · aprobado por el owner (2026-11-27)
 mision: EST-022_Mision_Lote_Juegos_Web_y_Sigilo
 cruza: 02_Game_feel, 06_Dificultad_y_curva, 09_Onboarding_y_tutorial, 10_Input_y_respuesta, 12_Pacing_y_estructura, 14_UI_HUD_y_menus, 15_Muerte_reintento_y_checkpoints, 16_Audio_como_gameplay, 01_Bucle_de_simulacion, 05_Endless_runner
 ---
@@ -92,7 +93,7 @@ Lo que un rhythm tap **no puede no tener** para estar terminado.
 | **Nota por toque** (clásico): cada toque correcto toca la siguiente nota de una melodía | progreso melódico: el jugador *toca* la canción | La melodía depende del jugador, no del reloj: el tempo lo marca su cadencia |
 | **Mosaico que reacciona en el mismo cuadro del toque** | "te oí" | Es la medida de `10_Input_y_respuesta`: el cambio visual es del cuadro en que se aprieta |
 | **Destello/pulso de la línea de juicio** | dónde se juzga | No tapar el carril con efectos: cada pixel tapado le roba lectura |
-| **Etiqueta de precisión** (Perfecto / Bueno / Flojo) | qué tan bien | Pequeña, fuera del eje de lectura, y no más de una a la vez |
+| **Etiqueta de precisión** (Perfecto / Bueno / Aceptable) | qué tan bien | Pequeña, fuera del eje de lectura, y no más de una a la vez |
 | **Racha (combo) con sonido cada N** | sostener la cadencia | El hito no debe sonar igual que la nota |
 | **Mosaico del error en rojo + parada del mundo** | el fallo es inequívoco | Ver *Feedback*: tiene que ser el evento más fuerte de la partida |
 
@@ -279,9 +280,9 @@ PARTIDA Y ESTADOS
 [ ] Vuelvo a jugar en un gesto y en menos de un segundo y medio
 [ ] Si cambio de pestaña, el juego se pausa; al volver hay cuenta regresiva
 FEEL
-[ ] El mosaico reacciona en el cuadro en que toco, y el sonido no se oye retrasado
+[ ] El mosaico reacciona en el cuadro en que toco, y, tras calibrar, tocar al compás del sonido da un error mediano de ±20 ms o menos (valor de partida, a calibrar)
 [ ] Acierto, hito y error suenan distinto entre sí
-[ ] Teclado, mouse y toque se sienten iguales
+[ ] Con el mismo patrón, teclado, mouse y toque dan el mismo juicio (mismo error en ms, con diferencia de a lo sumo un cuadro)
 ```
 
 Un rhythm tap que corre y suena pero no tilda **Juicio** y **Latencia** es el 4/10 de la Ley #1: la demo técnica que obliga a gastar prompts en trabajo remedial.
@@ -298,7 +299,7 @@ Un rhythm tap que corre y suena pero no tilda **Juicio** y **Latencia** es el 4/
 - **Canvas 2D** con `requestAnimationFrame`; las posiciones se calculan del **tiempo** (`y = (t_actual − t_nota) · v`), no sumando por cuadro, para que 60 y 144 Hz den lo mismo. `01_Bucle_de_simulacion`
 - **Entrada:** teclado (4 teclas, p. ej. D F J K) y mouse/puntero sobre cada carril; el juicio lee `event.timeStamp` del evento, no el instante en que el cuadro lo procesa (table-stake 7).
 - **Audio:** crear o reanudar el `AudioContext` **dentro de un gesto del usuario** (el botón "Jugar"): nace `suspended` y no suena hasta entonces (MDN, *Best practices*; la especificación permite al navegador restringirlo a activación pegajosa). La página inicial debe funcionar sin sonido y explicar que hace falta un clic.
-- **Reloj maestro:** el del audio (`currentTime` / `getOutputTimestamp()`), nunca `setTimeout` ni `Date.now()` (web.dev: `Date.now()` devuelve milisegundos, y a 44.1 kHz eso es unas 44 veces demasiado lento como reloj de programación de audio).
+- **Reloj maestro:** el del audio (`currentTime` / `getOutputTimestamp()`), nunca `setTimeout` ni `Date.now()` (web.dev: `Date.now()` devuelve milisegundos, y a 44.1 kHz eso es unas 44 muestras por milisegundo, demasiado grueso como reloj de programación de audio).
 - **Latencia del navegador:** variable por dispositivo y puede cambiar; pedir `latencyHint` es una sugerencia que el navegador puede ignorar (MDN). La calibración manual es la red de seguridad. Audio por Bluetooth: ver *Límites*.
 - **Pausa y persistencia:** `visibilitychange` pausa y exige cuenta al volver; récord y offset en `localStorage` con `try/catch`; sonidos de toque en buffers ya decodificados.
 
@@ -307,7 +308,7 @@ Un rhythm tap que corre y suena pero no tilda **Juicio** y **Latencia** es el 4/
 - Es un libro de **experiencia**. Cómo se implementa el scheduler, el validador o el mapeo de clocks es materia del `SOL`.
 - **Ningún número del baseline está validado con jugadores ni con un juego corriendo.** Las ventanas de osu!mania son de otro juego y de otro público; la cadencia máxima de 5 toques/s es destilación propia, no un límite humano verificado.
 - **No verificado:** (a) cuántas filas muestra Piano Tiles y cuántos carriles usa en cada modo; (b) velocidades, rampas o tope reales del Don't Tap The White Tile (la fuente leída habla de aceleración solo cualitativamente); (c) el contenido y las reglas de cada modo del juego original más allá de sus nombres; (d) las ventanas de StepMania distintas de la "flawless" (los foros disponibles no eran fuente sólida); (e) las de Guitar Hero (no se halló fuente primaria); (f) cuánto se desvían `outputLatency` y `getOutputTimestamp` de la latencia real en cada navegador y dispositivo; (g) la latencia típica del audio por Bluetooth (no se leyó fuente); (h) cómo se reparten los eventos de teclado y puntero entre cuadros en cada navegador.
-- **Discrepancia de nombres, sin resolver con fuente primaria:** el encargo nombra a "Hu Wenzhou" y "Cheetah Mobile/Umoni, 2014"; la única fuente que lo confirma (Wikipedia, releída el 2026-10-13) dice "Hu Wen Zeng", de Umoni Studio, 28/03/2014, y a Cheetah Mobile le atribuye la secuela (19/08/2015). No se halló ninguna fuente que respalde "Hu Wenzhou"; el libro usa "Hu Wen Zeng" atribuido a Wikipedia y deja abierta la grafía. Otra fuente secundaria (Grokipedia, leída) trae cifras de descargas contradictorias entre sí: no se usan. Un artículo general de diseño (bugnet.io) solo da consejos cualitativos y tampoco aporta números. Ninguna de las dos se lista en *Fuentes* porque no sustenta ningún dato del libro.
+- **Discrepancia de nombres, sin resolver con fuente primaria:** una versión previa de este dato nombraba a "Hu Wenzhou" y "Cheetah Mobile/Umoni, 2014"; la única fuente que lo confirma (Wikipedia, releída el 2026-10-13) dice "Hu Wen Zeng", de Umoni Studio, 28/03/2014, y a Cheetah Mobile le atribuye la secuela (19/08/2015). No se halló ninguna fuente que respalde "Hu Wenzhou"; el libro usa "Hu Wen Zeng" atribuido a Wikipedia y deja abierta la grafía. Otra fuente secundaria (Grokipedia, leída) trae cifras de descargas contradictorias entre sí: no se usan. Un artículo general de diseño (bugnet.io) solo da consejos cualitativos y tampoco aporta números. Ninguna de las dos se lista en *Fuentes* porque no sustenta ningún dato del libro.
 - **Verificación del Validador (2026-10-13):** se contrastaron contra la página las fórmulas de ventana de osu! y osu!mania (valores de máximo error, o sea mitad del ancho), el preempt de AR, el redondeo de `Event.timeStamp`, los ejemplos de `baseLatency`, el flawless de StepMania, el 25 ms / 100 ms de web.dev y las muestras de Rhythm Quest: coinciden. Sin verificar: el texto de la especificación W3C (leída parcialmente) y de Giant Bomb.
 - No cubre: detección automática de beats, charting a partir de audio arbitrario, juego en línea, ni la economía de canciones/monedas.
 - El 4 × 4 (carriles × filas) es un baseline de este libro, no una propiedad del género: otro `N` o `R` cambia Δ y la ventana de lectura, y esas relaciones se recalculan.
@@ -329,7 +330,7 @@ Leídas (consulta 2026-10-13):
 - MDN, `Event.timeStamp` — https://developer.mozilla.org/en-US/docs/Web/API/Event/timeStamp
 - W3C, *Web Audio API* (especificación) — https://webaudio.github.io/web-audio-api/ — leído hasta el carácter 100000 de 115642
 - web.dev, *Audio scheduling* — https://web.dev/articles/audio-scheduling — 25 ms / 100 ms
-- Rhythm Quest, devlog 10, *Latency calibration* (ddrkirby, 2021-08-06) — https://rhythmquestgame.com/devlog/10.html
+- Rhythm Quest, devlog 10, *Latency calibration* (2021-08-06) — https://rhythmquestgame.com/devlog/10.html
 - Giant Bomb, *Lag Calibration* — https://giantbomb.com/wiki/Concepts/Lag_Calibration
 
 Del vault: `05_Endless_runner` (de donde se cita Smith et al. sin haberlo leído), `01_Bucle_de_simulacion`, `02_Game_feel`, `10_Input_y_respuesta`, `14_UI_HUD_y_menus`, `15_Muerte_reintento_y_checkpoints`, `16_Audio_como_gameplay`, `06_Dificultad_y_curva`, `09_Onboarding_y_tutorial`, `12_Pacing_y_estructura`.
