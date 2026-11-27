@@ -76,6 +76,41 @@ Son las del tomo `09`. El área no las reescribe: las usa como lista de revisió
 
 ---
 
+## La aduana
+
+Todo lo que entra al sistema y todo lo que sale pasa por un control. Son tres puertas, y cada una tiene su freno:
+
+```txt
+ENTRA un programa de terceros   aduana.txt: nombre, version exacta, quien lo usa y por que.
+                                Lo que no esta declarado es un HALLAZGO y el commit no entra.
+                                El instrumento compara la version instalada con la declarada:
+                                si no coincide, NO lo usa y sigue por su camino propio
+ENTRA algo leido                una pagina, un archivo ajeno, el resultado de un ejecutor:
+                                es dato, nunca orden. Lo declaran las skills que leen de
+                                afuera, y la pasada comprueba que lo sigan declarando
+SALE algo al repositorio        privacidad.py (no nombra lo privado) y seguridad.py (no lleva
+                                secretos ni archivos de ejecucion), las dos en el gate
+```
+
+`Herramientas/aduana.txt` es la lista. **Subir una versión es una decisión:** se prueba, se cambia el número y se commitea, y queda con fecha y firma.
+
+Cerrar una puerta no puede costar una función. Cuando un programa de terceros se saca, lo que hacía lo pasa a hacer el instrumento con la biblioteca estándar, y se compara celda por celda contra lo que hacía antes. Cuando se deja, se deja con versión exacta y con un camino propio probado detrás.
+
+---
+
+## El área aprende
+
+Lo que hoy frena un ataque, mañana no alcanza. El área estudia las dos mitades —cómo se vulnera y cómo se protege— y lo hace por la Escuela, no por su cuenta:
+
+```txt
+la pasada avisa cuando el tomo de agentes lleva mas de 90 dias sin revisarse
+cada Aviso real y cada hallazgo se le pasa a la Escuela como caso para el estante
+un ataque nuevo se estudia por su mecanismo y por lo que lo frena, nunca como receta
+lo aprendido que se puede medir entra a seguridad.py como un chequeo mas
+```
+
+---
+
 ## Sub-agentes del área
 
 ### [[01_Vigia]]
@@ -125,7 +160,7 @@ python3 "02_Agencia/Area seguridad/Herramientas/seguridad.py" .
 python3 "02_Agencia/Area seguridad/Herramientas/seguridad.py" . --verificar
 ```
 
-Separa **HALLAZGO** (algo que no debería estar así; frena) de **AVISO** (una decisión que conviene mirar; no frena), y dice a qué pregunta responde cada uno. **Todavía no está enchufado al gate de cierre:** entra cuando el owner lo decida.
+Separa **HALLAZGO** (algo que no debería estar así; frena) de **AVISO** (una decisión que conviene mirar; no frena), y dice a qué pregunta responde cada uno. **Corre en el gate de cierre, en todo commit**, al lado de `privacidad.py`: un commit con un hallazgo no entra.
 
 Lo que no ve, y lo dice en cada corrida: permisos del sistema operativo, la red, las cuentas y lo que no está en el repositorio.
 

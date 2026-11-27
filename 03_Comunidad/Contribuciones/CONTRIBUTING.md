@@ -396,7 +396,7 @@ skills.bat            # o skills.sh: sincroniza, instala el gate y verifica el e
 git commit -s         # el hook corre solo
 ```
 
-Las seis mediciones son `grafo.py` (las seis leyes del grafo), `grafo.py --paquete` (las mismas, sobre lo que se clona), `gemelos.py` (las copias que deben ser idénticas), `documentacion.py` (la forma del texto), `requerimientos.py` (lo entregado está archivado y lo pendiente, a la vista) y `privacidad.py` (el paquete no nombra los proyectos de nadie). Si alguna frena, el mensaje dice cuál y cómo correr su informe completo.
+Las siete mediciones son `grafo.py` (las seis leyes del grafo), `grafo.py --paquete` (las mismas, sobre lo que se clona), `gemelos.py` (las copias que deben ser idénticas), `documentacion.py` (la forma del texto), `requerimientos.py` (lo entregado está archivado y lo pendiente, a la vista), `privacidad.py` (el paquete no nombra los proyectos de nadie) y `seguridad.py` (ningún secreto versionado y ningún programa de terceros sin declarar en `aduana.txt`). Si alguna frena, el mensaje dice cuál y cómo correr su informe completo.
 
 **Un desvío deliberado se declara, no se esconde.** El camino es el `excepciones.txt` del área que mide, con la razón escrita. `git commit --no-verify` existe y no deja rastro en ningún lado: si lo usás, decilo en el mensaje del commit.
 

@@ -6,7 +6,7 @@
 #  .git/hooks/pre-commit; .git/hooks no viaja en un clone, asi que sin el
 #  instalador el gate no existe -- que es como el vault estuvo hasta hoy.
 #
-#  Seis mediciones, tres areas:
+#  Siete mediciones, cuatro areas:
 #    1. grafo.py            (Arquitectura)  la forma del vault que el owner camina
 #    2. grafo.py --paquete  (Arquitectura)  la forma del vault que se CLONA
 #    3. gemelos.py          (Arquitectura)  las copias deliberadas siguen iguales
@@ -14,6 +14,8 @@
 #    5. requerimientos.py   (Produccion)    lo entregado esta archivado y lo que
 #                                           falta esta a la vista
 #    6. privacidad.py       (Arquitectura)  el paquete no nombra tus proyectos
+#    7. seguridad.py        (Seguridad)     la aduana: ni secretos versionados ni
+#                                           programas de terceros sin declarar
 #
 #  La 6 existe porque 06_Proyectos/ no se versiona pero lo que pasa adentro se
 #  podia filtrar CONTADO en las notas del sistema: antes de la v1.0 habia 85
@@ -48,6 +50,7 @@ PRIV="$RAIZ/02_Agencia/Area arquitectura/Herramientas/privacidad.py"
 GEMELOS="$RAIZ/02_Agencia/Area arquitectura/Herramientas/gemelos.py"
 DOC="$RAIZ/02_Agencia/Area conocimiento/Herramientas/documentacion.py"
 REQ="$RAIZ/02_Agencia/Area produccion/Herramientas/requerimientos.py"
+SEG="$RAIZ/02_Agencia/Area seguridad/Herramientas/seguridad.py"
 
 
 # El interprete se elige PROBANDOLO, no por nombre: en Windows `python3` suele
@@ -88,6 +91,10 @@ case "$RAMA" in
 esac
 
 corre "privacidad.py"      "$PRIV"
+# La aduana: ningun commit pasa con un secreto versionado ni con un programa de
+# terceros sin declarar. Corre siempre, como privacidad: un secreto se filtra
+# igual en un .py que en un .md.
+corre "seguridad.py"       "$SEG"
 
 # Las otras cinco miden notas: si el commit no toca ningun .md, no hay que medir.
 if git diff --cached --name-only --diff-filter=ACMR | grep -q '\.md$'; then
@@ -110,6 +117,7 @@ if [ $FALLO -ne 0 ]; then
     python3 "02_Agencia/Area conocimiento/Herramientas/documentacion.py" .
     python3 "02_Agencia/Area produccion/Herramientas/requerimientos.py" .
     python3 "02_Agencia/Area arquitectura/Herramientas/privacidad.py" .
+    python3 "02_Agencia/Area seguridad/Herramientas/seguridad.py" .
 
   Si fallo privacidad.py, una nota del sistema nombra uno de tus proyectos:
   reescribila sin el nombre (la leccion viaja, el proyecto no), o declara la

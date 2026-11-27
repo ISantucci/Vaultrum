@@ -55,10 +55,38 @@ import sys
 
 # ---------------------------------------------------------------- tokenizador
 
+def _aduana(nombre):
+    """La version que la aduana de seguridad acepta de un programa de terceros, o None.
+
+    Lee 02_Agencia/Area seguridad/Herramientas/aduana.txt. Si la version instalada
+    no es exactamente esa, el programa no se usa: se sigue por el camino propio.
+    """
+    d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(8):
+        if os.path.isfile(os.path.join(d, '00_START_HERE.md')):
+            break
+        d = os.path.dirname(d)
+    try:
+        with open(os.path.join(d, '02_Agencia', 'Area seguridad', 'Herramientas', 'aduana.txt'), encoding='utf-8') as f:
+            for l in f:
+                p = [x.strip() for x in l.split('|')]
+                if len(p) >= 3 and not l.lstrip().startswith('#') and p[0] == nombre:
+                    return p[2]
+    except OSError:
+        pass
+    return None
+
+
 def _cargar_tokenizador():
-    """Devuelve (funcion_contar, nombre_modo). Prefiere conteo exacto."""
+    """Devuelve (funcion_contar, nombre_modo). Prefiere conteo exacto.
+
+    tiktoken es de terceros: solo se usa si su version es la que la aduana acepta.
+    """
     try:
         import tiktoken  # type: ignore
+        tiene, acepta = getattr(tiktoken, "__version__", "?"), _aduana("tiktoken")
+        if tiene != acepta:
+            return (_estimar_tokens, "aproximado (heuristica es-markdown, +-12%%; tiktoken %s no pasa la aduana, que acepta %s)" % (tiene, acepta or "ninguna"))
         enc = tiktoken.get_encoding("cl100k_base")
         return (lambda t: len(enc.encode(t)), "exacto (tiktoken/cl100k_base)")
     except Exception:

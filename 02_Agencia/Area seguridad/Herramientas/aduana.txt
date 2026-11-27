@@ -1,0 +1,23 @@
+# aduana.txt — lo que entra al sistema desde afuera, declarado.
+#
+# Todo programa de terceros que un instrumento de Vaultrum puede usar pasa por
+# aca: con nombre, version exacta, quien lo usa y por que. Lo que no esta en esta
+# lista no entra: seguridad.py lo marca como HALLAZGO y el gate de cierre frena.
+#
+# Y la version es la frontera: el instrumento que lo usa compara la version
+# instalada contra la de esta lista. Si no coincide, NO lo usa y sigue con su
+# camino propio, que ya existe y esta probado. Una actualizacion que nadie miro
+# no entra sola.
+#
+# Para subir una version: probarla, cambiar el numero aca, y commitear. Es una
+# decision, y queda con fecha y firma en el historial.
+#
+#   clase     opcional  el instrumento anda sin el; con el, anda mejor o mas rapido
+#             anfitrion solo existe dentro del programa que lo trae (no se instala)
+#
+# nombre    | clase     | version | quien lo usa          | por que entra
+tiktoken    | opcional  | 0.14.0  | contar_contexto.py    | conteo exacto de tokens; sin el, aproxima y lo declara. Ojo: la primera vez baja su tabla de internet
+PIL         | opcional  | 12.3.0  | animacion.py          | lee PNG mas rapido; sin el, usa el lector propio, que la prueba compara contra este
+bpy         | anfitrion | —       | Area arte             | solo existe dentro de Blender
+mathutils   | anfitrion | —       | Area arte             | solo existe dentro de Blender
+bmesh       | anfitrion | —       | Area arte             | solo existe dentro de Blender

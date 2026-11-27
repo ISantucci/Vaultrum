@@ -20,6 +20,10 @@ python3 "02_Agencia/Area seguridad/Herramientas/seguridad.py" . --verificar
 
 Si podés correrlo, corrélo antes de opinar. Si no podés, decilo con esas palabras: *medición no disponible — juicio*.
 
+## La aduana
+
+Lo que entra de afuera está declarado en `02_Agencia/Area seguridad/Herramientas/aduana.txt`, con versión exacta. Un programa de terceros que no figura ahí es un **HALLAZGO**. Para sumar uno o subir su versión: probarlo, escribir la línea y commitear; nunca se instala primero y se declara después. Si se saca uno, lo que hacía no se pierde: se reescribe con la biblioteca estándar y se compara contra lo anterior antes de cerrar.
+
 ## Qué modo corre
 
 ```txt

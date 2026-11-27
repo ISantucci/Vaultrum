@@ -24,14 +24,14 @@ SECRETOS = [
     ("token de Slack", re.compile(r"\bxox[abpr]-[A-Za-z0-9\-]{20,}\b")),
 ]
 RED = re.compile(r"^\s*(import|from)\s+(urllib|requests|http\.client|socket|ftplib|smtplib)\b", re.M)
-ESTANDAR_O_DECLARADO = {  # lo que un instrumento puede importar sin heredar a nadie
+ESTANDAR = {  # la biblioteca estandar: no hereda a nadie
     "os", "sys", "re", "json", "math", "time", "csv", "struct", "statistics", "argparse",
     "collections", "subprocess", "hashlib", "io", "glob", "shutil", "datetime", "itertools",
     "functools", "pathlib", "unicodedata", "textwrap", "random", "zlib", "base64", "tempfile",
     "unittest", "difflib", "fnmatch", "html", "string", "typing", "dataclasses", "copy", "traceback",
-    "bpy", "mathutils", "bmesh",          # solo existen dentro de Blender
-    "PIL",                                # opcional, declarado en probar_animacion
+    "zipfile", "xml", "importlib", "contextlib", "threading", "signal", "secrets", "hmac",
 }
+# Lo de terceros no se lista aca: pasa por aduana.txt, con version exacta.
 ESCRIBEN = ("acceptEdits", "bypassPermissions", "acceptAll")
 
 
@@ -49,6 +49,16 @@ def leer(p):
             return f.read()
     except Exception:
         return ""
+
+
+def aduana(raiz):
+    """{nombre: (clase, version)} de lo que tiene permiso de entrar."""
+    out = {}
+    for l in leer(os.path.join(raiz, "02_Agencia", "Area seguridad", "Herramientas", "aduana.txt")).splitlines():
+        p = [x.strip() for x in l.split("|")]
+        if len(p) >= 3 and not l.lstrip().startswith("#"):
+            out[p[0]] = (p[1], p[2])
+    return out
 
 
 def main():
@@ -91,26 +101,43 @@ def main():
             dias = int((time.time() - int(f)) / 86400)
             (avis if dias > 180 else ok).append(f"[6] owner.json no cambia hace {dias} dias" + (": conviene revisar la passphrase" if dias > 180 else ""))
 
-    # 8 · ¿de quien depende esto?
-    raros, salen = [], []
+    # 8 · ¿de quien depende esto? Todo lo que entra de afuera pasa por la aduana.
+    adu = aduana(raiz)
     propios = {os.path.splitext(os.path.basename(r))[0] for r in versionados if r.endswith('.py')}
+    usados, sin_papeles, salen = {}, [], []
     for rel in versionados:
         if not rel.endswith(".py"):
             continue
         t = leer(os.path.join(raiz, rel))
-        locales = {os.path.splitext(x)[0] for x in os.listdir(os.path.dirname(os.path.join(raiz, rel)) or ".")}
         for m in re.finditer(r"^\s*(?:import|from)\s+([A-Za-z_][A-Za-z0-9_]*)", t, re.M):
             mod = m.group(1)
-            if mod not in ESTANDAR_O_DECLARADO and mod not in locales and mod not in propios:
-                raros.append(f"{rel} importa {mod}")
+            if mod in ESTANDAR or mod in propios:
+                continue
+            if mod in adu:
+                usados.setdefault(mod, set()).add(os.path.basename(rel))
+            else:
+                sin_papeles.append(f"{rel} importa {mod}")
         if RED.search(t):
             salen.append(rel)
-    for r in sorted(set(raros)):
-        avis.append("[8] dependencia fuera de la biblioteca estandar: " + r)
+    for r in sorted(set(sin_papeles)):
+        hall.append("[8] programa de terceros que no paso por la aduana: " + r)
     for r in salen:
-        avis.append("[8] un instrumento importa un modulo de red: " + r)
-    if not raros and not salen:
-        ok.append("[8] los instrumentos usan solo la biblioteca estandar y ninguno sale a la red")
+        hall.append("[8] un instrumento sale a la red: " + r)
+    for mod in sorted(usados):
+        clase, ver = adu[mod]
+        ok.append(f"[8] {mod} paso la aduana ({clase}" + (f", solo la version {ver}" if ver not in ("—", "-", "") else "") + ")")
+    sin_fijar = [m for m in usados if adu[m][0] == "opcional" and not re.match(r"^\d+(\.\d+)+$", adu[m][1])]
+    for mod in sin_fijar:
+        hall.append(f"[8] {mod} esta en la aduana sin version exacta")
+    if not sin_papeles and not salen:
+        ok.append("[8] nada de terceros entra sin declarar, y ningun instrumento sale a la red")
+
+    # el estante envejece: el tomo de agentes es el primero
+    tomo = "05_Escuela/Biblioteca/Seguridad/08_Seguridad_de_agentes_de_IA.md"
+    f8 = git(raiz, "log", "-1", "--format=%ct", "--", tomo).strip()
+    if f8.isdigit():
+        dias = int((time.time() - int(f8)) / 86400)
+        (avis if dias > 90 else ok).append(f"[aprender] el tomo de seguridad de agentes no se revisa hace {dias} dias" + (": pedirle a la Escuela que lo actualice" if dias > 90 else ""))
 
     # 7 · ¿que quedo de fabrica, sin parche o sin dueño?
     fuente = os.path.join(raiz, "02_Agencia", "Area arquitectura", "Herramientas", "pre-commit")

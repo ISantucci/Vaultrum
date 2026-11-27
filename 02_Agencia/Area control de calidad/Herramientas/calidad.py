@@ -137,21 +137,114 @@ def cargar_excepciones(raiz):
 
 
 # ------------------------------------------------------------------ planilla
+def _filas_xlsx(ruta, hoja):
+    """Las filas de una hoja de un .xlsx, con los valores ya calculados. None si no esta.
+
+    Un .xlsx es un zip con XML adentro, y la biblioteca estandar lee las dos cosas.
+    Hasta el 2026-11-27 esto lo hacia openpyxl: era la unica dependencia de terceros
+    de un instrumento del gate, se bajaba sin version fijada, y la pasada de seguridad
+    la marco (SEG-001). Lee lo mismo que leia: texto, numeros, fechas y el valor
+    guardado de una formula.
+    """
+    import zipfile, datetime
+    import xml.etree.ElementTree as ET
+    M = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+    R = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
+    P = '{http://schemas.openxmlformats.org/package/2006/relationships}'
+    z = zipfile.ZipFile(ruta)
+    nombres = set(z.namelist())
+    rid = None
+    for s in ET.fromstring(z.read('xl/workbook.xml')).iter(M + 'sheet'):
+        if s.get('name') == hoja:
+            rid = s.get(R + 'id')
+    if rid is None:
+        return None
+    destino = None
+    for r in ET.fromstring(z.read('xl/_rels/workbook.xml.rels')).iter(P + 'Relationship'):
+        if r.get('Id') == rid:
+            destino = r.get('Target')
+    if not destino:
+        return None
+    destino = destino.lstrip('/') if destino.startswith('/') else 'xl/' + destino
+    textos = []
+    if 'xl/sharedStrings.xml' in nombres:
+        for si in ET.fromstring(z.read('xl/sharedStrings.xml')).iter(M + 'si'):
+            partes = [x.text or '' for x in si.findall(M + 't')]
+            partes += [x.text or '' for r_ in si.findall(M + 'r') for x in r_.findall(M + 't')]
+            textos.append(''.join(partes))
+    fechas = set()
+    if 'xl/styles.xml' in nombres:
+        est = ET.fromstring(z.read('xl/styles.xml'))
+        propios = {}
+        nf = est.find(M + 'numFmts')
+        if nf is not None:
+            for n in nf:
+                propios[int(n.get('numFmtId'))] = n.get('formatCode', '')
+        xfs = est.find(M + 'cellXfs')
+        if xfs is not None:
+            for i, xf in enumerate(xfs):
+                k = int(xf.get('numFmtId', 0))
+                codigo = re.sub(r'\[[^\]]*\]|"[^"]*"', '', propios.get(k, ''))
+                if 14 <= k <= 22 or 45 <= k <= 47 or re.search(r'[dmyhs]', codigo, re.I):
+                    fechas.add(i)
+
+    def columna(ref):
+        n = 0
+        for ch in ref:
+            if ch.isalpha():
+                n = n * 26 + (ord(ch.upper()) - 64)
+        return n - 1
+
+    filas = []
+    for row in ET.fromstring(z.read(destino)).iter(M + 'row'):
+        n = row.get('r')
+        while n and n.isdigit() and len(filas) < int(n) - 1:
+            filas.append([])
+        fila = []
+        for c in row.findall(M + 'c'):
+            i = columna(c.get('r', '')) if c.get('r') else len(fila)
+            while len(fila) < i:
+                fila.append(None)
+            tipo, v = c.get('t'), c.find(M + 'v')
+            if tipo == 'inlineStr':
+                val = ''.join(x.text or '' for x in c.iter(M + 't'))
+            elif v is None or v.text is None:
+                val = None
+            elif tipo == 's':
+                val = textos[int(v.text)]
+            elif tipo == 'b':
+                val = v.text == '1'
+            elif tipo in ('str', 'e'):
+                val = v.text
+            else:
+                try:
+                    num = float(v.text)
+                    if int(c.get('s', 0)) in fechas:
+                        d = datetime.datetime(1899, 12, 30) + datetime.timedelta(days=num)
+                        val = d.replace(microsecond=0) if num != int(num) or num < 1 else d
+                        if num < 1:
+                            val = val.time()
+                    else:
+                        val = int(num) if num == int(num) and 'E' not in v.text.upper() and '.' not in v.text else num
+                except ValueError:
+                    val = v.text
+            if val == '':
+                val = None
+            fila.append(val)
+        filas.append(fila)
+    return filas
+
+
 def leer_planilla(ruta):
     """Devuelve {id: {campo: valor}} de la hoja Bugs, o None si no se puede leer."""
     try:
-        import openpyxl
-    except ImportError:
-        return None
-    try:
-        wb = openpyxl.load_workbook(ruta, data_only=True)
+        filas = _filas_xlsx(ruta, 'Bugs')
     except Exception:
         return None
-    if 'Bugs' not in wb.sheetnames:
+    if filas is None:
         return None
-    ws = wb['Bugs']
     cab, out = None, {}
-    for fila in ws.iter_rows(values_only=True):
+    for fila in filas:
         if cab is None:
             if fila and fila[0] and str(fila[0]).strip() == 'Bug ID':
                 cab = [str(c).strip() if c else '' for c in fila]

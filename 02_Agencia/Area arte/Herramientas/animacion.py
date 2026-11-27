@@ -127,10 +127,35 @@ def leer_png_puro(ruta):
     return w, h, px, tiene_alfa
 
 
+def _aduana(nombre):
+    """La version que la aduana de seguridad acepta de un programa de terceros, o None.
+
+    Lee 02_Agencia/Area seguridad/Herramientas/aduana.txt. Si la version instalada
+    no es exactamente esa, el programa no se usa: se sigue por el camino propio.
+    """
+    d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(8):
+        if os.path.isfile(os.path.join(d, '00_START_HERE.md')):
+            break
+        d = os.path.dirname(d)
+    try:
+        with open(os.path.join(d, '02_Agencia', 'Area seguridad', 'Herramientas', 'aduana.txt'), encoding='utf-8') as f:
+            for l in f:
+                p = [x.strip() for x in l.split('|')]
+                if len(p) >= 3 and not l.lstrip().startswith('#') and p[0] == nombre:
+                    return p[2]
+    except OSError:
+        pass
+    return None
+
+
 def leer_png(ruta):
     if os.environ.get('VAULTRUM_SIN_PIL'):          # la prueba corre las dos lecturas
         return leer_png_puro(ruta)
     try:
+        import PIL
+        if getattr(PIL, '__version__', '?') != _aduana('PIL'):
+            return leer_png_puro(ruta)             # Pillow de otra version no pasa la aduana
         from PIL import Image
         im = Image.open(ruta)
         tiene_alfa = im.mode in ('RGBA', 'LA', 'PA') or (im.mode == 'P' and 'transparency' in im.info)
