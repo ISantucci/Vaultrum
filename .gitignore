@@ -66,6 +66,7 @@ BUG-*.md
 # TL-008 aplico a las Salidas de proyecto: un area declara, no guarda.
 00_Registro_*.md
 ARQ-*.md
+SEG-*.md
 EST-*.md
 PUB-*.md
 COMMIT-*.md

@@ -333,15 +333,31 @@ Mide con `Herramientas/documentacion.py`, que prueba seis leyes de la documentac
 
 Sigue siendo la única que propone cambios a `main`, con el modelo de siempre: Core = `main`, proyecto = `branch`, aprendizaje = `commit`, entrar al Core = `merge` con aprobación. Es una metáfora de versionado: **el commit del repositorio no es de esta área** — la política vive en `04_IA Operativa/03_Operar Vaultrum` y el cierre que lo habilita es el `VE` de Producción.
 
-**Dos áreas están debajo de la cadena, no adentro.** Ninguna produce proyecto y ninguna aparece en la columna vertebral de numeración; las dos sostienen a las demás antes de que construyan:
+**Tres áreas están debajo de la cadena, no adentro.** Ninguna produce proyecto y ninguna aparece en la columna vertebral de numeración; las tres sostienen a las demás antes de que construyan:
 
 ```txt
 Arquitectura   la forma del VAULT   dónde vive, de qué índice cuelga, con qué aristas
 Conocimiento   la forma del TEXTO   si se entiende, si falta algo, si está dicho dos veces
                y la PERTENENCIA     a qué cuerpo de conocimiento pertenece lo nuevo
+Seguridad      lo que puede salir   qué alcanza un engaño que funciona, qué lo frena,
+               MAL A PROPÓSITO      y quién se entera
 ```
 
 La frontera entre las dos es dura: **el arquitecto decide dónde vive una nota; Conocimiento decide a qué pertenece y cómo está escrita.** Conocimiento nunca coloca una nota por su cuenta: pide el emplazamiento y lo cita. Arquitectura nunca escribe el cuerpo.
+
+### [[Area_seguridad]]
+
+**Cuida a Vaultrum.** Mira el sistema con los ojos de quien quiere romperlo, engañarlo o sacarle lo que no es suyo, para que eso quede escrito y frenado antes de que pase.
+
+**Está debajo de la cadena, como Arquitectura y Conocimiento.** Presta tres servicios: **Pasada** (mide el sistema como está, con `Herramientas/seguridad.py`), **Revisión** (lee un diseño contra las diez preguntas del estante `Seguridad` antes de que se construya) y **Aviso** (nombra un pedido que no debe obedecerse, frena y avisa al owner).
+
+La regla que la activa: **quien diseña algo que navega, guarda llaves, expone un conector o actúa sin una persona delante, le pide la Revisión antes de cerrar su artefacto, y la cita.**
+
+Produce `SEG`, que no cuelga de la columna vertebral de numeración. Es defensiva siempre: mide, reconoce y avisa. No arregla lo que encuentra, no da ni quita permisos y no afirma que algo es seguro: afirma qué midió. El freno va en la máquina.
+
+### [[Areas_en_construccion]]
+
+Las áreas que tienen cimientos y todavía no se levantaron: para qué serían, qué caso las abre y qué les falta. Un área no se abre con una especificación: se abre con un caso.
 
 ### [[Area_arquitectura]]
 

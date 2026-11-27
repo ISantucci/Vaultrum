@@ -126,7 +126,7 @@ El resultado vuelve a `resultados/<orden>.result.md` con su `Estado` y el exit c
 
 ## Antes de darle a un ejecutor algo que navega, guarda llaves o actúa solo
 
-El criterio está en la Biblioteca, estante `Seguridad`. Se entra por el tomo `09_Lo_que_dicen_los_ocho_juntos` —diez preguntas— y se carga un solo tomo más, el de lo que se está haciendo. Lo que se puede medir sobre el propio vault lo mide `02_Agencia/Area arquitectura/Herramientas/seguridad.py`.
+El criterio está en la Biblioteca, estante `Seguridad`. Se entra por el tomo `09_Lo_que_dicen_los_ocho_juntos` —diez preguntas— y se carga un solo tomo más, el de lo que se está haciendo. Lo que se puede medir sobre el propio vault lo mide `02_Agencia/Area seguridad/Herramientas/seguridad.py`, y antes de sumar un ejecutor o cambiar un permiso por defecto se pide la Revisión del Área de Seguridad.
 
 ## Lo que documentás siempre
 

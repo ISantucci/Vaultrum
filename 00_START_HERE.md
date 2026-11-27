@@ -103,7 +103,7 @@ Entrada: `01_Indice VaultrumCore`
 
 ## [[02_Indice Agencia|02_Agencia]]
 
-La capa operativa. **Diez áreas** —ocho en la cadena, y Conocimiento y Arquitectura debajo de ella—, cada una autocontenida: trae sus sub-agentes, su método, su producto y su skill ejecutable. La salida de una es la entrada de la siguiente.
+La capa operativa. **Once áreas** —ocho en la cadena, y Conocimiento, Arquitectura y Seguridad debajo de ella—, cada una autocontenida: trae sus sub-agentes, su método, su producto y su skill ejecutable. La salida de una es la entrada de la siguiente.
 
 | Área | Produce | Responde |
 |------|---------|----------|

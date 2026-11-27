@@ -54,7 +54,7 @@ VE   validación de entrega: ¿es lo prometido?
 
 Una sigla con número —`TL-008`, `ARQ-033` (auditoría), `EST-024` (misión de estudio)— nombra un artefacto concreto, y en una nota es **procedencia**: de dónde salió la regla. Ese archivo no viaja en el paquete, así que en tu copia no se abre (ver *Lo que no está acá* en `00_START_HERE.md`).
 
-**Productor** es como se presenta el asistente al arrancar: la puerta de entrada, que pivotea entre las diez áreas. Las **table-stakes** son lo que un entregable trae sin que se lo pidan (en un juego: menú, pausa, fin de partida, volver a jugar). El **gate de cierre** es el conjunto de mediciones que corre antes de cada commit.
+**Productor** es como se presenta el asistente al arrancar: la puerta de entrada, que pivotea entre las áreas. Las **table-stakes** son lo que un entregable trae sin que se lo pidan (en un juego: menú, pausa, fin de partida, volver a jugar). El **gate de cierre** es el conjunto de mediciones que corre antes de cada commit.
 
 Cada artefacto está numerado, linkea hacia atrás a su insumo, y **no existe si su insumo no existe**. Eso es lo que impide que la IA se saltee pasos y que una entrega se dé por terminada porque compila. Y antes de abrir cada timeline, nueve **señales de parada** —fase sin declarar, deuda arrastrada entre entregas, dos entregas sin que el juego arranque, código sin diseño, entre otras— impiden apilar trabajo nuevo sobre deuda que nadie mira.
 
@@ -143,13 +143,13 @@ No es una obligación legal: la licencia cubre a Vaultrum, no lo que hacés con 
 | Capa | Qué es |
 |------|--------|
 | **01_VaultrumCore** | la base de conocimiento: SOLID, patrones, optimización, estructuras, algoritmos, managers, IA para juegos, calidad y testing, métricas de producto, principios de arte, los criterios de entrega y los **principios de juego** —lo que todo juego cumple para jugarse bien, empezando por el game feel— |
-| **02_Agencia** | las diez áreas que ejecutan y sostienen la cadena, cada una con sus agentes, flujos, salidas y su skill ejecutable |
+| **02_Agencia** | las once áreas que ejecutan y sostienen la cadena, cada una con sus agentes, flujos, salidas y su skill ejecutable |
 | **03_Comunidad** | gobernanza, contribución, licencia y marca, y la preparación de lo que el sistema publica |
 | **04_IA Operativa** | cómo una IA opera el vault sin inflarlo: tokens, prompteo, el pass GC y sus herramientas de medición |
 | **05_Escuela** | aprendizaje proactivo y la Biblioteca: fundamentos de experiencia, análisis de juegos por género, el mecanismo técnico (Construcción) y las fuentes que los sostienen |
 | `06_Proyectos` | **no viaja.** Es tu workspace: lo crea Producción al cerrar el seteo de tu primer proyecto |
 
-Catorce **skills ejecutables** —una por cada una de las diez áreas, más la Escuela, la Comunidad, AiCare y el Despacho— son lo que hace que la cadena corra en vez de quedarse en documentación.
+Quince **skills ejecutables** —una por cada una de las once áreas, más la Escuela, la Comunidad, AiCare y el Despacho— son lo que hace que la cadena corra en vez de quedarse en documentación.
 
 **Seis se registran y ocho se alcanzan.** Un asistente carga por adelantado el nombre y la descripción de cada skill registrada —la use o no— y ese presupuesto tiene tope. Vaultrum registra las áreas por donde el trabajo entra en frío (Producción, Arquitectura, Escuela, Comunidad, AiCare, Despacho) y deja las ocho de la cadena —Game Design, Level Design, UI/UX, Arte, Métricas, Programación, Calidad y Conocimiento— viviendo en su área, alcanzables por ruta desde el índice de la puerta. Existen igual y se usan igual: **descubrir cuesta presupuesto, alcanzar no cuesta nada**. El instalador verifica que ninguna quede sin camino.
 
