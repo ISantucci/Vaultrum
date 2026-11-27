@@ -47,6 +47,11 @@ el jugador no hace lo que el diseño esperaba (lo dice el MET)   → Game Design
 la intención original estaba mal capturada                      → Consultor Estratégico
 ```
 
+### Dos cosas más que el `VE` recorre
+
+- **La superficie de autoría.** Se verifica de la forma más barata que existe: abrir el entregable donde el owner dijo que lo iba a tocar, y tocar una cosa. Si no se puede, el estado es *Ajustar* aunque todo funcione. Criterio del Core: `La superficie de autoria`.
+- **Las decisiones tomadas en ausencia.** Si la entrega avanzó sin el owner y con su instrucción de avanzar, cada decisión que le tocaba a él es una fila de `5. Decisiones` del cuaderno, en estado `Delegado`: qué se decidió, qué se descartó y qué habría que tocar para revertirla. El `VE` las hereda y las recorre con el owner una por una; él confirma o revierte. Sin esa lista, la entrega no cierra por encima de CONDITIONAL GO. Lo irreversible —pisar archivos suyos, borrar, publicar, gastar, tocar el Core— no se decide en ausencia: queda como pregunta abierta y el hilo se pausa. Criterio del Core: `La decision en ausencia`.
+
 **Un `TL` no está entregado sin su `VE` en estado Cerrado, y un `VE` no cierra sin su `QA` en GO o CONDITIONAL GO** (gate definido en `02_Agencia/02_Indice Agencia.md`). Si el resultado es "funciona pero no es bueno", el estado correcto es *Ajustar*.
 
 

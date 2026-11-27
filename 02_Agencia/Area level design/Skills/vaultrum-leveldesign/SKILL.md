@@ -54,6 +54,8 @@ python3 "02_Agencia/Area conocimiento/Herramientas/documentacion.py" "<ruta del 
 Si no da **EN LEY**, el paso cierra en **Ajustar** y el `LDS` no se entrega: Conocimiento entra por el gate (`01_Copiloto_Documentacion`). El `pre-commit` mide lo mismo, pero `06_Proyectos/` no se commitea, así que ahí llega tarde y frena a quien no lo escribió. Regla de borde **Forma**, en `02_Indice Agencia`. El `LDS` todavía no tiene contrato de secciones: el instrumento mide su insumo, sus números y sus rutas, y lo que no mide lo dice.
 
 
+**Un nivel, una fuente.** Si el mismo nivel tiene que existir como dato del motor, como mapa del `LDS` y como entrada de una simulación, se escribe una vez y lo demás se genera. El generador se archiva como instrumento junto al `LDS`, y la prueba es regenerar y ver el diff vacío. Cuál de los formatos es la fuente lo decide dónde va a tocar el owner. Criterios del Core: `La fuente unica y el identificador derivado` y `La superficie de autoria`.
+
 ## Estado del paso
 
 Al cerrar, declará el estado (vocabulario común de la Agencia — no confundir con el estado del artefacto en su índice):

@@ -160,6 +160,13 @@ Una verificación sin alcance declarado **se lee como cierre** y produce el fals
 
 Ejemplo real (`EJ-003`): compilar 17 scripts fuera del motor contra un stub de la API cerró sintaxis, tipos y firmas, no cerró nada de runtime, y encontró un bug que solo habría aparecido al abrir el editor.
 
+### Cuando el original no está, y cuando un dato vive en dos formatos
+
+- **El sustituto va antes del volumen.** Si el entorno no puede correr el destino real, el harness o el simulador se arma antes de escribir el grueso, con firmas reales, y se archiva como instrumento. El `EJ` declara por qué se usó y qué deja sin probar. Criterio del Core: `La fidelidad del sustituto`.
+- **Un dato, una fuente.** Lo que tiene que existir en dos formatos se escribe una vez y se genera; los identificadores de lo generado se derivan del contenido, nunca al azar. El generador se archiva junto a su salida y la prueba es regenerar y ver el diff vacío. Criterio del Core: `La fuente unica y el identificador derivado`.
+- **Antes de repartir, el contrato.** Nombres y firmas, esquema, restricciones y qué no tocar. Criterio del Core: `El contrato antes del reparto`.
+- **En Unity**, antes de escribir el `SOL` se lee `05_Lecciones_de_motor_Unity` de la Biblioteca: cinco cosas que compilan limpio y rompen el proyecto.
+
 ## Checklist de cierre (Revisor)
 
 ```

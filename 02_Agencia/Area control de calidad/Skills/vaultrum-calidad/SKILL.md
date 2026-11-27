@@ -129,6 +129,8 @@ Decisión: **Aceptada** (empieza el pase) · **Condicional** (se declara qué á
 
 En perfil Ligero se acota al camino afectado y se declara qué se omitió. **Si el humo tarda más de unos minutos, dejó de ser humo.**
 
+**Si el destino real no corre en este entorno**, el piso es un sustituto ejecutable —harness con stubs, simulador— y se construye **antes** del volumen de código, no después para certificarlo. El `QA` dice contra qué se midió y lleva las dos líneas del intercambio: por qué el sustituto y no el original, y qué deja de estar probado por usarlo. El sustituto se archiva como instrumento junto al `QA`. Criterio del Core: `La fidelidad del sustituto`.
+
 ## Paso 4 — Pase de prueba (Ejecutor + Triador)
 
 Tres capas, y ninguna reemplaza a las otras:
@@ -152,6 +154,8 @@ Triage de cada hallazgo: validez · severidad (la fijás vos, sale del comportam
 **Si el hilo tiene interacción en tiempo real, el feel entra al pase** (`08 - El feel se prueba en gris y se cierra jugando`, en el Core): sin audio, sin capa 3, la pregunta de las tres, video a 1/4 y eventos por minuto, más el peor caso de acumulación en el Profiler. Leer el código no verifica el feel. Si nadie pudo jugar la build, el feel va al `QA` como **no verificado**, con esas palabras.
 
 Llená la matriz de cobertura mientras ejecutás, no al final: `sí` / `no` / `na:razón`, sin celdas vacías.
+
+**Pase adversarial con blancos.** En un proyecto de motor, entre el gate de compilación y el `VE` se corre un pase que busca lo que compila limpio y falla al correr: recarga de escena, orden de ejecución, instancias duplicadas, suscripciones que se filtran, exploits de economía, tiempo en pausa. La lista de blancos de Unity está en la Biblioteca, en `05_Lecciones_de_motor_Unity`; se lee esa ficha y no se improvisa la lista.
 
 ## Paso 5 — Gate (Validador de Gate)
 

@@ -21,6 +21,22 @@ Trabaja sobre cuatro responsabilidades:
 
 ---
 
+## El hueco está en la bibliografía, no en el índice
+
+Cuando el pedido llega abierto —*"sumá algo que valga la pena"*— el hueco no se busca preguntando qué tema falta: se busca leyendo **qué cita cada pieza que ya está escrita**. Un inventario por tema dice qué hay; no dice qué falta debajo de lo que hay.
+
+Tres cortes, y los tres devuelven un dato:
+
+```txt
+áreas contra estantes     ¿qué área produce salidas sin una sola fuente propia?
+citas de cada libro       ¿qué libro se escribió recombinando el canon, sin fuente de su tema?
+fallos nombrados          ¿qué fallo declara un libro sin que nada explique cómo se resuelve?
+```
+
+Es anterior al dedup: el dedup pregunta *¿ya está?*; esto pregunta *¿hacía falta?*. Encontrar el hueco no lo cierra: catalogar fuentes sin destilar ningún libro deja la Biblioteca más grande y con el mismo atraso. Lo que se descarta se anota con su motivo, para que no vuelva a proponerse. La Biblioteca tiene que ser rica en contenido que valga y sirva (decisión del owner, 2026-11-27).
+
+---
+
 ## Cuándo se activa
 
 Es la puerta de entrada de la Escuela: nada arranca sin pasar por acá. Se dispara por:

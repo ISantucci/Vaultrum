@@ -104,6 +104,16 @@ lo que la vista NO hace      confirmar una regla. Para eso esta el numero.
 
 Por eso un gate mecanico **no se aprueba mirando**, ni siquiera cuando quien mira construyo la cosa y esta seguro. Sobre todo entonces: el que construye es el peor juez de lo que construyo, porque revisa contra lo que quiso hacer y no contra lo que hizo.
 
+## La extension: el gate tambien es la posicion
+
+Agregada el 2026-11-27. Todo lo de arriba mira el **cierre** de un paso. El mismo criterio vale para el **lugar** que un área ocupa en la cadena:
+
+> **La autoridad para condicionar el trabajo de otra area se sostiene en poder probar lo que se afirma.**
+
+Un área que entra antes que otra y le dicta algo está poniendo un gate adelantado. Si no trae instrumento, ese gate es una intención con turno previo: bloquea sin poder demostrar. El desarrollo completo, con las tres preguntas para revisar un área, está en `Posicion de un area en la cadena`.
+
+---
+
 ## Cuando NO aplica
 
 - **No todo tiene que ser un gate.** Un gate por cada criterio produce una cadena que nadie corre. Los gates van en los bordes —entrada, ramas opcionales, salida— porque ahi es donde falla.

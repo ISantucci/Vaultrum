@@ -58,6 +58,8 @@ Primero misión (gap + presupuesto + barra). Después investigación con citas. 
 - **AiCare — ANTES:** validá el presupuesto y medí el contexto base. Si falta gap/presupuesto/barra, no arranca.
 - Registrá la misión en `05_Escuela/Salidas/EST-XXX_Mision_<nombre>.md`.
 
+- **Si el pedido llega sin tema, el hueco se busca en la bibliografía.** Leé qué cita cada pieza ya escrita, no qué tema falta en el índice: un área sin fuente propia, un libro escrito por recombinación del canon, un fallo nombrado sin respuesta. El método está en el charter del Bibliotecario.
+
 ### 2. Investigador — junta material con citas
 
 - Buscá fuentes pertinentes (juegos, libros, papers, referencias).

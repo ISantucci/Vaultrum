@@ -80,6 +80,18 @@ Los dos son verificaciones parciales. El juicio global cubre la impresion de con
 
 ---
 
+## Corolario — cuando lo verificado es un conjunto, el alcance va por registro
+
+El relevamiento de 118 defensas marcó cada entrada con `verified: true/false`: 8 contra la fuente en vivo, 110 de conocimiento previo. Eso permitió cerrar sin mentir —la deuda quedó **contada**— y permitió reparar después: las entradas con nulos se detectaron porque estaban marcadas.
+
+> **`Verificacion parcial declarada` declara el alcance por párrafo. Cuando lo verificado es un conjunto, el alcance se declara por registro: un relevamiento sin marca de procedencia por dato no cierra.**
+
+`verified: false` no es vergüenza. Es lo que hace auditable la deuda.
+
+Origen: `La fidelidad del sustituto`, de donde sale este corolario (2026-11-27).
+
+---
+
 ## Cuando NO aplica
 
 - **No sustituye al gate.** Una verificacion parcial, por bien declarada que este, no cierra lo que el gate exige. Si el gate pide el entregable corriendo, el gate pide el entregable corriendo.

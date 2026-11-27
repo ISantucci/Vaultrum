@@ -64,6 +64,10 @@ vectores como intención, normalización y sus trampas, lerp y su dependencia de
 
 dónde vive cada contenido para que se edite sin código (escena, prefab, ScriptableObject), un valor en un solo lugar, la partida sobre copias, dependencias en `Start`, el canal de ejecución no decide la forma, generadores de una sola vez, las dos lecturas de un proyecto que ya existe · EST-017 Mision Proyecto editable en Unity · En la Biblioteca
 
+### [[05_Lecciones_de_motor_Unity|Lecciones de motor Unity]]
+
+cinco hechos de Unity que compilan limpio y rompen el proyecto (enum serializado, `.meta`, clase y archivo, objeto persistente y recarga, variantes de shader en la build) y la lista de blancos del pase adversarial · EST-029 Mision Lecciones de motor Unity · En la Biblioteca
+
 ---
 
 ## Regla

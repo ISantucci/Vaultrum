@@ -33,12 +33,15 @@ BLOQUE 2 — FORMA JUGABLE      qué pasa cuando alguien lo juega
   3. ¿Qué hace el jugador momento a momento? (el verbo principal)
   4. ¿Cuál es su objetivo? ¿Cómo gana y cómo pierde?
   5. ¿Cuántos jugadores, y en qué plataforma?
+     ¿En qué hardware tiene que correr, y a cuántos cuadros por segundo?
   6. ¿2D o 3D? ¿Qué cámara / perspectiva?
   7. ¿Con qué se controla? (teclado, mouse, gamepad, touch)
 
 BLOQUE 3 — ALCANCE Y ENTORNO  qué entra en la primera entrega
   8. ¿Qué tiene que estar en la primera entrega, y qué queda
      explícitamente AFUERA?
+     ¿Y dónde vas a querer tocar lo que entreguemos? (en la escena o el
+     Inspector, en un asset de datos, en código, o no lo vas a tocar)
   9. ¿Cuánto tenés? (tiempo, sesiones, presupuesto de prompts)
  10. ¿Motor y versión instalada?  -> NO se asume: se detectan las
      instaladas y elige el owner
@@ -55,6 +58,11 @@ BLOQUE 5 — LÍMITES Y CIERRE   contra qué se valida
 ```
 
 La 15 no es decorativa: **es lo que después firma el `VE`.** Sin ella, la validación de entrega se valida contra el papel del Productor y no contra la intención del owner.
+
+Dos de las quince traen una segunda línea desde el 2026-11-27, y ninguna de las dos se deduce:
+
+- **La 5 pregunta el rendimiento.** Si hay número, se abre un `RQ` de rendimiento como cualquier table-stake. Si la respuesta es "no sé", queda como faltante declarado y el `QA` escribe `na:sin presupuesto declarado` con una razón trazable a una pregunta que sí se hizo.
+- **La 8 pregunta la superficie de autoría.** Las cuatro respuestas son válidas; la que no vale es no haber preguntado. La respuesta se escribe en el cuaderno y **condiciona el `SOL` antes de que se escriba**. Si cambia a mitad de camino, es un cambio de alcance con su costo. Criterio del Core: `La superficie de autoria`.
 
 ### Proyecto ya empezado — no se hacen las quince
 

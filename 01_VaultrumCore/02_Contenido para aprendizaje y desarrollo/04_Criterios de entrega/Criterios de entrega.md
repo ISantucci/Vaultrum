@@ -36,6 +36,16 @@ La superficie del ejecutor           cuatro superficies, la spec correcta en las
 Conocimiento cargado o archivado     un libro y una seccion entera del Core sin consumidor
 ```
 
+Los siete siguientes entraron el 2026-11-27, aprobados uno por uno por el maintainer. Dos vienen de ordenar el propio vault —`Posicion de un area en la cadena` y `La contencion se enlaza y la cadena se nombra`— y cinco de una serie de tres entregas de un mismo proyecto, corridas en parte sin el owner y con trabajo repartido en paralelo:
+
+```txt
+La superficie de autoria            una entrega entera rehecha sin cambiar una regla
+La fidelidad del sustituto          tres sustitutos, los tres con su distancia escrita
+La fuente unica y el identificador  un archivo, cinco derivados, regenerar sin romper
+La decision en ausencia             una entrega decidida de noche y heredada punto por punto
+El contrato antes del reparto       cinco frentes en paralelo, uno con el contrato vago
+```
+
 Es tambien la unica parte del Core que nacio del uso del propio sistema y no de bibliografia externa. Eso la hace la mas fragil y la que mas evidencia necesita antes de crecer: una nota entra aca cuando una entrega real la produjo, no cuando suena razonable.
 
 ---
@@ -191,6 +201,112 @@ Usar esta nota al **escribir cualquier mecanismo que lea declaraciones sobre art
 
 ---
 
+## [[Posicion de un area en la cadena]]
+
+> **Un área que solo puede entrar después de que otra cerró está condenada a acomodar, no a decidir.**
+
+El criterio que le exige algo a un **área** y no a una entrega. Extiende `Gates verificables` del cierre a la posición.
+
+Responde:
+
+- cómo se nota que un área está mal ubicada en el tiempo;
+- por qué adelantarla sin instrumento solo adelanta la discusión;
+- qué tres cosas declara el charter de un área completa.
+
+Usar esta nota al **definir un área nueva o revisar una existente**.
+
+---
+
+## [[La contencion se enlaza y la cadena se nombra]]
+
+> **Un link es la respuesta a "¿de quién cuelga esto?", nunca a "¿de dónde salió?".**
+
+Responde:
+
+- por qué la cadena de insumos no entra en un árbol en ninguna dirección;
+- quién de los dos enlaza: el que sabe primero;
+- cuándo un índice es un escalón y cuándo un descanso.
+
+Usar esta nota al **emplazar cualquier estructura donde conviven una jerarquía y un flujo**.
+
+---
+
+## [[La superficie de autoria]]
+
+> **Una entrega se define también por dónde el que la recibe va a poder meter la mano.**
+
+Hermana de `La superficie del ejecutor`: aquella mira al que construye, ésta al que recibe.
+
+Responde:
+
+- por qué dos entregas con el mismo contenido y otra forma no son la misma entrega;
+- qué pregunta fija se hace antes del primer requerimiento;
+- cómo la verifica la validación de entrega: tocando una cosa.
+
+Usar esta nota en el **relevamiento, antes de escribir el primer requerimiento**.
+
+---
+
+## [[La fidelidad del sustituto]]
+
+> **Un sustituto que miente es peor que no tenerlo.**
+
+La pregunta anterior a los criterios sobre instrumentos: contra qué se mide cuando el original no está.
+
+Responde:
+
+- por qué el sustituto se construye antes del volumen y no para certificarlo;
+- por qué un stub que "ayuda" mintiendo una firma no sirve, y por qué un simulador necesita dos varas;
+- qué dos líneas acompañan siempre a un resultado medido contra un sustituto.
+
+Usar esta nota cuando **algo ocupe el lugar del original en una medición**: stub, mock, simulador, dato de memoria.
+
+---
+
+## [[La fuente unica y el identificador derivado]]
+
+> **Un dato que necesita existir en dos formatos se escribe una vez y se genera N veces.**
+
+Responde:
+
+- cómo se distingue la fuente de sus derivados;
+- por qué un generador con identificadores al azar sirve una sola vez;
+- cuál es la prueba de una línea: regenerar y ver el diff vacío.
+
+Usar esta nota cuando **el mismo dato tenga que vivir en dos o más formatos**, en código o en documentación.
+
+---
+
+## [[La decision en ausencia]]
+
+> **En ausencia de quien decide no se frena ni se pregunta al vacío: se decide lo recomendado, se declara, y el que vuelve aprueba o revierte punto por punto.**
+
+Responde:
+
+- las cuatro partes que lo vuelven un procedimiento y no una actitud;
+- qué no se decide nunca en ausencia: lo irreversible;
+- por qué la lista de decisiones es insumo de la validación y no su reemplazo.
+
+Usar esta nota cuando **el trabajo avance sin el que decide, con instrucción explícita de avanzar**.
+
+---
+
+## [[El contrato antes del reparto]]
+
+> **Antes de repartir trabajo entre ejecutores se firma el contrato: nombres, firmas, esquema y restricciones.**
+
+La tercera pregunta de la delegación, junto a `La superficie del ejecutor` (¿puede?) y `La decision en ausencia` (¿quién decide?).
+
+Responde:
+
+- qué se firma: la superficie por donde las piezas se van a tocar;
+- por qué lo secuencial de una cadena es el gate y no la producción;
+- qué cuatro campos alcanzan.
+
+Usar esta nota antes de **repartir trabajo entre más de un ejecutor**.
+
+---
+
 ## Como se relacionan
 
 Los tres cubren momentos distintos de la misma entrega:
@@ -205,6 +321,13 @@ al escribir el gate   → Alcance del instrumento           (si la comprobacion 
                       → La declaracion y su sujeto         (sobre que cosa habla, y si sigue ahi)
 antes de delegar      → La superficie del ejecutor        (si el otro puede, no si sabe)
 antes de escribir     → Conocimiento cargado o archivado  (si lo escrito le va a llegar a alguien)
+en el relevamiento    → La superficie de autoria           (donde va a tocar el que recibe)
+al medir sin original → La fidelidad del sustituto         (contra que se mide, y que tan lejos esta)
+al generar            → La fuente unica y el identificador (un dato, una fuente, regenerable)
+antes de repartir     → El contrato antes del reparto      (por donde se tocan las piezas)
+sin el que decide     → La decision en ausencia            (que se decide, que se declara, que espera)
+al disenar un area    → Posicion de un area en la cadena   (cuando entra y con que prueba)
+al ubicar una nota    → La contencion se enlaza y la cadena se nombra
 ```
 
 El primero define la vara. El segundo define como se habla de una medicion incompleta. El tercero define como se comprueba sin depender del juicio de quien mira. El cuarto cierra el circulo: comprueba la comprobacion.
@@ -233,6 +356,14 @@ Direccion de falla        → las mismas cuatro, mas la Escuela (su dedup autori
 La superficie del ejecutor → Programacion (el SOL y su Contrato de ejecucion) y la capa
                             de Despacho, que es la que reparte entre ejecutores
 Conocimiento cargado      → Escuela y Conocimiento, y toda skill que declare de que lee
+La superficie de autoria  → Produccion (relevamiento y VE) y Programacion (el SOL)
+La fidelidad del sustituto → Control de Calidad y Programacion
+La fuente unica           → Level Design y Programacion (los generadores), Arquitectura
+                            y Conocimiento (que el vault no se repita)
+El contrato antes del reparto → Programacion y la capa de Despacho; el indice de la Agencia
+La decision en ausencia   → Produccion (el cuaderno y el VE) y la IA Operativa
+Posicion de un area       → Arquitectura, al definir o revisar un area
+La contencion y la cadena → Arquitectura (emplazamiento) y toda area que escribe salidas
 ```
 
 Si una skill y esta seccion divergen, la seccion es la fuente de criterio y la skill es el procedimiento. Se corrige la skill.
