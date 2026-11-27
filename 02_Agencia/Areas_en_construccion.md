@@ -108,8 +108,27 @@ Lo que ya hay: la firma en la Biblioteca, y un grabador de sesión que anota qu�
 
 ---
 
+## Optimización
+
+```txt
+la pregunta        ¿esto rinde lo que tiene que rendir, en cada frente, y cuanto cuesta que rinda?
+por que no es      Programacion optimiza cuando hay encargo, y lo hace bien. Lo que nadie
+una silla de otra  tiene es la vista de todos los frentes juntos: un arreglo en uno suele
+                   pagarse en otro
+el caso que la     decision del owner (2026-11-27): quiere un agente por frente. El primer
+abre               presupuesto de rendimiento declarado en un proyecto le da su primer trabajo
+lo que falta       que Produccion pregunte al abrir cuanto rendimiento necesita el entregable;
+                   un instrumento por frente; la frontera escrita con Programacion y con AiCare
+donde entraria     adentro: con el presupuesto antes del SOL, y con la medicion antes del QA
+```
+
+Los frentes, uno por agente: tiempo de cuadro y CPU, memoria, gráficos y dibujado, tiempos de carga, tamaño del entregable, red. El consumo de la propia IA ya tiene dueño: es de AiCare.
+
+Una evaluación anterior había concluido que el área no hacía falta, porque el corte estaba en la entrada de la cadena: nadie preguntaba cuánto rendimiento se necesitaba. Esa pregunta entra al relevamiento. El área la decidió el owner después, por otra razón: los frentes son muchos y cada uno pide a alguien que lo mire.
+
+---
+
 ## Lo que se evaluó y no entra
 
 Operación en vivo y soporte a jugadores: no hay juego publicado que las pida. Si eso cambia, se vuelven a medir.
 
-Optimización: ya se evaluó y la respuesta fue no. El corte estaba en la entrada de la cadena, no en un área que faltara.
