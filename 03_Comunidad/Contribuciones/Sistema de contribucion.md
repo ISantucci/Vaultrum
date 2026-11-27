@@ -270,7 +270,7 @@ La propuesta debe estar justificada y aprobada antes de aplicarse.
 
 ### Aporte importante a VaultrumCore — +21
 
-Aporte que mejora el núcleo de conocimiento y criterio de Vaultrum.
+Aporte que mejora el núcleo de conocimiento y criterio de Vaultrum. Al Core se aporta por propuesta: cuenta cuando el maintainer la acepta y la escribe.
 
 Ejemplos:
 

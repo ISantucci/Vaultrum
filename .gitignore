@@ -103,10 +103,6 @@ _DECISIONES_*.txt
 # y un permiso de PowerShell adentro. Misma regla que proyecto.local.txt.
 .claude/settings.local.json
 
-# La passphrase de Modo Owner de ESTA copia (v1.0). owner.json es la del
-# maintainer y viaja; owner.local.json es la tuya, la crea owner.py, y no viaja.
-04_IA Operativa/owner.local.json
-
 # Excepciones sobre artefactos de TUS proyectos (v1.0). Cada instrumento lee su
 # excepciones.txt, que viaja, y su excepciones.local.txt, que no: las excepciones
 # que nombran un TL, un VE o un archivo de 06_Proyectos son historial de uso.

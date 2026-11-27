@@ -1,0 +1,6 @@
+# Vaultrum: quien revisa que.
+# Todo pull request espera la revision del maintainer. El Core, ademas, no recibe
+# pull requests: se propone por issue y lo escribe el maintainer
+# (03_Comunidad/Gestion/GOVERNANCE.md, 04_IA Operativa/05_Modo_Operacion.md).
+*                    @ISantucci
+/01_VaultrumCore/    @ISantucci

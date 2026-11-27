@@ -19,7 +19,7 @@
       - la bandeja sale de donde vive ESTE archivo ($PSScriptRoot);
       - la raiz del vault se busca hacia arriba, por 00_START_HERE.md;
       - el proyecto NO se adivina: es un dato de esta maquina, y vive en
-        proyecto.local.txt (que no se versiona, igual que .owner.local.json).
+        proyecto.local.txt (que no se versiona: es un dato de cada maquina).
 
     Y la otra regla del Core, `La superficie del ejecutor`: antes de gastar una
     ejecucion se comprueba que se PUEDE ejecutar -- que claude existe, que el

@@ -34,6 +34,10 @@
 #  Una copia que nadie compara deriva, y el sintoma es que dos harnesses reciben
 #  instrucciones distintas del mismo vault sin que nada proteste.
 #
+#  Y una regla que no es medicion: en una rama aporte/..., un commit que toca
+#  01_VaultrumCore o las llaves del sistema no entra. El Core lo escribe solo el
+#  maintainer (GOVERNANCE, 05_Modo_Operacion: Modo Aporte).
+#
 #  Para saltearlo a proposito:  git commit --no-verify
 #  Un desvio deliberado se declara en el excepciones.txt del area que mide.
 # ============================================================================
@@ -66,6 +70,22 @@ corre() {                       # corre <etiqueta> <script> [flags...]
   [ -f "$SCRIPT" ] || { echo "gate: falta $ETIQUETA - medicion no disponible, sigo."; return 0; }
   "$PY" "$SCRIPT" "$RAIZ" "$@" --verificar || FALLO=1
 }
+
+# La regla del aporte. core.quotePath=false: sin eso, git escribe entre comillas
+# las rutas con acentos y la regla no las reconoceria.
+RAMA=$(git symbolic-ref --short -q HEAD)
+case "$RAMA" in
+  aporte/*)
+    TOCA=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMRD |
+      grep -E '^(01_VaultrumCore/|CLAUDE\.md$|AGENTS\.md$|LICENSE$|04_IA Operativa/05_Modo_Operacion\.md$|04_IA Operativa/owner\.json$|03_Comunidad/Gestion/)')
+    if [ -n "$TOCA" ]; then
+      echo "APORTE FUERA DE LEY: la rama $RAMA toca lo que solo escribe el maintainer:"
+      echo "$TOCA" | sed 's/^/  /'
+      echo "  Lo del Core se propone por issue (Propuesta para el Core); las llaves no se tocan."
+      FALLO=1
+    fi
+    ;;
+esac
 
 corre "privacidad.py"      "$PRIV"
 

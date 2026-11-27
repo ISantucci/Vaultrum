@@ -153,7 +153,7 @@ Catorce **skills ejecutables** —una por cada una de las diez áreas, más la E
 
 **Seis se registran y ocho se alcanzan.** Un asistente carga por adelantado el nombre y la descripción de cada skill registrada —la use o no— y ese presupuesto tiene tope. Vaultrum registra las áreas por donde el trabajo entra en frío (Producción, Arquitectura, Escuela, Comunidad, AiCare, Despacho) y deja las ocho de la cadena —Game Design, Level Design, UI/UX, Arte, Métricas, Programación, Calidad y Conocimiento— viviendo en su área, alcanzables por ruta desde el índice de la puerta. Existen igual y se usan igual: **descubrir cuesta presupuesto, alcanzar no cuesta nada**. El instalador verifica que ninguna quede sin camino.
 
-Los instrumentos son 32 scripts versionados. El **gate de cierre** que corre antes de cada commit son seis mediciones hechas con cinco de ellos —`privacidad.py` corre siempre; las otras cinco, cuando el commit toca notas—: `grafo.py` y `grafo.py --paquete` (la forma del vault, en tu disco y en lo que se clona), `gemelos.py` (las copias que deben ser idénticas), `documentacion.py` (la forma del texto), `requerimientos.py` (lo entregado está archivado y lo pendiente, a la vista) y `privacidad.py` (el paquete no nombra tus proyectos).
+Los instrumentos son 31 scripts versionados. El **gate de cierre** que corre antes de cada commit son seis mediciones hechas con cinco de ellos —`privacidad.py` corre siempre; las otras cinco, cuando el commit toca notas—: `grafo.py` y `grafo.py --paquete` (la forma del vault, en tu disco y en lo que se clona), `gemelos.py` (las copias que deben ser idénticas), `documentacion.py` (la forma del texto), `requerimientos.py` (lo entregado está archivado y lo pendiente, a la vista) y `privacidad.py` (el paquete no nombra tus proyectos).
 
 ---
 
@@ -178,17 +178,26 @@ El repo trae además `.claude/settings.json` con un hook de Claude Code: en cada
 
 ---
 
-## Modificar el sistema en tu copia (Modo Owner)
+## Qué podés mejorar, y qué no
 
-El asistente arranca en **Modo Vaultrum**: usa el sistema para tu proyecto, pero no toca sus skills, flujos ni índices. Para modificar el sistema —adaptarlo, o preparar una mejora para proponer— hace falta el **Modo Owner**, que se habilita pedido por pedido con una passphrase.
-
-La que viaja en el repo (`04_IA Operativa/owner.json`) es la del maintainer. Creá la tuya una vez:
-
-```bash
-python "04_IA Operativa/Herramientas/owner.py"
+```txt
+01_VaultrumCore                    NO se toca. Se propone: issue "Propuesta para el Core".
+                                   Si entra, la escribe el maintainer.
+las llaves del sistema             NO se tocan: 05_Modo_Operacion, owner.json, CLAUDE.md,
+                                   AGENTS.md, LICENSE, 03_Comunidad/Gestion
+02_Agencia · 03_Comunidad ·        SÍ: rama aporte/<tema> y pull request.
+04_IA Operativa · 05_Escuela       El maintainer revisa todo; lo estructural necesita su OK.
 ```
 
-Te pide una frase de tres palabras o más y escribe `owner.local.json`, que no se versiona. Desde ahí, en tu copia, el asistente verifica contra tu frase. El procedimiento completo está en `04_IA Operativa/05_Modo_Operacion.md`.
+**El Core lo escribe solo el maintainer.** Es el criterio que hace a Vaultrum ser Vaultrum, y por eso no recibe cambios directos: si algo del Core te parece mal o te falta, abrí un issue con la plantilla *Propuesta para el Core*.
+
+**Las agencias y las capas transversales están abiertas.** Para mejorar una:
+
+```bash
+git checkout -b aporte/<tema>
+```
+
+En esa rama el asistente trabaja en **Modo Aporte**: edita las agencias, la Comunidad, IA Operativa y la Escuela, y nunca el Core. El gate de cierre frena cualquier commit de la rama que toque el Core o las llaves. Después abrís un pull request. Las reglas completas están en `04_IA Operativa/05_Modo_Operacion.md`.
 
 ---
 
@@ -209,7 +218,7 @@ Si solo querés estudiar el criterio, revisar patrones o usar la Biblioteca, no 
 
 **Un commit frenado por el gate.** El mensaje dice qué medición falló y cómo ver su informe completo. Si fue `privacidad.py`, una nota del sistema nombra uno de tus proyectos: reescribila sin el nombre, o, si es una palabra común que coincide, declarala en `06_Proyectos/privado.txt` con la forma `ruta | término | razón`.
 
-**El asistente me pide una passphrase.** Es el Modo Owner: ver *Modificar el sistema en tu copia*, más arriba.
+**El asistente me pide una passphrase.** Es el Modo Owner, y es solo del maintainer. Si querés mejorar una agencia, trabajá en una rama `aporte/...`; si es algo del Core, abrí un issue (ver *Qué podés mejorar, y qué no*).
 
 **Bajé el .zip en vez de clonar.** Funciona, pero sin git no hay gate de cierre. El instalador te lo avisa como opcional.
 
@@ -229,7 +238,7 @@ Lo que falta es **salir del dominio**: tres muestras, tres videojuegos. Sigue si
 
 ## Proponer mejoras
 
-Las propuestas son bienvenidas: abrí un *issue* con el problema, dónde vive y qué proponés, o directamente un *pull request* (`git commit -s`). Para preparar el cambio con el asistente, creá antes tu passphrase (Modo Owner, arriba). El gate de cierre va a medir tu cambio igual que mide los del autor.
+Las propuestas son bienvenidas. Para el Core, un *issue* con la plantilla *Propuesta para el Core*. Para todo lo demás, un *pull request* desde una rama `aporte/<tema>`, con los commits firmados (`git commit -s`). El gate de cierre va a medir tu cambio igual que mide los del autor, y el maintainer revisa cada pull request antes de que entre.
 
 Cómo contribuir y qué implica: `03_Comunidad/Contribuciones/CONTRIBUTING.md` (GitHub lo encuentra por `.github/CONTRIBUTING.md`, que solo lo señala).
 

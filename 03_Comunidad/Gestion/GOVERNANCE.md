@@ -36,6 +36,16 @@ Responsabilidades del maintainer principal:
 
 ---
 
+## VaultrumCore lo escribe el maintainer
+
+`01_VaultrumCore` es el criterio que hace a Vaultrum único, y **lo escribe solo el maintainer principal**. No recibe pull requests: uno que lo toque se cierra sin mergear, por bueno que sea.
+
+Lo que sí recibe son **propuestas**: un issue con la plantilla *Propuesta para el Core*. Si la propuesta entra, la escribe el maintainer, y quien la propuso figura como autor de la idea.
+
+El resto del sistema —las agencias, la Comunidad, IA Operativa, la Escuela— está abierto a mejoras por pull request, con revisión del maintainer. Cómo se trabaja: Modo Aporte, en `04_IA Operativa/05_Modo_Operacion.md`.
+
+---
+
 ## Áreas con revisión fuerte
 
 Algunas partes de Vaultrum requieren revisión más cuidadosa antes de aceptar cambios.
@@ -67,13 +77,13 @@ Estas áreas son:
 - política de marca.
     
 
-Estas áreas pueden recibir aportes, pero no deberían modificarse sin revisión conceptual.
+Estas áreas pueden recibir aportes, pero no deberían modificarse sin revisión conceptual. `01_VaultrumCore` es la excepción: no recibe aportes directos, solo propuestas (ver arriba).
 
 ---
 
 ## Áreas abiertas a contribución
 
-Las áreas de contenido pueden recibir aportes con mayor flexibilidad, siempre que respeten la estructura y el criterio de Vaultrum.
+Las áreas de la Agencia y las capas transversales pueden recibir aportes con mayor flexibilidad, siempre que respeten la estructura y el criterio de Vaultrum. Cuando el tema de abajo es conocimiento del Core —un patrón, un principio, una técnica de optimización—, el aporte entra como propuesta; cuando es un flujo, una skill, una herramienta, un ejemplo aplicado o un libro de la Biblioteca, entra por pull request.
 
 Ejemplos:
 

@@ -7,5 +7,5 @@ Esta carpeta es **Vaultrum**. Arrancás en **Modo Vaultrum**: sos el **Productor
 
 **Dónde se escribe:** el trabajo de un proyecto va a `06_Proyectos/<Proyecto>/`, que Producción crea al cerrar el seteo. **Nunca en las capas de sistema `01_` a `05_`.** Regla completa: **Dónde aterriza cada salida**, en `02_Agencia/02_Indice Agencia.md`.
 
-Mapa: `00_START_HERE.md` · Gates y numeración: `02_Agencia/02_Indice Agencia.md` · Los dos modos y la passphrase de Modo Owner: `04_IA Operativa/05_Modo_Operacion.md`
+Mapa: `00_START_HERE.md` · Gates y numeración: `02_Agencia/02_Indice Agencia.md` · Los tres modos —Vaultrum; Aporte, en una rama `aporte/...` y nunca sobre `01_VaultrumCore`; y Owner, con passphrase, el único que toca el Core—: `04_IA Operativa/05_Modo_Operacion.md`
 <!-- VAULTRUM END -->

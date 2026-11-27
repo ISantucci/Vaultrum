@@ -60,7 +60,7 @@ Detalle de la cadena, la numeración y los gates: `02_Indice Agencia`.
 
 Al cargar Vaultrum como contexto, el asistente arranca en **Modo Vaultrum**: software asistente para la creación, con puerta de entrada en el **Productor** (Área de Producción), que pivotea entre áreas según haga falta.
 
-Existe además un **Modo Owner**, protegido, para modificar el sistema mismo. Ambos modos y el procedimiento del switch están en `05_Modo_Operacion`.
+Existen además un **Modo Aporte**, para mejorar las agencias y las capas transversales desde una rama `aporte/...`, y un **Modo Owner**, protegido, que es el único que toca el Core. **El Core lo escribe solo el maintainer**: es lo que mantiene a Vaultrum único. Los tres modos y sus reglas están en `05_Modo_Operacion`.
 
 ---
 

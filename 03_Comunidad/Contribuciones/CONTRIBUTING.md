@@ -6,6 +6,21 @@ El objetivo de contribuir es aportar contenido, correcciones o propuestas que ay
 
 ---
 
+## Antes que nada: qué se toca y qué se propone
+
+```txt
+01_VaultrumCore                    NO se toca. Se propone: issue "Propuesta para el Core".
+                                   Si entra, la escribe el maintainer.
+las llaves del sistema             NO se tocan: 05_Modo_Operacion, owner.json, CLAUDE.md,
+                                   AGENTS.md, LICENSE, 03_Comunidad/Gestion
+02_Agencia · 03_Comunidad ·        SÍ, por pull request, desde una rama aporte/<tema>.
+04_IA Operativa · 05_Escuela       El maintainer revisa todo; lo estructural necesita su OK.
+```
+
+Todo lo de abajo —contenido nuevo, correcciones, propuestas— se lee con esa tabla en la mano: un patrón de diseño nuevo para el Core es una **propuesta**; un flujo mejor para una agencia o un libro para la Biblioteca es un **pull request**. En la rama `aporte/...` el asistente trabaja en Modo Aporte y el gate frena cualquier commit que toque el Core (`04_IA Operativa/05_Modo_Operacion.md`).
+
+---
+
 ## Qué tipo de aportes se buscan
 
 Actualmente se buscan tres tipos principales de contribución:

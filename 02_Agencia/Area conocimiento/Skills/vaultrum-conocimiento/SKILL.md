@@ -203,6 +203,8 @@ Nota en Staging, una por aprendizaje:
 
 Ningún aprendizaje entra sin OK del maintainer. Al mergear o descartar, **Staging se limpia**: no es historial.
 
+**Si quien trabaja no es el maintainer**, la Cosecha no escribe en `01_VaultrumCore`: el Core lo escribe solo él (`05_Modo_Operacion`). El candidato se entrega como propuesta —un issue con la plantilla *Propuesta para el Core*, con este mismo bloque adentro— y el maintainer decide.
+
 ---
 
 ## Las seis leyes que mide el instrumento
