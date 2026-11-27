@@ -24,7 +24,7 @@ AGENTS.md | inalcanzable | idem CLAUDE.md.
 # Decision del owner, pasada del paquete 2026-08-27.
 02_Agencia/Area arquitectura/Salidas/** | flotando | registro y serie ARQ: historial de uso, no viaja en el paquete. Su contrato es 00_Indice_arq, que si viaja y lo nombra con backticks.
 02_Agencia/Area arquitectura/Salidas/** | inalcanzable | idem: no se camina desde la puerta a proposito. Se llega desde 00_Registro_arq.
-02_Agencia/Area seguridad/Salidas/** | flotando | registro y serie ARQ: historial de uso, no viaja en el paquete. Su contrato es 00_Indice_arq, que si viaja y lo nombra con backticks.
+02_Agencia/Area seguridad/Salidas/** | flotando | registro y serie SEG: historial de uso que describe debilidades, no viaja en el paquete. Su contrato es 00_Indice_seg, que si viaja y lo nombra con backticks.
 02_Agencia/Area seguridad/Salidas/** | inalcanzable | idem: no se camina desde la puerta a proposito. Se llega desde 00_Registro_seg.
 05_Escuela/Salidas/** | flotando | registro y serie EST: historial de uso. Contrato en 00_Indice_est.
 05_Escuela/Salidas/** | inalcanzable | idem.
@@ -62,3 +62,9 @@ AGENTS.md | inalcanzable | idem CLAUDE.md.
 04_IA Operativa/Herramientas/bandeja/procesadas/** | inalcanzable | idem.
 04_IA Operativa/Herramientas/bandeja/resultados/** | flotando | salida de una corrida: historial, no nota.
 04_IA Operativa/Herramientas/bandeja/resultados/** | inalcanzable | idem.
+02_Agencia/Area produccion/Skills/vaultrum-produccion/produccion_apertura.md | flotando | partes de la skill vaultrum-produccion (AiCare, 2026-11-27): las carga su SKILL.md en el paso que las nombra. Una skill no es una nota del grafo, y sus partes tampoco.
+02_Agencia/Area produccion/Skills/vaultrum-produccion/produccion_declaraciones.md | flotando | partes de la skill vaultrum-produccion (AiCare, 2026-11-27): las carga su SKILL.md en el paso que las nombra. Una skill no es una nota del grafo, y sus partes tampoco.
+02_Agencia/Area produccion/Skills/vaultrum-produccion/produccion_cierre.md | flotando | partes de la skill vaultrum-produccion (AiCare, 2026-11-27): las carga su SKILL.md en el paso que las nombra. Una skill no es una nota del grafo, y sus partes tampoco.
+02_Agencia/Area produccion/Skills/vaultrum-produccion/produccion_apertura.md | inalcanzable | idem: se llega desde el SKILL.md de la misma carpeta, que grafo.py ya excluye.
+02_Agencia/Area produccion/Skills/vaultrum-produccion/produccion_declaraciones.md | inalcanzable | idem: se llega desde el SKILL.md de la misma carpeta, que grafo.py ya excluye.
+02_Agencia/Area produccion/Skills/vaultrum-produccion/produccion_cierre.md | inalcanzable | idem: se llega desde el SKILL.md de la misma carpeta, que grafo.py ya excluye.
