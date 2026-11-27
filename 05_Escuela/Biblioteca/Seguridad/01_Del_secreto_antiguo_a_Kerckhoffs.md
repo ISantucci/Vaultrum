@@ -1,6 +1,7 @@
 ---
 tipo: seguridad
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · dos lecturas independientes y auditoría (2026-11-26) · aprobado por el owner (2026-11-27)
 mision: EST-026_Mision_Estanteria_de_seguridad
 consume: cualquier agente, antes de diseñar o de operar algo que navega, guarda llaves o actúa solo. Se carga el tomo puntual, nunca el estante entero
 ---
@@ -19,20 +20,20 @@ Dos mil años de criptografía clásica repiten el mismo patrón: alguien confí
 ## Línea de tiempo
 | Año | Qué pasó | Por qué importó | Fuente |
 |---|---|---|---|
-| c. 480 a.C. (relato de Heródoto) | Demarato, exiliado en Susa, avisa a Esparta del plan de Jerjes escribiendo bajo la cera de una tablilla que parecía vacía. | Primer caso documentado de esteganografía: se oculta que existe un mensaje, no su contenido. | [1] |
-| Siglo VII a.C. a siglo II d.C. | La escítala se menciona de forma indirecta desde Arquíloco; Apolonio de Rodas da un indicio claro; Plutarco la describe como rodillo y tira. | Posible transposición más antigua; su uso criptográfico real se discute. | [2][3] |
+| c. 480 a.C. (relato de Heródoto) | Demarato, exiliado en Susa, avisa a Esparta del plan de Jerjes escribiendo bajo la cera de una tablilla que parecía vacía. | Uno de los primeros casos documentados de esteganografía (Heródoto relata también el de Histieo, anterior): se oculta que existe un mensaje, no su contenido. | [1] |
+| Siglo VII a.C. a siglo II d.C. | La escítala se menciona de forma indirecta desde Arquíloco; Apolonio de Rodas da un indicio claro; Plutarco la describe como rodillo y tira. | Posible transposición más antigua; su uso criptográfico real se discute. | [3] |
 | Siglo I a.C. | Según Suetonio, César escribía a sus íntimos desplazando el alfabeto (A por D). | Cifrado de clave fija y conocida: lo rompe quien adivine una palabra. | [4] |
 | c. 850 | Al-Kindi escribe en Bagdad un tratado sobre descifrado basado en frecuencias de letras. | Nace el análisis de frecuencias: la sustitución simple deja de ser segura. | [6] |
-| 1467 | Alberti describe un disco que cambia de alfabeto durante el mensaje. | Primer sistema polialfabético bien documentado. | [8] |
-| 1518–1586 | Trithemius (1518), Bellaso (1553) y Vigenère (1586, otro sistema) construyen la familia de cifrados de clave repetida. | Se la atribuye por error a Vigenère durante siglos. | [7] |
-| 1586–1587 | Walsingham intercepta y descifra las cartas de María Estuardo; ella es ejecutada el 8 de febrero de 1587. | Cifrado usado por un secretario sobre un canal que controlaba el adversario. | [9][10] |
-| Siglo XVII–1811 | El Gran Cifrado de los Rossignol protege la correspondencia de Luis XIV; formas modificadas siguen en uso hasta 1811. | Un nomenclátor por sílabas resistió siglos al análisis de frecuencias. | [12] |
+| 1467 | Alberti describe un disco que cambia de alfabeto durante el mensaje. | Uno de los primeros sistemas polialfabéticos (que cambian de alfabeto durante el mensaje), y el primero bien documentado con alfabetos mezclados y cambios de período. | [8] |
+| 1518–1586 | Trithemius (1518) y Bellaso (1553) construyen la familia de cifrados de clave repetida; Vigenère (1586) publica otro sistema, en el que la clave sale del propio texto. | La clave repetida se atribuyó por error a Vigenère durante siglos. | [7] |
+| 1586–1587 | Walsingham intercepta y descifra las cartas de María Estuardo; ella es ejecutada el 8 de febrero de 1587. | Cifrado de María y sus secretarios sobre un canal que controlaba el adversario. | [9][10] |
+| Siglo XVII–1811 | El Gran Cifrado de los Rossignol protege la correspondencia de Luis XIV; formas modificadas siguen en uso hasta 1811. | Un nomenclátor (lista que cambia sílabas y palabras por números o símbolos) por sílabas resistió siglos al análisis de frecuencias. | [12] |
 | c. 1854 | Babbage rompe una variante del Vigenère y no lo publica. | Un secreto de ruptura vale más mientras el adversario siga usando el sistema. | [7][13] |
 | 1863 | Kasiski publica el primer método general contra el Vigenère. | Lo que se repite deja huella estadística. | [7][14] |
-| 1882 | El banquero Frank Miller publica un libro de códigos con aditivos de un solo uso. | Antecedente del one-time pad 35 años antes de Vernam y Mauborgne. | [16][17] |
+| 1882 | El banquero Frank Miller publica un libro de códigos con aditivos (números que se suman al código para ocultarlo) de un solo uso. | Antecedente del one-time pad 35 años antes de Vernam y Mauborgne. | [16][17] |
 | 1883 | Kerckhoffs fija seis requisitos para la criptografía militar; el segundo: no exigir secreto del sistema. | Base de la criptografía moderna. | [15] |
 | c. 1893 | Bazeries rompe el Gran Cifrado tras unos tres años de trabajo. | Una repetición reconocible bastó para abrir el sistema. | [12] |
-| 1917 | Vernam trabaja en AT&T en la suma de un flujo de clave aleatorio al texto en teletipo. | El cierre del período: clave aleatoria, tan larga como el mensaje. | [18] |
+| 1917 | Vernam trabaja en AT&T en la suma de un flujo de clave aleatorio al texto en teletipo. | El cierre del período: una clave aleatoria sumada al texto; quién propuso que no se repitiera se disputa entre Vernam y Mauborgne. | [18] |
 
 ## Casos
 
@@ -55,19 +56,19 @@ Dos mil años de criptografía clásica repiten el mismo patrón: alguien confí
 - **Principio que deja:** Un sistema puede quedar mal atribuido y sobrevalorado durante siglos.
 
 ### María Estuardo y la conspiración de Babington (1586)
-- **Qué pasó:** María, presa en Chartley Hall, cifraba con un sistema de símbolos que sustituía letras y añadía signos para sílabas, palabras y nulos [9]. Sus cartas viajaban en un tonel de cerveza con ayuda de Gilbert Gifford, agente doble que servía a Walsingham [9][10]. Thomas Phelippes descifraba y copiaba cada carta antes de que siguiera su camino [9][10]. El 17 de julio de 1586 ella aprobó el plan en una carta; Phelippes dibujó una horca en la hoja y añadió un postscript falsificado que pedía los nombres de los seis ejecutores [9][10]. Babington fue ejecutado el 20 de septiembre de 1586 y María el 8 de febrero de 1587 [9][10].
+- **Qué pasó:** María, presa en Chartley Hall, cifraba con un sistema de símbolos que sustituía letras y añadía signos para sílabas, palabras y nulos (signos vacíos puestos para confundir al que intercepta) [9]. Sus cartas viajaban en un tonel de cerveza con ayuda de Gilbert Gifford, agente doble que servía a Walsingham [9][10]. Thomas Phelippes descifraba y copiaba cada carta antes de que siguiera su camino [9][10]. El 17 de julio de 1586 ella aprobó el plan en una carta; Phelippes dibujó una horca en la hoja y añadió un postscript falsificado que pedía los nombres de los seis ejecutores [9][10]. Babington fue ejecutado el 20 de septiembre de 1586 y María el 8 de febrero de 1587 [9][10].
 - **Cómo funcionó la falla o la técnica:** El cifrado era robusto para su época pero el canal estaba controlado por el adversario. Además, el cifrado no autentica: quien rompe la cifra también puede insertar texto que parezca propio [9][10].
 - **Qué lo frenó o lo habría frenado:** Un canal de confianza que no controlara el enemigo, y autenticación del mensaje independiente de la confidencialidad.
 - **Principio que deja:** Cifrar no es autenticar: quien controla el canal y conoce la cifra puede falsificar.
 
 ### Los gabinetes negros europeos (siglos XVII–XIX)
-- **Qué pasó:** Los gabinetes negros eran oficinas dentro del servicio postal que abrían, copiaban y volvían a sellar cartas. La cancillería secreta de Viena trabajaba con horarios estrictos: cartas abiertas hacia las 7, copiadas y devueltas en unas tres horas [11]. Vendió información a otras potencias: en 1774 ofreció a la embajada francesa un paquete quincenal por 1.000 ducados [11].
+- **Qué pasó:** Los gabinetes negros eran oficinas dentro del servicio postal que abrían, copiaban y volvían a sellar cartas. La cancillería secreta de Viena trabajaba con horarios estrictos: cartas abiertas hacia las 7, copiadas y devueltas en unas tres horas [11]. Vendió información a otras potencias: en 1774 acordó con el abate Georgel, secretario de la embajada francesa, un paquete quincenal por 1.000 ducados [11].
 - **Cómo funcionó la falla o la técnica:** No atacaban el cifrado sino el transporte: quien lleva el mensaje puede leerlo. Cuando además descifraban, el correo entero quedaba a su alcance [11].
 - **Qué lo frenó o lo habría frenado:** Cifrar de extremo a extremo con claves que el transportista no tiene, y detectar alteraciones del sello o del contenido.
 - **Principio que deja:** El que transporta el mensaje es parte del adversario posible.
 
 ### El Gran Cifrado de Luis XIV (siglo XVII–1893)
-- **Qué pasó:** Antoine y Bonaventure Rossignol diseñaron un nomenclátor de unos 587 números que representaban sílabas francesas, con algunos nulos y algunas trampas que cancelaban el grupo anterior [12]. Resistió porque la codificación por sílabas, los homófonos y los nulos desarmaban el análisis de frecuencias letra a letra; formas modificadas siguieron en uso hasta 1811 [12]. Étienne Bazeries lo rompió hacia 1893 tras unos tres años, al reconocer que una secuencia repetida correspondía a "les ennemis" [12].
+- **Qué pasó:** Antoine y Bonaventure Rossignol diseñaron un nomenclátor de unos 587 números que representaban sílabas francesas, con algunos nulos y algunas trampas que cancelaban el grupo anterior [12]. Resistió porque la codificación por sílabas, los homófonos (varios símbolos distintos para una misma letra) y los nulos desarmaban el análisis de frecuencias letra a letra; formas modificadas siguieron en uso hasta 1811 [12]. Étienne Bazeries lo rompió hacia 1893 tras unos tres años, al reconocer que una secuencia repetida correspondía a "les ennemis" [12].
 - **Cómo funcionó la falla o la técnica:** No fue fuerza bruta: fue una hipótesis sobre una frase previsible (un crib) que se repetía, y a partir de ahí se desplegó el resto [12].
 - **Qué lo frenó o lo habría frenado:** Evitar que frases comunes se cifraran siempre igual.
 - **Principio que deja:** Un patrón predecible en el texto claro es una puerta, por compleja que sea la cifra.
@@ -92,7 +93,7 @@ Dos mil años de criptografía clásica repiten el mismo patrón: alguien confí
 
 ### Miller y Vernam: el one-time pad (1882–1917)
 - **Qué pasó:** Frank Miller, banquero de Sacramento, publicó en 1882 un libro de códigos con aditivos que debían descartarse tras un uso; Bellovin lo considera el antecedente del one-time pad, 35 años antes de Vernam y Mauborgne [16][17]. Vernam trabajó desde 1917 en AT&T en la suma de un flujo de clave con el texto; su patente dice que los caracteres de clave se eligen preferentemente al azar [18].
-- **Cómo funcionó la falla o la técnica:** Una clave aleatoria tan larga como el mensaje, usada una sola vez, no deja estructura que atacar. El problema es práctico: la primera versión necesitaba una cinta larguísima (unos 800 pies por 100.000 caracteres) [18].
+- **Cómo funcionó la falla o la técnica:** Una clave aleatoria tan larga como el mensaje, usada una sola vez, no deja estructura que atacar. El problema es práctico: la primera versión necesitaba una cinta larguísima (más de 800 pies por 100.000 caracteres) [18].
 - **Qué lo frenó o lo habría frenado:** Distribución y sincronización de claves, y la disciplina de no reutilizarlas (lo que se verá en el tomo `02`).
 - **Principio que deja:** La seguridad perfecta existe, pero traslada todo el peso al manejo de la clave.
 
@@ -107,7 +108,7 @@ Dos mil años de criptografía clásica repiten el mismo patrón: alguien confí
 8. **El peso final recae en gestionar la clave.** El one-time pad [17][18].
 
 ## Aplicación — qué significa para un agente autónomo
-Para un agente de IA autónomo que navega, lee archivos, guarda llaves y tokens y respalda su trabajo en un repositorio remoto:
+Para un agente de IA autónomo en general. Cada punto se lee como condición: aplica si el agente navega, lee archivos, guarda llaves y tokens o respalda su trabajo fuera de su equipo. Las medidas de esta lista son inferencia del tomo: la fuente citada en cada punto sostiene el principio histórico, no la medida actual.
 
 1. **Secreto en el diseño.** Riesgo: confiar en que nadie conoce el puerto, el nombre del repositorio o la ruta de la llave. Freno de máquina: toda protección debe sobrevivir a que el adversario conozca el sistema (llave SSH con passphrase, no puerto raro). El agente debe reconocer cuando "esconderlo" sustituye a una clave real [15].
 2. **Reutilización.** Riesgo: la misma llave o token en varios servicios; cae uno y caen todos. Freno: credenciales separadas por servicio, con alcance mínimo y rotación programada. El agente debe reconocer un pedido de "usá la misma llave" y pedir confirmación [14][15].
@@ -118,20 +119,17 @@ Para un agente de IA autónomo que navega, lee archivos, guarda llaves y tokens 
 7. **Clave comprometida.** Riesgo: seguir usando una llave sospechosa. Freno: revocación y rotación con procedimiento escrito. El agente debe reconocer indicios (accesos no previstos, push ajeno) y escalar al dueño [15].
 
 ## Límites — lo que no se pudo confirmar
-- **Escítala como cifrado.** Las descripciones completas son de Plutarco y Gelio, del siglo II d.C., y no hay evidencia física del uso; algunos autores sostienen que Plutarco mitologiza y proponen que sirviera para autenticar [2][3]. No se la debe presentar como hecho cerrado.
+- **Escítala como cifrado.** Las descripciones completas son de Plutarco y Gelio, del siglo II d.C., y no hay evidencia física del uso [2]. Hay autores que sostienen que Plutarco mitologiza y que la escítala servía para autenticar [3]; el artículo de Antigone toma la autenticación como uno de varios usos posibles y juzga probable el uso criptográfico en guerra [2]. No se la debe presentar como hecho cerrado.
 - **Relato de Heródoto.** El propio Heródoto dice que lo cuenta según lo oyó [1].
-- **Atbash en la Biblia.** Es una lectura de comentaristas, y la fuente consultada no da fecha de invención; la página usada es una Wikipedia con aviso de depender de pocas fuentes [5].
-- **Gran Cifrado y la Máscara de Hierro.** Bazeries propuso que ciertos grupos de una carta se leían "masque", pero esa palabra no estaba en el repertorio conocido; el vínculo es dudoso [12].
 - **Bazeries 1893.** La fecha es "hacia 1893"; no se pudo contrastar con una fuente primaria.
-- **Babbage.** Una fuente fecha la ruptura "antes de 1854" y otra en 1854; no se confirmó por qué no publicó [7][13].
-- **Autoría del one-time pad.** La atribución a Miller es la tesis de Bellovin, que él mismo califica de tentativa en la identificación del personaje [17]; sobre Mauborgne y Vernam hay discrepancias de detalle [18]. La patente de Vernam (US 1.310.719) apareció en las búsquedas, pero no se verificó su fecha de concesión, y por eso no se afirma.
+- **Babbage.** Una fuente fecha la presentación de Thwaites en 1853 [13] y otra sitúa el episodio en 1854 [7]; la ruptura se fecha "antes de 1854" o en 1854, y las notas de Babbage sugieren que usaba el método desde 1846 [7]. No se confirmó por qué no publicó.
+- **Autoría del one-time pad.** La atribución a Miller es la tesis de Bellovin, que él mismo califica de tentativa en la identificación del personaje [17]; sobre Mauborgne y Vernam hay discrepancias de detalle [18]. La patente de Vernam (US 1.310.719) se solicitó el 13 de septiembre de 1918 y se concedió el 22 de julio de 1919; no reivindica que la clave no se repita [18]. El hueco entre Miller y Vernam es de 35 años según el artículo, y de 36 si se cuenta de 1882 a 1918.
 
 ## Fuentes
 [1] Heródoto — Historias, 7.239 (edición Perseids/Perseus) — https://cts.perseids.org/read/greekLit/tlg0016/tlg001/perseus-eng2/7.239.2-7.239.4 — (siglo V a.C.)
 [2] Diepenbroek, M. — Ancient Cybersecurity? Deciphering the Spartan Scytale (Antigone Journal) — https://antigonejournal.com/2021/06/deciphering-spartan-scytale/ — (2021)
 [3] Wikipedia — Scytale — https://en.wikipedia.org/wiki/Scytale
 [4] Antigone Journal — Ancient Cybersecurity II: Cracking the Caesar Cipher — https://antigonejournal.com/2021/09/cracking-caesar-cipher/ — (2021)
-[5] Wikipedia — Atbash (apoyo) — https://en.wikipedia.org/wiki/Atbash
 [6] Singh, S. — Arab Code Breakers — https://simonsingh.net/media/articles/maths-and-science/arab-code-breakers
 [7] Wikipedia — Vigenère cipher (apoyo; cronología) — https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher
 [8] Wikipedia — Alberti cipher (apoyo) — https://en.wikipedia.org/wiki/Alberti_cipher

@@ -1,20 +1,21 @@
 ---
 tipo: seguridad
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · dos lecturas independientes y auditoría (2026-11-26) · aprobado por el owner (2026-11-27)
 mision: EST-026_Mision_Estanteria_de_seguridad
 consume: cualquier agente, antes de diseñar o de operar algo que navega, guarda llaves o actúa solo. Se carga el tomo puntual, nunca el estante entero
 ---
 
 # Seguridad 04 — Criptografía moderna
 
-> De 1970 a hoy: no inventar cifrado propio, y poder cambiarlo cuando envejece.
+> De 1973 a hoy: no inventar cifrado propio, y poder cambiarlo cuando envejece.
 > **Enfoque:** defensivo e histórico. Explica por qué algo fue posible y qué lo frenó; no enseña a repetirlo.
 > **IP:** hechos con cita y redacción propia. Nunca texto verbatim con copyright.
 
 ---
 
 ## Para qué sirve este tomo
-Sostiene las decisiones criptográficas de un agente que guarda llaves, firma, respalda y habla con la red: qué primitivas usar, cuáles descartar, y por qué casi nunca conviene escribir criptografía propia. La historia muestra un patrón estable: los algoritmos suelen resistir; lo que cae es la implementación, el manejo de claves y el azar. También enseña que toda primitiva envejece, así que el diseño sano es el que permite cambiarla sin rehacerlo todo, algo que hoy importa por la transición poscuántica.
+Sostiene las decisiones criptográficas de un agente que guarda llaves, firma, respalda y habla con la red: qué primitivas usar, cuáles descartar, y por qué casi nunca conviene escribir criptografía propia. La historia muestra un patrón estable: mientras están vigentes, los algoritmos suelen resistir; lo que cae es la implementación, el manejo de claves y el azar, y con los años también el propio algoritmo. También enseña que toda primitiva envejece, así que el diseño sano es el que permite cambiarla sin rehacerlo todo, algo que hoy importa por la transición poscuántica.
 
 ## Línea de tiempo
 | Año | Qué pasó | Por qué importó | Fuente |
@@ -24,29 +25,29 @@ Sostiene las decisiones criptográficas de un agente que guarda llaves, firma, r
 | 1975-77 | DES se publica para comentarios (1975) y como FIPS 46 (15 de enero de 1977), con clave de 56 bits. | Estándar abierto, pero con polémica por la clave corta. | [1] |
 | 1976 | Diffie y Hellman publican "New Directions in Cryptography". | Clave pública y firma digital como ideas públicas. | [3] |
 | 1977 | Rivest, Shamir y Adleman presentan RSA. | Primer sistema práctico de cifrado y firma con clave pública. | [7] |
-| 1993-94 | Clipper con custodia de claves; Blaze halla un fallo en su mecanismo en 1994. | La puerta trasera "para los buenos" se rompió por su diseño. | [9] |
+| 1993-94 | Clipper con custodia de claves (copia de las claves guardada para que otros puedan abrir los mensajes); Blaze halla un fallo en su mecanismo en 1994. | La puerta trasera "para los buenos" se rompió por su diseño. | [9] |
 | 1997-2001 | NIST abre un concurso público para AES; Rijndael gana el 2 de octubre de 2000 y es FIPS 197 el 26 de noviembre de 2001. | Estándar elegido con transparencia. | [16] |
 | 1998 | La EFF rompe DES con una máquina de menos de 250.000 dólares. | Demostración de que 56 bits era insuficiente. | [2] |
 | 2004 | Wang y colegas anuncian colisiones en MD5 completo. | Primera caída seria de un hash masivo. | [14] |
-| 2007-2014 | Se sospecha de Dual_EC_DRBG (2007); en 2013 se reporta la puerta trasera; NIST lo retira en 2014. | Un estándar de azar pudo estar viciado. | [18] |
+| 2007-2015 | Se sospecha de Dual_EC_DRBG (2007); en 2013 se reporta la puerta trasera; NIST lo saca de su guía en 2014 y lo retira formalmente en 2015. | Un estándar de azar pudo estar viciado. | [18] |
 | 2014 | Heartbleed (7 de abril); POODLE contra SSL 3.0. | Fallas de implementación y de protocolo viejo. | [11][12] |
 | 2017 | SHAttered: primera colisión práctica de SHA-1 (23 de febrero). | El fin de SHA-1 se vuelve concreto. | [15] |
-| 2018 | TLS 1.3 (RFC 8446). | Elimina opciones viejas y exige secreto hacia adelante. | [13] |
+| 2018 | TLS 1.3 (RFC 8446). | Elimina opciones viejas y exige secreto hacia adelante (robar una clave hoy no abre lo cifrado antes). | [13] |
 | 2024 | NIST publica FIPS 203, 204 y 205 (13 de agosto). | Primeros estándares poscuánticos. | [24] |
-| 2025 | NIST elige HQC como respaldo de ML-KEM (11 de marzo). | Segunda familia matemática por si cae la primera. | [25] |
+| 2025 | NIST elige HQC (11 de marzo) como respaldo de ML-KEM, el método de acuerdo de claves pensado para resistir computadoras cuánticas. | Segunda familia matemática por si cae la primera. | [25] |
 | 2026 | NIST IR 8547 final (27 de octubre): RSA y ECC deprecados tras 2030 y prohibidos tras 2035. | Calendario concreto de migración. | [26][30] |
 
 ## Casos
 ### DES: la clave de 56 bits y las S-boxes (1973-1998)
-- **Qué pasó:** NBS pidió propuestas en 1973 y 1974; IBM presentó un diseño basado en el Lucifer de Feistel [1]. La NSA participó en las S-boxes y empujó hacia una clave menor; se acordaron 56 bits, y Diffie y Hellman criticaron en 1975 la clave y las S-boxes [1]. El Senado concluyó en 1978 que la NSA no manipuló el diseño; en 1990 Biham y Shamir publicaron el criptoanálisis diferencial y las S-boxes lo resistían [1]. En julio de 1998 la EFF ganó el desafío DES II con una máquina de menos de 250.000 dólares [2].
+- **Qué pasó:** NBS pidió propuestas en 1973 y 1974; IBM presentó un diseño basado en el Lucifer de Feistel [1]. La NSA participó en las S-boxes (tablas fijas que mezclan los bits dentro del cifrado) y empujó hacia una clave menor; se acordaron 56 bits, y Diffie y Hellman criticaron en 1975 la clave y las S-boxes [1]. El Senado concluyó en 1978 que la NSA no manipuló el diseño; en 1990 Biham y Shamir publicaron el criptoanálisis diferencial y las S-boxes lo resistían [1]. En julio de 1998 la EFF ganó el desafío DES II con una máquina de menos de 250.000 dólares [2].
 - **Cómo funcionó la falla o la técnica:** 56 bits era poco frente a hardware especializado: probar todas las claves se volvió barato. Lo de las S-boxes fue un problema de transparencia: sin conocer los criterios, nadie podía descartar una debilidad.
 - **Qué lo frenó o lo habría frenado:** Una clave más larga; Triple DES como parche y luego AES (concurso abierto de NIST, Rijndael elegido en 2000, FIPS 197 en 2001) [16]. NIST retiró DES en 2005 [1].
 - **Principio que deja:** El tamaño de la clave es una decisión de seguridad, y un diseño opaco genera desconfianza aunque sea correcto.
 
 ### La clave pública, pública y secreta (1973-1977)
 - **Qué pasó:** Diffie y Hellman describieron en 1976 el acuerdo de claves por canal público y las firmas digitales [3]. Merkle había escrito su idea en 1974 [4]. RSA se presentó en 1977 [7]. En diciembre de 1997 GCHQ reveló que Ellis, Cocks y Williamson habían llegado antes a lo equivalente: Cocks en 1973, Williamson en 1974 [5][6].
-- **Cómo funcionó la falla o la técnica:** Su fuerza descansa en problemas matemáticos fáciles en un sentido y difíciles al revés, como el logaritmo discreto [3]. Ya no hace falta compartir un secreto antes de hablar. La debilidad típica no es la matemática sino el uso: RSA sin relleno es predecible y un generador de azar pobre produce primos repetidos que permiten factorizar claves [7].
-- **Qué lo frenó o lo habría frenado:** Rellenos modernos como OAEP y buena entropía en la generación de claves [7].
+- **Cómo funcionó la falla o la técnica:** Su fuerza descansa en problemas matemáticos fáciles en un sentido y difíciles al revés, como el logaritmo discreto (cálculo inverso de una potencia, muy costoso de resolver) [3]. Ya no hace falta compartir un secreto antes de hablar. La debilidad típica no es la matemática sino el uso: RSA sin relleno es predecible y un generador de azar pobre produce primos repetidos que permiten factorizar claves [7].
+- **Qué lo frenó o lo habría frenado:** Rellenos modernos como OAEP (que vuelve impredecible el mensaje) y buena entropía (grado de azar real disponible para generar algo imprevisible) en la generación de claves [7].
 - **Principio que deja:** La idea puede ser sólida y el uso concreto no; en cripto, los descubrimientos secretos no protegen a nadie hasta que se examinan en público.
 
 ### Las crypto wars: exportación, PGP y Clipper (1991-2000)
@@ -57,7 +58,7 @@ Sostiene las decisiones criptográficas de un agente que guarda llaves, firma, r
 
 ### SSL/TLS: de dónde fallaron los protocolos (1995-2018)
 - **Qué pasó:** RFC 7457 clasifica los ataques conocidos: POODLE (relleno en SSL 3.0), BEAST (vector de inicialización predecible en TLS 1.0), CRIME (compresión), Lucky Thirteen (tiempo de respuesta del relleno) y las debilidades del RC4; Heartbleed es un error de programación, no del protocolo [11]. Heartbleed se hizo público el 7 de abril de 2014 y permitía leer memoria del servidor, incluidas claves privadas [12]. También hay ataques de degradación: quitar el cifrado o forzar versiones viejas [11].
-- **Cómo funcionó la falla o la técnica:** Dos categorías distintas: diseño (aplicar MAC antes de cifrar y verificar relleno deja un oráculo; negociar versiones permite que un atacante empuje hacia la peor) e implementación (falta una comprobación de límites) [11][12][22].
+- **Cómo funcionó la falla o la técnica:** Dos categorías distintas. De diseño: aplicar MAC antes de cifrar (calcular primero el código de control y luego cifrar todo) y verificar el relleno deja un oráculo (pista que el sistema da sin querer sobre datos secretos), y negociar versiones permite que un atacante empuje hacia la peor. De implementación: falta una comprobación de límites [11][12][22].
 - **Qué lo frenó o lo habría frenado:** TLS 1.3 deja solo cifrados autenticados, exige secreto hacia adelante, elimina RSA estático, compresión y renegociación, y agrega protección contra degradación [13]. Para Heartbleed: actualizar, revocar y reemitir certificados, cambiar contraseñas [12].
 - **Principio que deja:** Cada opción heredada en un protocolo es superficie de ataque; hay que poder borrarla.
 
@@ -74,42 +75,42 @@ Sostiene las decisiones criptográficas de un agente que guarda llaves, firma, r
 - **Principio que deja:** Todo lo que sale de un generador de azar es tan fuerte como el generador.
 
 ### Contraseñas: sal, costo y por qué no en claro (1976-hoy)
-- **Qué pasó:** Diffie y Hellman ya proponían guardar f(contraseña) y no la contraseña [3]. El crypt de Unix tenía costo fijo y sal de 12 bits, y pasó de pocos hashes por segundo en 1977 a más de 200.000 en 1999 [20]. Provos y Mazières crearon bcrypt con costo ajustable (1999) [20]. OWASP hoy recomienda Argon2id, luego scrypt, y bcrypt solo en sistemas heredados [19]; Argon2 tiene RFC 9106 (2021) [21].
+- **Qué pasó:** Diffie y Hellman ya describían guardar f(contraseña) y no la contraseña, y atribuían la idea a Needham [3]. El crypt de Unix tenía costo fijo y sal de 12 bits, y pasó de pocos hashes por segundo en 1977 a más de 200.000 en 1999 [20]. Provos y Mazières crearon bcrypt con costo ajustable (1999) [20]. OWASP hoy recomienda Argon2id, luego scrypt, y bcrypt solo en sistemas heredados [19]; Argon2 tiene RFC 9106 (2021) [21].
 - **Cómo funcionó la falla o la técnica:** Un hash rápido como MD5 o SHA-256 permite probar enormes cantidades de candidatas en GPU; la sal única por usuario impide tablas precalculadas y evita que se vean claves repetidas [19]. Las funciones con memoria exigen más recursos al atacante [19].
 - **Qué lo frenó o lo habría frenado:** Funciones lentas con sal, costo reajustable y rehash en el siguiente ingreso [19].
 - **Principio que deja:** El costo de verificar una contraseña debe poder subir con el hardware.
 
 ### Secreto hacia adelante, cifrado autenticado y Signal (2000s-hoy)
-- **Qué pasó:** Los modos CBC de TLS hasta 1.2 aplicaban MAC antes de cifrar, que no es seguro en general; Bellare y Namprempre mostraron que cifrar y luego autenticar sí lo es [22]. ChaCha20-Poly1305 se agregó en 2015 como alternativa a GCM [22] y se estandarizó para TLS en 2016 (RFC 7905) [31]. TLS 1.3 solo admite cifrados autenticados y obliga al secreto hacia adelante [13]. El Double Ratchet de Signal deriva una clave distinta por mensaje y la borra, y se recupera tras un compromiso en cuanto llegan nuevos intercambios [23].
+- **Qué pasó:** Los modos CBC de TLS hasta 1.2 aplicaban MAC antes de cifrar, que no es seguro en general; Bellare y Namprempre mostraron que cifrar y luego autenticar sí lo es [22]. ChaCha20-Poly1305 apareció en 2015 como alternativa a GCM en protocolos de internet [22] y se estandarizó para TLS en 2016 (RFC 7905) [31]. TLS 1.3 solo admite cifrados autenticados y obliga al secreto hacia adelante [13]. El Double Ratchet de Signal deriva una clave distinta por mensaje y la borra, y se recupera tras un compromiso en cuanto llegan nuevos intercambios [23].
 - **Cómo funcionó la falla o la técnica:** Cifrar sin autenticar permite alterar el texto o aprovechar oráculos de relleno; sin secreto hacia adelante, robar una clave larga descifra todo el tráfico archivado [22][23].
-- **Qué lo frenó o lo habría frenado:** Modos AEAD, claves efímeras y borrado de claves usadas [13][23].
+- **Qué lo frenó o lo habría frenado:** Modos AEAD (cifrado que además comprueba que nadie alteró el mensaje), claves efímeras y borrado de claves usadas [13][23].
 - **Principio que deja:** Cifrar sin autenticar es incompleto, y una clave de larga vida no debe proteger el pasado.
 
 ### La transición poscuántica y "cosechar ahora, descifrar después" (2016-hoy)
-- **Qué pasó:** NIST publicó el 13 de agosto de 2024 ML-KEM (FIPS 203), ML-DSA (FIPS 204) y SLH-DSA (FIPS 205) [24]; en marzo de 2025 eligió HQC, basado en códigos, como respaldo [25]; FIPS 206 (FN-DSA) seguía en borrador a mediados de 2026 [28]. El IR 8547 final (27 de octubre de 2026) depreca RSA y ECC tras 2030 y los prohíbe tras 2035 [26][30]. "Cosechar ahora, descifrar después" es guardar hoy tráfico cifrado para abrirlo cuando exista una computadora cuántica útil; afecta datos de vida larga [27].
+- **Qué pasó:** NIST publicó el 13 de agosto de 2024 ML-KEM (FIPS 203), ML-DSA (FIPS 204) y SLH-DSA (FIPS 205) [24]; en marzo de 2025 eligió HQC, basado en códigos, como respaldo [25]; FIPS 206 (FN-DSA) seguía sin estándar final a mediados de 2026 [28]. El IR 8547 final (27 de octubre de 2026) depreca RSA y ECC tras 2030 y los prohíbe tras 2035 [26][30]. "Cosechar ahora, descifrar después" es guardar hoy tráfico cifrado para abrirlo cuando exista una computadora cuántica útil; afecta datos de vida larga [27].
 - **Cómo funcionó la falla o la técnica:** El algoritmo de Shor rompería RSA y las curvas elípticas en una computadora cuántica grande [17]. Lo que se roba hoy puede leerse mañana, así que el riesgo existe antes de que la máquina exista [27].
 - **Qué lo frenó o lo habría frenado:** Intercambios híbridos (clásico más poscuántico) en TLS y otros protocolos para datos de larga vida, e inventario de dónde se usa cada algoritmo [26][27].
 - **Principio que deja:** Migrar antes de la urgencia, y diseñar para poder cambiar de algoritmo.
 
 ## Principios que quedan
 1. **No inventar criptografía propia:** usar bibliotecas auditadas con primitivas estándar; AES ganó confianza con un concurso público [16], mientras Clipper (secreto) y Dual_EC (parámetros sin explicar) la perdieron [9][18].
-2. **El algoritmo casi nunca es lo que falla; falla la implementación:** Heartbleed fue un error de programación, no una debilidad matemática [11][12].
+2. **Mientras un algoritmo está vigente, lo que suele fallar es la implementación:** Heartbleed fue un error de programación, no una debilidad matemática [11][12]; los algoritmos que cayeron lo hicieron por envejecer (principio 5).
 3. **El azar es parte del sistema:** un generador viciado o con poca entropía compromete claves enteras [7][18].
 4. **Las claves se gestionan, no solo se generan:** tamaño, custodia y rotación decidieron DES, el escrow de Clipper y las revocaciones tras Heartbleed [1][9][12].
 5. **Toda primitiva envejece, y hay que poder cambiarla:** DES, MD5, SHA-1, SSL 3.0 y RC4 cayeron en secuencia; las especificaciones nuevas borran lo viejo [1][11][13][14][15].
 6. **Lo barato llega antes de lo que se dice:** se afirmó que romper DES era carísimo y en 1998 costó menos de 250.000 dólares [2].
 7. **Cifrar no es autenticar:** modos AEAD y cifrar-luego-autenticar [13][22].
 8. **Las contraseñas se guardan con sal y función lenta ajustable,** nunca en claro [19][20].
-9. **Las puertas traseras debilitan a todos:** Clipper y la puerta trasera atribuida a Dual_EC en Juniper [9][18].
+9. **Las puertas traseras debilitan a todos:** Clipper se rompió por su propio diseño [9]; de Dual_EC se sospechó una puerta trasera para quien conociera ciertos valores, y en 2015 Juniper reveló que sus equipos lo usaban con valores sospechosos [18].
 10. **Los datos con vida larga ya están en riesgo:** "cosechar ahora, descifrar después" [27].
 
 ## Aplicación — qué significa para un agente autónomo
 1. **Criptografía casera.** Riesgo: el agente escribe su propio cifrado "rápido" para un respaldo. Freno de máquina: solo bibliotecas auditadas (libsodium, age, GnuPG, OpenSSL) con parámetros por defecto; ningún código con XOR o mezclas propias llega a producción. El agente debe tratar "hagamos nuestro cifrado" como señal de parada [16][18].
-2. **Respaldos a GitHub.** Riesgo: subir datos sensibles en claro a un repositorio privado. Freno: cifrar con un modo autenticado antes de subir, con la llave guardada aparte del repositorio. El agente debe reconocer archivos con secretos (llaves, `.env`, tokens) y negarse a subirlos sin cifrar [22].
+2. **Respaldos fuera del equipo.** Riesgo: subir datos sensibles en claro a un repositorio remoto, aunque sea privado. Freno: cifrar con un modo autenticado antes de subir, con la llave guardada aparte del repositorio. El agente debe reconocer archivos con secretos (llaves, `.env`, tokens) y negarse a subirlos sin cifrar [22].
 3. **Llaves SSH y tokens.** Riesgo: llaves de vida larga sin rotación. Freno: llaves por función con permisos mínimos, rotación periódica, y revocación inmediata ante sospecha. El agente debe reconocer una filtración posible (token en logs o en el historial de git) y pedir rotarla [12].
 4. **Verificación de TLS y de descargas.** Riesgo: desactivar la verificación de certificados "para que funcione" o aceptar versiones viejas de protocolo. Freno: política que prohíbe desactivar la verificación y exige TLS 1.2 o superior. El agente debe reconocer una instrucción que pide ignorar certificados o forzar un protocolo viejo [11][13].
 5. **Hashes e integridad.** Riesgo: verificar descargas o firmas con MD5 o SHA-1. Freno: allowlist de SHA-256 o superior (y Argon2id o bcrypt con sal para contraseñas propias). El agente debe rechazar una verificación que solo ofrece un hash roto [14][15][19].
-6. **Azar en un equipo chico.** Riesgo: generar llaves en el primer arranque, con poca entropía. Freno: generar las llaves una vez que el sistema lleva tiempo funcionando, y no clonar imágenes con llaves incluidas. El agente debe reconocer llaves idénticas entre dispositivos como señal de falla [7][18].
+6. **Azar en un dispositivo de pocos recursos.** Riesgo: generar llaves en el primer arranque, con poca entropía. Freno: generar las llaves una vez que el sistema lleva tiempo funcionando, y no clonar imágenes con llaves incluidas. El agente debe reconocer llaves idénticas entre dispositivos como señal de falla [7][18].
 7. **Agilidad criptográfica y poscuántica.** Riesgo: respaldos de larga vida protegidos solo con RSA o curvas, que pueden ser cosechados hoy. Freno: inventario de algoritmos, uso de intercambios híbridos cuando estén disponibles, fecha de revisión del esquema. El agente debe registrar qué algoritmo protege qué dato y avisar cuando uno se acerque a su deprecación [26][27].
 
 ## Límites — lo que no se pudo confirmar
@@ -119,8 +120,8 @@ Sostiene las decisiones criptográficas de un agente que guarda llaves, firma, r
 - **Fecha del descubrimiento de Ellis.** La nota de Schneier consultada ubica su trabajo en 1960, mientras otras versiones hablan de 1969 o 1970; la página de GCHQ no da año para Ellis, y la de Williamson tampoco [5][6]. No se afirma.
 - **Pago de NSA a RSA** (10 millones): Reuters lo informó; RSA negó un "contrato secreto" sin negar con claridad el pago. Sigue siendo un reporte, no un hecho judicial [18].
 - **Puerta trasera en Dual_EC:** la sospecha técnica es sólida y hay reportes de filtraciones, pero no se consultó un documento primario [18].
-- **Estado de FIPS 206 y del borrador de HQC a fines de 2026:** solo fuentes secundarias; no se confirmó que haya salido el borrador público [25][28].
-- **NIST IR 8547 final:** la página oficial de NIST confirma el título y la fecha (27 de octubre de 2026); el calendario de 2030 y 2035 se apoya en la nota de la Cloud Security Alliance, una fuente secundaria [26][30].
+- **Estado de FIPS 206 y del borrador de HQC:** solo fuentes secundarias, de mediados de 2026; no se confirmó que haya salido el borrador público de ninguno de los dos. NIST anunció en marzo de 2025 que el borrador de HQC saldría en cerca de un año y el estándar final en 2027 [25][28].
+- **NIST IR 8547 final:** la página oficial de NIST confirma el título y la fecha (27 de octubre de 2026); el calendario de 2030 y 2035 se apoya en la nota de la Cloud Security Alliance, una fuente secundaria [26][30]. Según esa nota, la versión final aplica las dos fechas a todos los algoritmos de clave pública que una computadora cuántica rompería, sin importar el tamaño de la clave; el borrador de 2024 solo retiraba los más débiles en 2030. El documento de NIST no se leyó completo.
 
 ## Fuentes
 [1] Wikipedia — Data Encryption Standard — https://en.wikipedia.org/wiki/Data_Encryption_Standard — (apoyo)

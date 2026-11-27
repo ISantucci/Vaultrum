@@ -1,20 +1,21 @@
 ---
 tipo: seguridad
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · dos lecturas independientes y auditoría (2026-11-26) · aprobado por el owner (2026-11-27)
 mision: EST-026_Mision_Estanteria_de_seguridad
 consume: cualquier agente, antes de diseñar o de operar algo que navega, guarda llaves o actúa solo. Se carga el tomo puntual, nunca el estante entero
 ---
 
 # Seguridad 02 — Las guerras mundiales
 
-> De 1914 a la Guerra Fría: los sistemas que se rompieron por procedimiento y no por fuerza.
+> De 1917 a la Guerra Fría: los sistemas que se rompieron por procedimiento y no por fuerza.
 > **Enfoque:** defensivo e histórico. Explica por qué algo fue posible y qué lo frenó; no enseña a repetirlo.
 > **IP:** hechos con cita y redacción propia. Nunca texto verbatim con copyright.
 
 ---
 
 ## Para qué sirve este tomo
-Entre 1914 y 1960 los sistemas criptográficos se mecanizaron y las rupturas dejaron de ser hazañas de un genio solitario para ser trabajo industrial. Lo que se repite en todos los casos es que casi nada cayó por fuerza bruta: cayó por reutilización de claves, procedimientos previsibles y hábitos humanos. Este tomo sostiene decisiones de defensa actuales: no reutilizar material secreto, no dejar patrones en lo que se cifra, cuidar el procedimiento tanto como el algoritmo y apilar capas en lugar de confiar en una sola.
+Entre 1917 y 1960 (con Venona, que siguió hasta 1980) los sistemas criptográficos se mecanizaron y las rupturas dejaron de ser hazañas de un genio solitario para ser trabajo industrial. Lo que se repite en los casos en que algo cayó es que casi nada cayó por fuerza bruta: cayó por reutilización de claves, procedimientos previsibles y hábitos humanos. Este tomo sostiene decisiones de defensa actuales: no reutilizar material secreto, no dejar patrones en lo que se cifra, cuidar el procedimiento tanto como el algoritmo y apilar capas en lugar de confiar en una sola.
 
 ## Línea de tiempo
 | Año | Qué pasó | Por qué importó | Fuente |
@@ -22,11 +23,11 @@ Entre 1914 y 1960 los sistemas criptográficos se mecanizaron y las rupturas dej
 | 1917 | Gran Bretaña obtiene en México una copia del telegrama Zimmermann y lo entrega a EE. UU. el 22 de febrero. | Un secreto leído por el adversario y una fuente que había que ocultar. | [1] |
 | 1918 | ADFGX (1 de marzo) y ADFGVX (30 de mayo); Painvin resuelve claves el 5 de abril y un mensaje clave a comienzos de junio. | Cayó por trabajo analítico. | [2][3] |
 | 1932 | Rejewski, Różycki y Zygalski descifran Enigma (31 de diciembre). | Ruptura matemática, no lingüística. | [4] |
-| 1938 | Los polacos construyen la bomba; Alemania cambia el indicador en septiembre. | Carrera entre ataque y defensa. | [4][5] |
+| 1938 | Los polacos construyen la bomba (máquina que probaba ajustes posibles de Enigma), mientras Alemania va cambiando el procedimiento de Enigma. | Carrera entre ataque y defensa. | [4][5] |
 | 1939 | Japón introduce la máquina Type B (PURPLE, febrero); Polonia entrega sus métodos a Francia y Gran Bretaña en Pyry (25 de julio). | Cooperación que llevó la ruptura a Bletchley. | [12][4] |
-| 1940 | Primera bombe británica (18 de marzo); el 1 de mayo Alemania abandona el doble cifrado del indicador. | La bomba polaca queda inútil; el método pasa a depender de cribs. | [6] |
-| 1941 | Un operador alemán reenvía casi 4.000 caracteres con la misma clave de mensaje (agosto). | Abre la ruptura de Lorenz/Tunny. | [8][9] |
-| 1942 | Tutte deduce la estructura de Lorenz (enero); Enigma naval de cuatro rotores (febrero) y libros de U-559 (octubre); Midway: el aviso falso de falta de agua (22 de mayo); navajos en Guadalcanal (7 de agosto). | El año de mayor tensión entre cambio de máquina, captura y engaño. | [9][7][11][14] |
+| 1940 | Primera bombe británica (18 de marzo), máquina parecida a la polaca que probaba ajustes por otro método; el 1 de mayo Alemania abandona el doble cifrado del indicador (letras iniciales que señalan el ajuste de la máquina). | La bomba polaca queda inútil; el método pasa a depender de cribs (fragmentos de texto claro que se suponen conocidos). | [6] |
+| 1941 | En agosto, un operador alemán reenvía casi 4.000 caracteres con la misma clave de mensaje (ajuste inicial que el operador elegía para cada mensaje). | Abre la ruptura de Lorenz/Tunny. | [8][9] |
+| 1942 | Tutte deduce la estructura de Lorenz (enero); Enigma naval de cuatro rotores (febrero) y libros de U-559 (octubre); Midway: el aviso falso de falta de agua provoca un mensaje japonés que se traduce el 22 de mayo; navajos en Guadalcanal (7 de agosto). | El año de mayor tensión entre cambio de máquina, captura y engaño. | [9][7][11][14] |
 | 1943 | Empieza el análisis serio de Venona (1 de febrero). | Un one-time pad mal fabricado. | [20] |
 | 1944 | Primer Colossus entregado el 18 de enero; Mark II el 1 de junio. | Primer computador electrónico programable a gran escala. | [9] |
 | 1946 | Gardner lee el primer mensaje de Venona. | Inicia la identificación de espías. | [20] |
@@ -36,19 +37,19 @@ Entre 1914 y 1960 los sistemas criptográficos se mecanizaron y las rupturas dej
 ## Casos
 
 ### El telegrama Zimmermann (1917)
-- **Qué pasó:** Zimmermann propuso a México una alianza con la recuperación de Texas, Nuevo México y Arizona [1]. La Sala 40 tenía libros alemanes recuperados del Báltico y Gran Bretaña había cortado el cable alemán, de modo que el tráfico pasaba por redes neutrales o enemigas [1]. Hall obtuvo una copia en México, en un código más viejo que ya había recuperado en gran parte [1]. Para ocultar a la Sala 40, Gran Bretaña atribuyó el hallazgo a esa copia y EE. UU. descifró el original de Western Union con claves británicas [1].
+- **Qué pasó:** Zimmermann propuso a México una alianza con la recuperación de Texas, Nuevo México y Arizona [1]. La Sala 40 (oficina británica que descifraba mensajes alemanes) tenía libros alemanes recuperados del Báltico y Gran Bretaña había cortado el cable alemán, de modo que el tráfico pasaba por redes neutrales o enemigas [1]. Hall obtuvo una copia en México, en un código más viejo que ya había recuperado en gran parte [1]. Para ocultar a la Sala 40, Gran Bretaña atribuyó el hallazgo a esa copia y EE. UU. descifró el original de Western Union con claves británicas [1].
 - **Cómo funcionó la falla o la técnica:** Un mensaje sensible viajó por canales que el adversario podía leer y se retransmitió en un código ya comprometido [1].
 - **Qué lo frenó o lo habría frenado:** No usar infraestructura ajena ni retransmitir el mismo contenido en un código viejo.
 - **Principio que deja:** Un mensaje es tan seguro como el más débil de sus canales.
 
 ### ADFGVX y Painvin (1918)
-- **Qué pasó:** Fritz Nebel propuso una doble transposición como segunda etapa, pero sus superiores eligieron una simple; Painvin dijo después que la doble lo habría detenido [2]. Painvin halló dos claves el 5 de abril y descifró hacia el 2 o 3 de junio un mensaje que apuntaba a una ofensiva cerca de Compiègne, lo que permitió a Foch concentrar reservas [2][3].
+- **Qué pasó:** Fritz Nebel propuso una doble transposición como segunda etapa, pero sus superiores eligieron una simple; Painvin dijo después que la doble lo habría detenido [2]. Painvin halló dos claves el 5 de abril y descifró hacia el 2 o 3 de junio un mensaje que apuntaba a una ofensiva cerca de Compiègne, lo que permitió a Foch concentrar reservas [2].
 - **Cómo funcionó la falla o la técnica:** Es un cifrado de producto, sustitución más reordenamiento; quedaba estructura estadística aprovechable [3].
 - **Qué lo frenó o lo habría frenado:** La doble transposición que su inventor había propuesto [2].
 - **Principio que deja:** Recortar una capa por comodidad puede ser lo que deja pasar al atacante.
 
 ### Enigma: diseño y por qué cayó (1932–1942)
-- **Qué pasó:** Los polacos descifraron Enigma con teoría de ciclos y hojas perforadas [4], apoyados en un defecto de procedimiento: la clave de mensaje se cifraba dos veces [5]. Alemania lo abandonó el 1 de mayo de 1940 [6]. En Bletchley, Turing diseñó la bombe y Welchman le añadió el tablero diagonal; se construyeron más de 200 [6]. En febrero de 1942 el Enigma naval de cuatro rotores dejó ciego a Bletchley hasta que los libros capturados de U-559 dieron cribs en forma de partes de clima [7].
+- **Qué pasó:** Los polacos descifraron Enigma con teoría de ciclos y hojas perforadas [4], apoyados en un defecto de procedimiento: la clave de mensaje se cifraba dos veces [5]. Alemania lo abandonó el 1 de mayo de 1940 [6]. En Bletchley, Turing diseñó la bombe y Welchman le añadió el tablero diagonal (pieza que aceleraba la búsqueda de ajustes posibles); se construyeron más de 200 [6]. En febrero de 1942 el Enigma naval de cuatro rotores dejó ciego a Bletchley hasta que los libros capturados de U-559 dieron cribs en forma de partes de clima [7].
 - **Cómo funcionó la falla o la técnica:** El reflector impide que una letra se cifre como ella misma, y eso descarta alineaciones de texto probable [5]. La bombe parte de un crib, un trozo supuesto de texto claro [6]. Los operadores elegían claves previsibles (BBB, secuencias de teclado) y los mensajes tenían fórmulas fijas [5].
 - **Qué lo frenó o lo habría frenado:** Claves de mensaje aleatorias, sin repetición y sin fórmulas fijas.
 - **Principio que deja:** Una propiedad matemática más hábitos humanos previsibles valen más para el atacante que cálculo bruto.
@@ -60,13 +61,13 @@ Entre 1914 y 1960 los sistemas criptográficos se mecanizaron y las rupturas dej
 - **Principio que deja:** Un reenvío "inocente" con la misma clave puede entregar todo el sistema.
 
 ### PURPLE, MAGIC y Pearl Harbor (1939–1941)
-- **Qué pasó:** Friedman dirigió la ruptura de PURPLE, Rowlett la condujo y Grotjan, Small y Snyder contribuyeron [12]. Rosen construyó un prototipo y se hicieron tres copias, una para Gran Bretaña [12]. Friedman acuñó "MAGIC" para lo que necesitaba protección extra, y en enero de 1941 la distribución se limitó a diez personas [12]. Hubo tres alertas generales en noviembre de 1941, pero la advertencia final llegó tarde [13].
-- **Cómo funcionó la falla o la técnica:** La división 20/6 de la máquina facilitaba el ataque con cribs, y los operadores mandaban el mismo mensaje por RED y por PURPLE o cifraban textos en inglés [12].
-- **Qué lo frenó o lo habría frenado:** No duplicar contenido por sistemas de distinta fuerza. Del lado aliado, interpretar a tiempo: el COMINT no tenía la misión de analizar y los informes del Pacífico llegaban con semanas de retraso [13].
+- **Qué pasó:** Friedman dirigió la ruptura de PURPLE, Rowlett la condujo y Grotjan, Small y Snyder contribuyeron [12]. Rosen construyó un prototipo y se hicieron tres copias, una para Gran Bretaña [12]. Según la tradición que recoge la NSA, Friedman acuñó "MAGIC" para lo que necesitaba protección extra, y en enero de 1941 la distribución se limitó a diez personas [12]. Hubo tres alertas generales en noviembre de 1941, pero la advertencia final llegó tarde [13].
+- **Cómo funcionó la falla o la técnica:** La máquina separaba las letras en dos grupos, de 20 y de 6, y los japoneses enviaban con frecuencia el mismo mensaje por RED y por PURPLE [12].
+- **Qué lo frenó o lo habría frenado:** No duplicar contenido por sistemas de distinta fuerza. Del lado aliado, interpretar a tiempo: el COMINT (inteligencia obtenida al interceptar comunicaciones ajenas) no tenía la misión de analizar y los informes del Pacífico llegaban con semanas de retraso [13].
 - **Principio que deja:** Duplicar un mensaje por un canal débil anula el fuerte; y leer un secreto no sirve si no llega interpretado a quien decide.
 
 ### JN-25 y la trampa de "AF" en Midway (1942)
-- **Qué pasó:** La Armada había resuelto lo suficiente de JN-25 para informar a Nimitz, pero el objetivo figuraba solo como "AF" y algunos pensaban en Samoa, Hawái o la costa oeste [11]. Rochefort y Holmes propusieron que Midway enviara en claro un falso aviso de falta de agua [11]. El 22 de mayo de 1942 se leyó un mensaje japonés sobre agua para dos semanas, que confirmó que AF era Midway [11].
+- **Qué pasó:** La Armada había resuelto lo suficiente de JN-25 para informar a Nimitz, pero el objetivo figuraba solo como "AF" y algunos pensaban en Samoa, Hawái o la costa oeste [11]. De una conversación entre Rochefort y Holmes salió la idea de que Midway enviara en claro un falso aviso de falta de agua [11]. El 22 de mayo de 1942 se publicó la traducción de un mensaje japonés sobre agua para dos semanas, que confirmó que AF era Midway [11].
 - **Cómo funcionó la falla o la técnica:** Provocar una reacción en claro que el adversario luego cifra convierte su sistema en un oráculo [11].
 - **Qué lo frenó o lo habría frenado:** Verificar por otra vía la información que llega tras un hecho inducido.
 - **Principio que deja:** Quien pueda provocar un mensaje puede aprender de la respuesta cifrada.
@@ -78,7 +79,7 @@ Entre 1914 y 1960 los sistemas criptográficos se mecanizaron y las rupturas dej
 - **Principio que deja:** Un secreto en la memoria no se captura como un libro, pero tampoco escala.
 
 ### SIGABA: la máquina que no cayó en servicio (1940s–1950s)
-- **Qué pasó:** Tenía quince ruedas en tres bancos; las de control e índice determinaban el avance de las de cifrado [16]. La NSA la llama el único sistema de la guerra que ningún enemigo rompió [15], y los interrogatorios TICOM indicaron que Alemania y Japón no lo lograron [16]. Hubo más de 10.000 máquinas y siguió en uso hasta los años cincuenta [16]. Un trabajo de 2023 en *Cryptologia* mostró un ataque que corre hoy en una PC en menos de 24 horas [16].
+- **Qué pasó:** Tenía quince ruedas en tres bancos; las de control e índice determinaban el avance de las de cifrado [16]. La NSA la llama la única máquina de cifrado de la guerra que ningún enemigo rompió [15], y los interrogatorios TICOM indicaron que Alemania y Japón no lo lograron [16]. Hubo más de 10.000 máquinas y siguió en uso hasta los años cincuenta [16]. Un trabajo de 2023 en *Cryptologia* (Lasry) describe un ataque que, partiendo de un tramo de texto original ya conocido, corre en menos de 24 horas en una PC de gama alta [16].
 - **Cómo funcionó la falla o la técnica:** No hubo falla en servicio. Su avance parecía aleatorio, a diferencia del patrón regular de Enigma [15]. Que esa irregularidad le quitara apoyos al atacante es una inferencia de este tomo, no un dato de la fuente.
 - **Qué lo frenó o lo habría frenado:** Nada en servicio; que hoy se rompa en un día muestra que "nunca rota" significa "no rota entonces".
 - **Principio que deja:** No aparecer rota no equivale a ser invulnerable.
@@ -90,7 +91,7 @@ Entre 1914 y 1960 los sistemas criptográficos se mecanizaron y las rupturas dej
 - **Principio que deja:** Proteger la fuente a veces cuesta ventaja inmediata; hay que decidirlo de antemano.
 
 ### Venona y la teoría de Shannon (1943–1980; 1949)
-- **Qué pasó:** Los mensajes soviéticos se codificaban y se sobrecifraban con clave de un solo uso; el fabricante de la KGB produjo unas 35.000 páginas duplicadas, aparentemente por la presión de la guerra [20]. Hallock detectó la profundidad en octubre de 1943 y Gardner leyó el primer mensaje en febrero de 1946; solo unos 3.000 se leyeron al menos en parte, y ayudaron a identificar a los Rosenberg, Fuchs y más de 200 personas [20]. Shannon mostró en 1949 que el secreto perfecto exige que interceptar el criptograma no cambie las probabilidades del adversario y una clave al menos tan incierta como el mensaje; el Vernam aleatorio y no repetido es su ejemplo [21].
+- **Qué pasó:** Los mensajes soviéticos se codificaban y se sobrecifraban (se cifraban otra vez encima del código) con clave de un solo uso; el fabricante de la KGB produjo unas 35.000 páginas duplicadas, aparentemente por la presión de la guerra [20]. El equipo de Hallock encontró en octubre de 1943 indicios de que la clave se había usado más de una vez y Gardner leyó el primer mensaje en febrero de 1946; solo unos 3.000 se leyeron al menos en parte, y ayudaron a identificar a los Rosenberg, Fuchs y más de 200 personas [20]. Shannon mostró en 1949 que el secreto perfecto exige que interceptar el criptograma no cambie las probabilidades del adversario y una clave al menos tan incierta como el mensaje; el Vernam aleatorio y no repetido es su ejemplo [21].
 - **Cómo funcionó la falla o la técnica:** El pad es perfecto solo sin repetición: con duplicados, dos mensajes se alinean y se quita la clave [20][8].
 - **Qué lo frenó o lo habría frenado:** Control de calidad en la fabricación y detección de duplicados.
 - **Principio que deja:** La teoría garantiza el algoritmo, no la disciplina: un pad usado dos veces ya no es un pad.
@@ -106,7 +107,7 @@ Entre 1914 y 1960 los sistemas criptográficos se mecanizaron y las rupturas dej
 8. **El secreto perfecto existe pero depende de la gestión de la clave.** Shannon y Venona [21][20].
 
 ## Aplicación — qué significa para un agente autónomo
-Para un agente de IA autónomo que navega, lee archivos, guarda llaves y tokens y respalda su trabajo en un repositorio remoto:
+Para un agente de IA autónomo en general. Cada punto se lee como condición: aplica si el agente navega, lee archivos, guarda llaves y tokens o respalda su trabajo fuera de su equipo. Las medidas de esta lista son inferencia del tomo: la fuente citada en cada punto sostiene el caso histórico, no la medida actual.
 
 1. **Reutilización (Venona, Tunny).** Riesgo: reusar tokens, nonces o claves, también al reintentar una operación fallida. Freno: valores de un solo uso generados por máquina y reintentos que renuevan el material. El agente debe reconocer un reintento y no reenviar el mismo material [9][20].
 2. **Previsibilidad humana (Enigma).** Riesgo: contraseñas o nombres de llave con patrones. Freno: secretos de un generador aleatorio. El agente debe reconocer que "una frase fácil de recordar" es un crib [5].
@@ -118,13 +119,16 @@ Para un agente de IA autónomo que navega, lee archivos, guarda llaves y tokens 
 
 ## Límites — lo que no se pudo confirmar
 - **Fecha de la ruptura de PURPLE.** Un resultado de búsqueda sugiere septiembre de 1940, pero esa página no se leyó; lo leído solo confirma lecturas hacia enero de 1941 [12].
-- **Fecha de Painvin.** Wikipedia dice 2 de junio y su fuente citada titula 3 de junio [2]. La fecha de diseño de ADFGVX tampoco está confirmada.
+- **Fecha de Painvin.** Wikipedia dice 2 de junio y su fuente citada titula 3 de junio [2]; el 3 de junio no se pudo contrastar con otra fuente, y Britannica no da fechas [3]. La fecha de diseño de ADFGVX tampoco está confirmada.
 - **Zimmermann.** Hay dos fechas, 16 y 19 de enero de 1917, según sea la fecha cifrada o la de la versión publicada [1]. Que el telegrama causara la entrada de EE. UU. es interpretación [1].
 - **Doble cifrado de la clave de mensaje.** La fuente polaca no lo menciona; sí la de vulnerabilidades [4][5].
 - **Colossus.** Una fuente dice instalado en enero de 1944 [10] y otra entregado el 18 de enero y operativo el 5 de febrero [9]; no se contradicen.
 - **Coventry.** GCHQ desmiente el mito, pero no se halló fuente primaria sobre qué se sabía exactamente [17].
 - **Navajo.** Cifras de otras fuentes (por ejemplo 400) circulan y no se verificaron [14].
-- **SIGABA.** No se encontró fuente que explique el rol de la disciplina operativa; la explicación de este tomo es inferencia [15][16].
+- **SIGABA.** No se encontró fuente que explique por qué resistió; que su avance irregular le quitara apoyos al atacante es inferencia de este tomo [15][16].
+- **PURPLE.** La fuente describe la división de las letras en dos grupos, pero no confirma que facilitara el ataque; por eso no se afirma [12].
+- **Bomba polaca.** La fecha difiere entre fuentes: septiembre de 1938 según la fuente polaca [4], octubre a noviembre según otras.
+- **SIGABA, ataque de 2023.** El artículo de Lasry no se leyó; el dato viene de la página de Crypto Museum y de una cita en una lista de correo [16].
 - **Venona.** Las fechas 1942–43 de las páginas duplicadas no están en la fuente leída; las 35.000 páginas son cifra de la NSA [20].
 
 ## Fuentes

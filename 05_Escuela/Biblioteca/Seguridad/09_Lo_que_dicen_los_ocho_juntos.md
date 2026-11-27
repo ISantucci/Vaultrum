@@ -1,6 +1,7 @@
 ---
 tipo: seguridad
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · dos lecturas independientes y auditoría (2026-11-26) · aprobado por el owner (2026-11-27)
 mision: EST-026_Mision_Estanteria_de_seguridad
 consume: cualquier agente, como primera lectura del estante y antes de abrir un tomo puntual
 ---
@@ -21,14 +22,14 @@ Es la puerta del estante. Un agente que va a diseñar una herramienta, guardar u
 
 1. **Datos y órdenes por el mismo canal es la falla madre.** El silbato que controlaba la red telefónica, la inyección en bases de datos y las instrucciones escondidas en una página son el mismo problema. Para un modelo de lenguaje todavía no tiene solución general. Tomos `03`, `06` y `08`.
 2. **Se diseña suponiendo que el engaño va a funcionar.** La pregunta útil no es cómo evitarlo siempre, sino cuánto alcanza cuando pase. Tomos `06`, `07` y `08`.
-3. **Mínimo permiso.** Un compromiso hereda lo que tenía el comprometido. Es una idea de 1975 que sigue vigente. Tomos `03`, `06` y `07`.
-4. **Nunca las tres cosas juntas:** datos privados, contenido que no se controla y una salida hacia afuera. Quitando una, la fuga no tiene camino. Tomo `08`.
+3. **Mínimo permiso.** Un compromiso hereda lo que tenía el comprometido. Es una idea de 1975 que sigue vigente. Tomos `03`, `05`, `06`, `07` y `08`.
+4. **Las tres cosas juntas, nunca sin freno:** datos privados, contenido que no se controla y una salida hacia afuera. Quitando una, la fuga pierde su camino. Si el trabajo necesita las tres, no se prohíbe: cada acción pasa por una confirmación humana que dice qué sale, adónde y desde qué contenido, y queda registrada con la firma de quien la hizo. Tomo `08`.
 5. **El secreto vive en la llave, no en el método ni en el escondite.** Tomos `01`, `03` y `04`.
 6. **Lo que se repite se rompe.** Claves reutilizadas, frases previsibles, costumbres de operador. Tomos `01` y `02`.
-7. **Se entra por lo aburrido:** un parche sin aplicar, una contraseña de fábrica, una cuenta olvidada, un proveedor. Tomo `05`.
-8. **Confiar en algo es confiar en toda su cadena.** Quien instala un paquete hereda a quienes lo mantienen. Tomos `03` y `05`.
-9. **Quien pide se verifica por un canal que el atacante no controla.** Ni la voz, ni el estilo, ni la urgencia prueban nada. Tomo `07`.
-10. **Sin respaldo probado y sin un registro que el agente no pueda editar, no hay recuperación ni memoria de lo que pasó.** Tomos `05` y `08`.
+7. **Se entra por lo aburrido:** un parche sin aplicar, una contraseña de fábrica, una cuenta olvidada, un proveedor. Tomos `03` y `05`.
+8. **Confiar en algo es confiar en toda su cadena.** Quien instala un paquete hereda a quienes lo mantienen. Tomos `03`, `05` y `08`.
+9. **Quien pide se verifica por un canal que el atacante no controla.** Ni la voz, ni el estilo, ni la urgencia prueban nada. Tomos `03` y `07`.
+10. **Sin respaldo probado y sin un registro que el agente no pueda editar, no hay recuperación ni memoria de lo que pasó.** Tomos `03`, `05` y `08`.
 
 ## Aplicación
 
@@ -44,7 +45,7 @@ Cada idea se puede usar como pregunta de revisión de un diseño:
 1   ¿algo que se LEE puede terminar siendo algo que se OBEDECE?
 2   si el engaño funciona, ¿qué alcanza?
 3   ¿este componente tiene más permiso del que su tarea pide?
-4   ¿hay una corrida con datos privados, contenido ajeno y salida, las tres?
+4   ¿hay una corrida con datos privados, contenido ajeno y salida, las tres? si la hay, ¿quién confirma cada acción?
 5   ¿la protección sobrevive a que el atacante conozca el sistema?
 6   ¿alguna llave, clave o frase se usa dos veces?
 7   ¿qué quedó de fábrica, sin parche o sin dueño?

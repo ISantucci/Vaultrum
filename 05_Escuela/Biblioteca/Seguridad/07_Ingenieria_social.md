@@ -1,6 +1,7 @@
 ---
 tipo: seguridad
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · Investigador, Destilador y Validador de Estudio · dos lecturas independientes y auditoría (2026-11-26) · aprobado por el owner (2026-11-27)
 mision: EST-026_Mision_Estanteria_de_seguridad
 consume: cualquier agente, antes de diseñar o de operar algo que navega, guarda llaves o actúa solo. Se carga el tomo puntual, nunca el estante entero
 ---
@@ -26,24 +27,24 @@ Este tomo sostiene una decisión de defensa muy concreta: cuando alguien (o algo
 | 2002 | Mitnick y William Simon publican *The Art of Deception*, subtitulado "controlando el elemento humano de la seguridad". | Pone el factor humano como objeto de estudio y de capacitación. | [3] |
 | 2011 | Un correo dirigido con una planilla adjunta abre la intrusión en RSA. | Un adjunto abierto por pocos empleados alcanzó a una empresa de seguridad. | [6] |
 | 2016 | Un correo falso de "alerta de Google" compromete la cuenta de John Podesta. | Una consulta al soporte técnico recibió una respuesta que dio por legítimo el correo. | [7] |
-| 2020 | Llamadas haciéndose pasar por soporte de TI de Twitter llevan al secuestro de cuentas famosas. | Voz y datos personales vencieron a un MFA basado en aprobación en el teléfono. | [8] |
-| 2021-2022 | Lapsus$ combina SIM swapping, llamadas a mesas de ayuda y bombardeo de MFA. | Mostró que el MFA por SMS y por notificación no alcanza. | [10] |
+| 2020 | Llamadas haciéndose pasar por soporte de TI de Twitter llevan al secuestro de cuentas famosas. | Voz y datos personales vencieron a un MFA (verificación extra, además de la contraseña, al entrar) basado en aprobación en el teléfono. | [8] |
+| 2021-2022 | Lapsus$ combina SIM swapping (lograr que la operadora pase tu número a otra tarjeta SIM), llamadas a mesas de ayuda y bombardeo de MFA. | Mostró que el MFA por SMS y por notificación no alcanza. | [10] |
 | 2022 | Uber: un contratista aprueba una notificación MFA tras insistencia y un mensaje de "soporte". | Fatiga de MFA como técnica de manual. | [11] |
 | 2023 (jul) | La Junta de Revisión de Seguridad Cibernética de EE. UU. concluye que el MFA común es insuficiente. | Diagnóstico oficial; pide métodos resistentes al phishing. | [10] |
 | 2023 (sep) | MGM Resorts sufre una caída de sistemas con un costo estimado de unos 100 millones de dólares. | La entrada habría sido una llamada a la mesa de ayuda (según prensa). | [12][13] |
 | 2023 (nov) | FBI y CISA publican un aviso sobre Scattered Spider y sus tácticas. | Recopila suplantación de mesa de ayuda, fatiga de MFA y SIM swapping. | [9] |
-| 2023-2024 | La FCC exige a las operadoras autenticar los cambios de SIM y portabilidades; vigencia desde enero de 2024. | La defensa pasa del usuario a la operadora. | [20] |
+| 2023-2024 | La FCC exige a las operadoras autenticar los cambios de SIM y portabilidades; la regla rige desde enero de 2024 y su cumplimiento se exige desde mediados de ese año. | La defensa pasa del usuario a la operadora. | [20] |
 | 2024 | Arup pierde unos 25 millones de dólares tras una videollamada con "ejecutivos" generados por IA. | Ya no se puede confiar en ver y oír a la persona. | [14] |
 | 2024 (mar) | Se descubre la puerta trasera de xz, precedida por años de presión social sobre su mantenedor. | La ingeniería social como operación de largo plazo. | [19] |
-| 2025 (may-dic) | El FBI advierte sobre voces y mensajes generados por IA que imitan a altos funcionarios. | Recomienda confirmar por un número conocido y propio. | [18] |
+| 2025 (dic) | El FBI avisa sobre voces y mensajes generados por IA que imitan a altos funcionarios; según los resultados de búsqueda, hubo un aviso anterior en mayo. | Recomienda confirmar por un número conocido y propio. | [18] |
 | 2025 (jul) | NIST publica la versión final de SP 800-63B-4 sobre autenticación. | Marco vigente que contempla autenticadores resistentes al phishing. | [21] |
 | 2026 (ene) | El FBI alerta sobre "quishing" (QR) en campañas de Kimsuky. | El QR saca al usuario del perímetro que vigila la empresa. | [17] |
-| 2026 (abr) | Informe IC3 de 2025: 20.877 millones de dólares en pérdidas; BEC cerca de 3.000 millones. | Magnitud actual del fraude por engaño. | [15][16] |
+| 2026 (abr) | Informe IC3 (centro del FBI que recibe denuncias de delitos por internet) de 2025: 20.877 millones de dólares en pérdidas; BEC (fraude que suplanta por correo a un jefe o proveedor) cerca de 3.000 millones. | Magnitud actual del fraude por engaño. | [15][16] |
 
 ## Casos
 
 ### La estafa clásica: prisionero español y Lustig (siglo XIX y 1925)
-- **Qué pasó:** El "prisionero español" es una estafa de adelanto de pago: un supuesto preso ofrece una fortuna a cambio de un pequeño giro, y se apoya en un intermediario y papeles falsos [2]. Del conde Lustig se cuenta que en 1925 vendió la Torre Eiffel a un chatarrero fingiendo ser funcionario del ministerio de correos y telégrafos [1].
+- **Qué pasó:** El "prisionero español" es una estafa de adelanto de pago: un supuesto preso ofrece una fortuna a cambio de un pequeño giro, y se apoya en un intermediario y papeles falsos [2]. Del conde Lustig se cuenta que en 1925 vendió la Torre Eiffel a un chatarrero fingiendo ser un alto funcionario del ministerio de correos y telégrafos [1].
 - **Cómo funcionó la falla o la técnica:** Una historia con emoción y una oferta demasiado buena, más un intermediario que le da apariencia de institución. En Lustig, la autoridad fingida y el secreto ("es confidencial") aíslan a la víctima de la verificación.
 - **Qué lo frenó o lo habría frenado:** Consultar con un tercero independiente y comprobar la autoridad por un registro oficial.
 - **Principio que deja:** Si la historia pide secreto y rapidez, ya es motivo para verificar.
@@ -122,7 +123,7 @@ Mapa con los principios de influencia de Cialdini (reciprocidad, escasez, autori
 8. **Cultura de frenar y preguntar.** Riesgo: que el agente "cumpla" por no incomodar. Freno: preguntar al dueño es siempre una salida válida y registrada, sin penalización. Reconocer: cualquier duda sobre quién pide.
 
 ## Límites — lo que no se pudo confirmar
-- **Lustig y la Torre Eiffel:** el relato se basa en retellings; no se hallaron registros policiales o judiciales que lo prueben en detalle. Las conversaciones citadas y el episodio con Al Capone no tienen respaldo directo; tampoco el funcionamiento de su "caja de dinero" [1].
+- **Lustig y la Torre Eiffel:** el relato se basa en retellings; no se hallaron registros policiales o judiciales que lo prueben en detalle. La fuente cuenta el episodio con Al Capone y la "caja de dinero" sin apoyarlos en registros, y ella misma llama leyenda a la venta de la Torre; este tomo no los toma como hechos [1].
 - **Spanish Prisoner:** lo que se sabe es que existe desde el siglo XIX; las fechas exactas de cada oleada no están bien fijadas [2].
 - **Podesta:** la fuente consultada [7] dice que el técnico escribió que el correo era "legítimo". Titulares posteriores de prensa, que no se leyeron completos, atribuyen al técnico la versión de que quiso escribir "ilegítimo" (un error de tipeo) y de que su intención era recomendar cambiar la clave por el enlace real; es una versión del propio técnico y este tomo no la toma como hecho. Tampoco se verificó el detalle del enlace acortado más allá de esa nota.
 - **MGM:** el modo de entrada (llamada a la mesa de ayuda), la atribución a Scattered Spider/ALPHV y la cronología exacta son informes de prensa; las declaraciones de los atacantes no están verificadas [12].
@@ -130,7 +131,9 @@ Mapa con los principios de influencia de Cialdini (reciprocidad, escasez, autori
 - **Arup:** la cifra y la mecánica provienen de la empresa y de la prensa; la policía no dio todos los detalles [14].
 - ***The Art of Deception:*** el resumen aquí se apoya en la ficha del libro y no en una lectura propia; sus ideas se mencionan solo en general [3].
 - **Uber:** los detalles vienen de la declaración de Uber y de notas periodísticas; la investigación seguía abierta al momento de la nota [11].
-- **Cifras IC3 2025:** son cifras reportadas por las víctimas; subestiman el total real [15].
+- **Informe sobre Lapsus$:** el documento está fechado el 24 de julio de 2023; la dirección donde se publica dice agosto [10].
+- **Cifras IC3 2025:** son pérdidas de quienes presentaron una denuncia; lo que nadie denunció no está contado [15].
+- **Avisos del FBI de 2025:** se leyó una nota sobre el aviso de diciembre, no los dos avisos originales; que hubo uno en mayo sale de los resultados de búsqueda [18].
 
 ## Fuentes
 [1] Smithsonian Magazine — The Smoothest Con Man That Ever Lived — https://www.smithsonianmag.com/history/the-smoothest-con-man-that-ever-lived-29861908/ — (s. f.)
