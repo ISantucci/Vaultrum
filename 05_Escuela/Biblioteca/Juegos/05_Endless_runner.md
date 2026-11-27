@@ -185,7 +185,7 @@ Punto de partida, no dogma. En **tiempo** y en relaciones, para que escale a cua
 
 | Parámetro | Relación | Baseline | Calibración |
 |-----------|----------|----------|-------------|
-| Ventana al arrancar | `D / v0` | 1.2–1.5 s | Dino 1.48 s (medido) |
+| Ventana al arrancar | `D / v0` | 1.5–1.8 s | Dino 1.48 s (medido). El rango era 1.2–1.5 s: con `vmax ≈ 2.2 × v0` dejaba la ventana a tope en 0.55–0.68 s, por debajo del piso de ≈ 0.7 s de este mismo baseline. Corregido el 2026-11-27; a remedir con un juego real |
 | Ventana a velocidad máxima | `D / vmax` ≥ reacción + apertura de la ventana de presión | ≈ 0.7 s con un salto como el del Dino; nunca por debajo de la relación | Dino 0.68–0.70 s a 60 Hz y 0.77–0.78 s a 120–144 Hz (medido); Canabalt > 0.5 s, con su salto |
 | v0 y vmax | **se derivan de las dos ventanas**, no se eligen: `v0 = D / ventana al arrancar`, `vmax = D / ventana a tope` | vmax ≈ 2.2 × v0 | Dino 13 / 6 = 2.17. Canabalt (100 → 800 px/s) es el contraste: arranca mucho más lento y sube rápido |
 | Tiempo hasta vmax | — | 90–120 s | Dino 117 s a 60 Hz; 57 s si arranca durante el parpadeo (medido, ver la fila *Aceleración y avance*); Canabalt menos de 70 s, desde un arranque lento |
