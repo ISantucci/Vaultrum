@@ -213,6 +213,7 @@ No repitas teoría: consultala y aplicala. Rutas relativas a la raíz del vault:
 - `01_VaultrumCore/.../01_SOLID/` · `.../02_Patrones de diseno/` · `.../08_Managers/` · `.../03_Optimizacion/` · `.../06_Estructuras de datos/` · `.../07_Algoritmos/` · `01_VaultrumCore/03_VaultrumAi/`.
 
 - **Mecanismo técnico** (cómo funciona, no cuánto cuesta): el estante de Construcción de la Biblioteca, por el puente `Experiencia de juego`. Al escribir el `SOL` se carga **el libro del mecanismo que se decide**, nunca el estante: `01_Bucle_de_simulacion`, `02_Colision_y_consulta_espacial`, `03_Matematica_del_movimiento`, `04_Proyecto_editable_en_Unity` (este último, en cualquier proyecto Unity con contenido). Si el mecanismo no tiene libro, no se suple con criterio propio: se declara el faltante y se deriva a la Escuela.
+- **Seguridad** (cuando el `SOL` diseña algo que navega, guarda llaves, expone un conector o actúa sin una persona delante): el estante `Seguridad` de la Biblioteca. Se entra por `09_Lo_que_dicen_los_ocho_juntos` y se carga un tomo más, el de la decisión: `06_Las_fallas_que_se_repiten` para entradas y permisos, `08_Seguridad_de_agentes_de_IA` para agentes y conectores, `04_Criptografia_moderna` y `05_Gusanos_ransomware_y_cadena_de_suministro` para llaves, respaldos y dependencias. El freno va en la máquina: el tomo sirve para reconocer y avisar.
 
 Prioridad de reutilización: reutilizar > extender > aplicar criterio del Core > crear nuevo (solo si hay necesidad real). Vale para los sistemas **y para las convenciones** del proyecto.
 

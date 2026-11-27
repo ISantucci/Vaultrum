@@ -124,6 +124,10 @@ El resultado vuelve a `resultados/<orden>.result.md` con su `Estado` y el exit c
 2. **Ruteá los hallazgos** al sub-agente que corresponde, con la tabla de `vaultrum-programador`: diseño reabre el `SOL`; implementación es desvío declarado en el `EJ`; defecto reproducible va a `QA` con su evidencia.
 3. **Anotá quién ejecutó** como una línea del `EJ`. No es una excepción al contrato: es el contrato.
 
+## Antes de darle a un ejecutor algo que navega, guarda llaves o actúa solo
+
+El criterio está en la Biblioteca, estante `Seguridad`. Se entra por el tomo `09_Lo_que_dicen_los_ocho_juntos` —diez preguntas— y se carga un solo tomo más, el de lo que se está haciendo. Lo que se puede medir sobre el propio vault lo mide `02_Agencia/Area arquitectura/Herramientas/seguridad.py`.
+
 ## Lo que documentás siempre
 
 El despacho es una decisión, y una decisión sin registro es una costumbre. De cada ruteo queda escrito:
