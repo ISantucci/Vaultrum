@@ -2,6 +2,8 @@
 
 El **Área de Arte** construye los assets del juego y **verifica lo que afirma de ellos con un instrumento**, nunca con la vista.
 
+También anima por claves en Blender lo que va a un video y, por ahora, hace su sonido. Las reglas son las mismas: lo que se afirma se mide, y lo mide otro.
+
 No es una preferencia estética: es una observación repetida. En las dos sesiones que produjeron esta área, **cuatro defectos reales pasaron una inspección visual perfecta**.
 
 | Defecto | Se veía | Lo encontró |
@@ -29,8 +31,10 @@ Optimizar y mejorar el arte **es del área**, no de nadie más. Pero adentro del
 | Verificador ≠ Optimizador | El verificador dice pasa / no pasa contra leyes fijas y no toca geometría. Si fueran la misma silla, nadie revisaría el arreglo — que es exactamente el defecto que tuvo el verificador. |
 | Coherencia ≠ Malla | El goblin trajo 10 materiales nuevos contra los ~30 que ya había, y ningún instrumento los miró. El color no es una ley de la malla. |
 | Entrega ≠ Verificación | Los tres defectos de exportación ocurrieron con la malla **EN LEY**. Es otro dominio de falla. |
+| Animación ≠ su revisión | Quien animaba en Blender se aprobó solo, y una revisión ajena le desarmó tres cifras. |
+| Imagen ≠ sonido | El aviso de poca vida se parecía 0,96 al golpe, y ninguna silla cargaba el sonido. |
 
-Seis separaciones, seis fallas medidas. **Ninguna silla se inventó por simetría.**
+Ocho separaciones, ocho fallas medidas. **Ninguna silla se inventó por simetría.**
 
 ---
 
@@ -108,6 +112,8 @@ Existe porque la primera vez salió al revés: la celda de 3.00 m se decidió mi
 
 Los assets. `02` deriva la proporción de la referencia, `03` construye, `06` verifica las leyes 1-3 **después de emparentar**, `04` y `05` corrigen si el asset excede su familia o trae materiales nuevos, `06` revalida lo que tocaron, y `07` cierra si hay entrega externa.
 
+En un video animado en Blender el orden es por bloques, y cada bloque lo mide otro antes del siguiente: lo dice `08_Flujo_Animacion`.
+
 ### Modo Pasada
 
 El área mejora su propio arte: `06` mide **todo el set**, `05` mira la coherencia del conjunto —la única medición que no se puede hacer asset por asset—, `04` calcula el costo en pantalla del set completo, `03` repara y `06` cierra. Produce un `ART-XXX` sin `.n`.
@@ -172,6 +178,14 @@ Dueño de las leyes 1, 2 y 3. Corre el instrumento después de emparentar y rebo
 
 Dueño de la ley 6. El contrato del cliente le gana a la convención interna, y se comprueba leyendo el archivo **entregado**, no el fuente.
 
+### [[08_Animador]]
+
+Anima por claves en Blender un video: personaje, cámara, efectos, luz e interfaz. Trabaja por bloques y **no se aprueba solo**: cada bloque lo mide `05_Guardian_Visual` antes del siguiente.
+
+### [[09_Sonidista]]
+
+Hace, por ahora, la banda de un video, desde la tabla de eventos y los contactos de `08_Animador`. El agente no oye: lo miden `07_Integrador_Entrega` en el MP4 y Calidad, con una persona que escucha.
+
 ---
 
 ## Las nueve reglas de construcción
@@ -218,9 +232,11 @@ El blueprint da formas y **la pose la da la función**; la ropa es un tramo, no 
 
 ---
 
-## Las tres reglas de animación
+## Las reglas de animación y video
 
 Los doce principios con su control de juego viven en el Core (`Principios de animacion`); estas tres reglas son lo que el caso Miles agregó. Salieron del trabajo de animación de Miles con Codex: una caminata que repetía la misma pierna, otra que parecía correr, un ciclo correcto que estilizó de más al personaje, transparencias y desapariciones, y un tutorial que se iba a usar sobre violeta. Cada regla dice qué se mide con `animacion.py` y qué se juzga a mano contra la referencia maestra.
+
+Las tres últimas, `RA-013` a `RA-015`, salieron de un video animado por claves en Blender, y del mismo trabajo `RA-011` sumó su sección 3D.
 
 ### [[RA-010_Animacion_identidad_y_movimiento]]
 
@@ -233,6 +249,28 @@ Cada pierna se sigue por separado, nombrada por anatomía. El ciclo se aprueba p
 ### [[RA-012_Secuencia_alfa_y_entrega_de_animacion]]
 
 Una vista previa no es un recurso listo: lienzo y pivot constantes, transparencia real revisada sobre el fondo real, el GIF sale de los PNG y no al revés, y cuatro niveles de validación que se declaran.
+
+### [[RA-013_Animacion_de_personaje_3D]]
+
+El lenguaje de movimiento y sus dos bordes antes de la primera pose; el peso con el cuerpo entero; superposición por parte; ninguna pose quieta; el gesto medido en píxeles desde la cámara real.
+
+### [[RA-014_Camara_y_montaje]]
+
+Nada entre la lente y el evento, el gesto con un tamaño mínimo en pantalla, cada corte con su motivo en la tabla de eventos, y el gesto medido de nuevo después de mover la cámara.
+
+### [[RA-015_Luz_y_color_de_escena_animada]]
+
+La luz responde a su causa: el color se mide en el render, el destello se hace con luz, nada titila de más y ningún salto de luz va sin evento.
+
+---
+
+## La regla de sonido (por ahora)
+
+El sonido vive en el área **por ahora**, por decisión del owner del 2026-12-01. Se revisa cuando un trabajo pida sonido de juego —interactivo, en motor— y no solo la banda de un video, o cuando el sonido llegue a una segunda regla `RA`; la revisión la abre Producción con un `ARQ`. Mientras tanto vive en una sola regla, para que se mude en un paso.
+
+### [[RA-016_Sonido_de_un_video_animado]]
+
+Un sonido por significado, la banda generada desde una tabla de eventos atada a cuadros, los pasos desde los contactos de la animación y la sincronía medida con un detector de ataques. La carga `09_Sonidista`.
 
 ---
 
@@ -265,6 +303,14 @@ Las leyes 1-3, después de emparentar, con rebote.
 ### [[07_Flujo_Entrega]]
 
 La ley 6: el archivo entregado, contra el contrato del cliente.
+
+### [[08_Flujo_Animacion]]
+
+De la tabla de eventos al `.blend` congelado, un bloque por vez, cada uno medido antes del siguiente.
+
+### [[09_Flujo_Sonido]]
+
+La banda desde la tabla de eventos, vuelta a correr con cada mapa de cuadros, hasta `07_Flujo_Entrega`.
 
 ---
 
@@ -357,7 +403,8 @@ Core · Principios de arte          el oficio: Objetos 3D · Modelado · Princip
                                    Direccion de arte
 Core · Optimizacion · Arte         el precio: Modelado y Animacion
 IA Operativa · 08_Operar el arte   la operacion: Blender, Unreal, legibilidad, rigging,
-                                   texturizado, sprites, motion graphics y UI, VFX
+                                   texturizado, sprites, motion graphics y UI, VFX,
+                                   actions y NLA, render y entrega de video
 ```
 
 ```txt
@@ -368,13 +415,15 @@ las reglas RA  dicen que se corrigio en un caso real     y como no repetirlo
 
 Una decisión de oficio que no tiene nota que la sostenga se dice como **hueco** —*el Core no lo cubre*— y no se contesta de memoria como si fuera criterio.
 
-**La silla de animación.** Se evaluó en `TL-012` y no se crea. Las seis sillas del área existen porque un defecto medido justifica cada separación, y en animación el único juez independiente que hace falta ya existe: el generador anima, `animacion.py` mide y el owner juzga contra la referencia maestra. Cuando una animación producida **adentro** del área —un rig animado en Blender, no un encargo— muestre que quien anima se aprueba a sí mismo, la silla tiene su defecto y entra.
+**La silla de animación.** Se evaluó cuando el criterio de oficio pasó al Core, y no se creó: en un encargo el generador anima, `animacion.py` mide y el owner juzga. La condición que quedó escrita —que una animación hecha adentro mostrara a quien anima aprobándose solo— se cumplió en un video animado por claves en Blender: una revisión ajena le desarmó tres cifras. La silla entró con `ARQ-038` (2026-12-01): es `08_Animador`.
 
 ---
 
 ## Límites del área
 
 No define reglas ni balance (Game Design). No diseña el espacio jugable (Level Design). No define **cuántas** señales entran ni por qué canal (UI/UX: Arte ejecuta el presupuesto y verifica que se cumpla, no lo dicta). No programa ni integra en el motor (Programación). No define alcance ni prioridad (Producción). No decide dónde vive una nota (Arquitectura). No mergea al Core (Conocimiento).
+
+**El sonido, por ahora.** El área hace la banda de un video por decisión del owner del 2026-12-01. Se revisa cuando un trabajo pida sonido de juego —interactivo, en motor— y no solo la banda de un video, o cuando el sonido llegue a una segunda regla `RA`; la revisión la abre Producción con un `ARQ`. Qué comunica un sonido en el juego lo siguen decidiendo Game Design y UI/UX (`04_Principios de juego`).
 
 **La dirección de arte la trae el owner.** El área lee una referencia, la mide, deriva lo que falta y la construye con ley. No inventa el lenguaje visual del juego ni lo cambia por su cuenta.
 
@@ -400,6 +449,8 @@ Programacion (SOL + EJ) integra el arte
 **Recibe de:** Level Design (`LDS`, la escala del espacio) · Game Design (`GDS`, qué tiene que distinguirse y en cuántas familias) · UI/UX (`UXS` mitad A, el presupuesto de comunicación) · el owner (la referencia y la dirección de arte).
 
 **Entrega a:** Programación.
+
+Si el entregable es un video, a Calidad, y de ahí al `VE`.
 
 **Deriva a:** UI/UX si una silueta no se distingue · Game Design si el asset pide una regla nueva · Producción si falta alcance · Arquitectura antes de crear cualquier nota.
 

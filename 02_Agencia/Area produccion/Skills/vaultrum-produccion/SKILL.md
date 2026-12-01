@@ -139,6 +139,7 @@ TANDA 2   bloques 4 y 5   preguntas 11-15  contexto, límites y criterio de cier
 Tres reglas duras:
 
 - **Recomendación por defecto.** Toda pregunta con un default razonable llega como `Recomendado: X — porque…`, para que el owner conteste "sí" en vez de redactar. **Adivinar informado es el default; preguntar es la excepción.**
+  Si la duda frena el trabajo y el owner no contesta, decidís por él solo con una opción reversible: ejecutás la recomendada, el original queda intacto y le mandás la hoja comparada para que pueda vetar. Un cambio "idéntico a la vista" declara su tolerancia antes de hacerse.
 - **Escritura incremental.** Se escribe al cuaderno **después de cada tanda**, no al final. Perder el contexto a mitad del seteo no puede costar el seteo entero.
 - **Una pregunta es una pregunta.** Termina en `?` y se entiende sola. Un rótulo de sección no es una pregunta: *"Matriz de plataformas"* es inválido.
 
@@ -164,6 +165,7 @@ BLOQUE 3 — ALCANCE Y ENTORNO  qué entra en la primera entrega
   9. ¿Cuánto tenés? (tiempo, sesiones, presupuesto de prompts)
  10. ¿Motor y versión instalada?  -> NO se asume: se detectan las
      instaladas y elige el owner
+     y si lo juzga un tercero: ¿en qué versión y en qué máquina lo abre?
 
 BLOQUE 4 — CONTEXTO           con qué y con quién
  11. ¿Trabajás solo o con gente? ¿Quién hace arte y audio?
@@ -174,6 +176,7 @@ BLOQUE 5 — LÍMITES Y CIERRE   contra qué se valida
  14. ¿Hay algo que ya intentaste y no funcionó, o algo que NO querés?
  15. ¿Cómo vas a saber que esta primera entrega está bien?
      (tu criterio de éxito)
+     si lo juzga un tercero: su consigna, el documento, no su versión dictada
 ```
 
 La 15 no es decorativa: **es lo que después firma el `VE`.** Sin ella, la validación de entrega se valida contra el papel del Productor y no contra la intención del owner.
@@ -294,6 +297,31 @@ Con lo mínimo reunido, formalizá:
 
 Numeración: revisá los índices antes de numerar; mantené relación 1:1 `TL ↔ RQ`. Dónde aterriza: `<Proyecto>/01_Produccion/`, según la regla **Dónde aterriza cada salida** de `02_Indice Agencia`. La ruta del proyecto sale del cuaderno; **nunca se escribe adentro de `Vaultrum/`**. Si no hay carpeta de proyecto, no la inventes: devolvé a Producción. Actualizá el índice **del proyecto** (el cuaderno). Cada RQ marca si es **jugable** (necesita GDS) o no, y si **Métricas aplica**.
 
+### Si el entregable lo juzga un tercero
+
+Un trabajo práctico, una demo, un pitch: lo aprueba alguien que no es el owner. Su criterio entra en el `TL`, no al final.
+
+```txt
+cada crítica de quien evalúa   -> un RQ con aceptación comprobable ("el torso baja de forma
+                                  medible"), y en la lista de control de quien revisa
+un avance a quien evalúa       -> mientras queda tiempo de corregir; su devolución se registra
+                                  textual y pasa a tarea
+la guía de defensa             -> RQ desde el primer día: cada criterio de la consigna y dónde se ve
+"nada por código"              -> se aclara en el seteo: ¿sin código dentro del archivo, o hecho
+                                  a mano? Se entrega una declaración que se pueda verificar
+el render o la build final     -> arranca con los bloques auditados, no por reloj. Si el owner
+                                  pide un avance antes, lo abierto se cierra con algo provisorio
+                                  y se dice qué es provisorio
+```
+
+**El paquete trae su guía:** qué abrir, dónde está el sonido, el rango, las cámaras por marcadores, el recorrido con sus cuadros aproximados, los prefijos de los nombres, qué no hay adentro (controladores, simulaciones, scripts) y qué no viaja y por qué.
+
+**Avanza** `RA-012` §Regla 7 ("Para 3D se suman rig, pesos, acciones separadas, escala, ejes y exportacion."): el manifiesto es para quien integra; la guía es para quien juzga sin haberlo hecho.
+
+Antes de entregar, el Validador de Entrega abre el paquete en la versión y la máquina de quien lo recibe (pregunta 10) y recorre la defensa criterio por criterio.
+
+Pasó: con un avance visto a tiempo, quien evaluaba marcó los menús y se corrigieron antes de entregar. La guía de defensa se pidió tres horas antes de entregar, y no estaba. El trabajo se hizo en una versión del programa y se abrió en una anterior, sin probarlo antes.
+
 ## Paso 3 — Pivotear entre áreas (orquestación) hasta comienzo de desarrollo
 
 Con TL + RQ listos, coordiná el hilo. Por cada RQ:
@@ -348,6 +376,8 @@ Antes de cada pasada que toca código, corré `fase.py` sobre el proyecto: una p
 
 Precedente: un proyecto real, nueve pasadas en un día; las dos últimas implementaron el modo juego sin `UXS` ni `GDS`, con un `RQ` pausado y la parada S8 anotada en el propio cuaderno. Cada pedido era chico, y ninguno se clasificó.
 
+En lo que se mira cuadro por cuadro —una animación, un video—, cada frase del owner va a una tabla con sus cuadros y se mira antes de arreglar, con lo inferido marcado: *"el brazo se va para atrás en la caminata"* era el saludo, y la caminata estaba bien. Un pedido de tiempo (*"más lento"*) vuelve como número de cuadros y hoja comparada, y si se agrega tiempo se sacan acciones: un "más lento" aplicado sin eso más que duplicó un tramo, y el owner lo sintió pesado.
+
 ### Índice de áreas — cómo se abre cada una
 
 **Estas ocho áreas no están registradas como skills.** No aparecen en la lista que el asistente carga sola: se abren leyendo su `SKILL.md` por ruta, desde acá. No es una degradación — es la ley de `ARQ-033`: **descubrir cuesta presupuesto residente y alcanzar no cuesta nada**, y a ninguna de las ocho se entra en frío, porque ninguna puede correr sin un insumo que otra produjo antes.
@@ -375,6 +405,7 @@ Igual que `UXS`, y por el mismo motivo: **la mitad A de `ART` corre antes que el
 
 ```txt
 ART aplica    — el entregable tiene assets visuales propios: <cuáles>
+ART aplica    — animación por claves: <qué> (08 Animador) · sonido: <qué> (09 Sonidista)
 ART no aplica — <qué dimensión falta> : <por qué falta>
                 (usa assets de terceros, es sólo lógica, es una herramienta
                  sin representación visual…)

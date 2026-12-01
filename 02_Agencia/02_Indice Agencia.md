@@ -291,9 +291,11 @@ Usabilidad primero, engagement después. No define reglas ni balance —dice cu�
 
 Construye los assets del juego y **verifica lo que afirma de ellos con un instrumento, nunca con la vista**. No es preferencia estética: en las dos sesiones que produjeron el área, cuatro defectos reales pasaron una inspección visual perfecta, y el propio verificador tuvo un defecto que sólo destapó el primer asset a escala de milímetros.
 
+También anima por claves en Blender un video y, por ahora, hace su sonido.
+
 **Entra dos veces, como UI/UX.** Antes del primer asset, con el **presupuesto de escala**: dimensión maestra derivada del `LDS`, caras por familia y paleta cerrada. Y después, con los assets verificados. Presta además un tercer servicio, **Pasada**, para medir y mejorar un set que ya existe — optimizar el arte es del área y no se terceriza.
 
-Produce `ART`, en dos cortes. Aplica seis leyes del arte con instrumento propio: solapes y normales, relleno y espesor, medida real verificada **después de emparentar**, costo **en pantalla** y no en el archivo, paleta medida en gris y en daltonismo, y la entrega verificada leyendo el archivo entregado. Siete sillas, y **cada separación tiene un defecto medido que la justifica** — el que construye es el peor juez de lo que construyó, y el que verifica no repara.
+Produce `ART`, en dos cortes. Aplica seis leyes del arte con instrumento propio: solapes y normales, relleno y espesor, medida real verificada **después de emparentar**, costo **en pantalla** y no en el archivo, paleta medida en gris y en daltonismo, y la entrega verificada leyendo el archivo entregado. Nueve sillas, y **cada separación tiene un defecto medido que la justifica** — el que construye es el peor juez de lo que construyó, y el que verifica no repara.
 
 No define reglas ni balance, no diseña el espacio jugable y **no dicta cuántas señales entran** —eso es UI/UX—: ejecuta ese presupuesto y verifica que se cumpla. La dirección de arte la trae el owner.
 

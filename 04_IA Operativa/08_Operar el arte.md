@@ -54,6 +54,10 @@ Cómo mide la IA si algo se lee: silueta, valor, daltonismo y tamaño real en pa
 
 Cómo arma y verifica la IA un esqueleto y sus pesos, y cómo se le pide la prueba de poses antes de animar.
 
+### [[Actions y NLA]]
+
+Cómo arma la IA la animación de un personaje con Actions y pistas del NLA para corregirla sin romper lo aprobado: capas aditivas, usos contados, reposo nominal.
+
 ### [[Texturizado UV y materiales]]
 
 Cómo despliega la IA las UV, mide la densidad de textura y asigna materiales desde la paleta.
@@ -69,3 +73,7 @@ Cómo se especifica una interfaz animada para que la IA la pueda construir y ver
 ### [[VFX]]
 
 Cómo se pide un efecto y qué verifica la IA de lo que vuelve: lectura, duración y costo de píxeles.
+
+### [[Render y entrega de video]]
+
+Cómo renderiza, arma y mide la IA un video largo hecho en Blender, y cómo deja limpio el `.blend` que se entrega.

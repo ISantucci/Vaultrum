@@ -1,6 +1,7 @@
 # RA-011 — Locomocion por apoyos: cada pierna se sigue por separado
 
 **Insumo:** la caminata de Miles con Codex. Dos correcciones del owner: la caminata **repetia la misma pierna**, y otra version **parecia correr**. Integrado desde el `Manual del animador de Vaultrum` el 2026-09-25.
+**Insumo 3D:** el trabajo de un corto y su video de gameplay, animados por claves en Blender (2026-11): una carrera que "corria en el lugar" aunque el pie no patinaba, y persecuciones con personajes secundarios. Integrado por la cosecha de `ARQ-038` el 2026-12-01.
 **Estado:** Vigente.
 
 ## Lo que paso
@@ -77,13 +78,72 @@ dano             impacto · reaccion · recuperacion  recuperacion visual != fin
 
 **Combate:** preparacion, actividad y recuperacion se acuerdan con Game Design, igual que cancelaciones y prioridades. El momento de dano **se documenta como evento**; no se deduce de la pose mas extendida.
 
+## En 3D, por claves
+
+**Caso:** un personaje 3D animado por claves en Blender, con desplazamiento (caminata, carrera, persecuciones), en un video donde nadie lo controla. Las reglas 1 a 5 siguen valiendo; estas agregan lo que hizo falta en 3D, donde el pie apoyado quieto no alcanzo para que la carrera se leyera.
+
+### Regla 6 — El ciclo va en sitio y el desplazamiento en `root`
+
+`root` es el hueso que traslada todo. Otra Action mueve solo el `root`, a la velocidad del apoyo (zancada / duracion del ciclo), con asas alineadas a esa pendiente en los apoyos. Los giros grandes tambien van en una Action de solo `root`, sostenida.
+
+Por que: con el desplazamiento en `root` la deriva del pie apoyado quedo bajo 2 mm por apoyo. Un giro de 180° dentro de la Action del cuerpo hacia que el personaje volviera a mirar adelante al terminar la tira.
+
+### Regla 7 — Se cuentan los pasos por segundo contra la velocidad, no solo el patinaje
+
+Carrera sostenida: 2,6-3,0 pisadas por segundo, paso de ~1 m (≈ 2 veces el largo de pierna), 33-41 % de cuadros sin pie en el piso.
+
+Por que: con 3,7-4,2 pisadas por segundo y paso de 0,6-0,7 m, una persona que vio el video dijo que "corria en el lugar", aunque el pie no patinaba y el control de patinaje daba bien.
+
+**Avanza** `Medicina/05_Carrera` §Relaciones ("velocidad = largo de zancada × zancadas por segundo"): el control que se corre antes de entregar, con el rango que sirvio para un personaje estilizado.
+
+### Regla 8 — La escala de la tira sale de la cuenta, y tiene tope
+
+Escala = velocidad del `root` / velocidad de diseno del ciclo, dentro de ±12 %. Fuera de ese rango, el que falla es el recorrido o el ciclo.
+
+Por que: las tiras tenian escalas de 0,53 a 2,08, fuera del ±12 %; reescalarlas a la velocidad real solo bajo el patinaje 15 %, porque el problema era el recorrido.
+
+### Regla 9 — La fase avanza con la velocidad real del `root`, cuadro a cuadro
+
+Se parte la tira si la velocidad varia mas de 3 %. Cada tira empieza en cuadro entero. El pie baja en los ultimos 0,8 cuadros y sube en los primeros 0,6 a la velocidad del piso, en LINEAR.
+
+Por que: la velocidad que parecia mal era un promedio con una camara lenta adentro; lo que arrastraba era el pie que llegaba y se iba moviendose. La deriva mediana de un tramo largo bajo de 46 a 19 mm.
+
+### Regla 10 — El recorrido se planifica atado al ciclo, fuera del editor
+
+El `root` avanza hacia donde mira el ciclo y a la velocidad del ciclo que se ve; gira solo mientras camina; los giros en el lugar usan Actions propias. Nunca se gira el `root` con un pie apoyado.
+
+Por que: girar el `root` con el pie apoyado lo arrastro y empeoro; replanificar el recorrido bajo los cuadros con patinaje de 1808 a 301.
+
+### Regla 11 — La deriva se pasa a pixeles con la escala del plano
+
+0,12-0,27 px por mm segun el tamano del personaje en camara: una deriva mediana de 16,7 mm son 2-5 px.
+
+Por que: los mm solos no dicen si se ve; en camara lateral, alta o cercana la misma deriva se nota mas.
+
+### Regla 12 — El derrape patina a proposito y se declara
+
+6-8 cuadros de deslizamiento, pie adelantado, torso inclinado, camara que lo muestre. Su patinaje se informa como buscado y se excluye de la meta.
+
+Por que: un auditor no leyo un derrape con la pose quieta y el piso liso; con el deslizamiento y la camara, "se entiende". Es el gesto que mas le gusto al docente.
+
+### Regla 13 — Un personaje secundario tiene su ciclo, no el del protagonista
+
+Para personas estilizadas: rebote de cadera 8-12 % del largo de pierna, balanceo de brazos 60-80°, arrastre de antebrazo 1-3 y de mano 3-4 cuadros. Si la silueta no cambia con los numeros, se cambia la pose base.
+
+Por que: con numeros cercanos al robot la silueta seguia agazapada; hubo que enderezar la pose base.
+
+**Convive con** `Medicina/04_Marcha_humana` §Al encargo ("Rebote vertical del cuerpo ≈2–2.5% de la estatura"). Caso de esta: un personaje estilizado, medido contra el largo de su pierna. Caso de aquella: la marcha humana real, medida contra la estatura. Porqué: el estilizado exagera para leerse en un plano de video; la marcha real es la referencia para no inventar.
+
 ## Verificacion
 
 `animacion.py <carpeta> --in-place` mide lo mecanico de un ciclo de caminata o de idle: la **linea de apoyo** no deriva entre cuadros, el **ultimo cuadro no repite al primero**, y el **enlace ultimo -> primero** no salta mas que un paso tipico del ciclo. Una carrera tiene fase aerea y no se mide con `--in-place`.
 
 Que la pierna que apoya en 05 sea la D no lo puede decir ningun instrumento de pixeles. Se verifica a mano siguiendo un pie y despues el otro, sobre la plancha numerada, y se escribe como juicio.
 
+En 3D, por claves: pie apoyado = talon o punta a menos de 15 mm del piso durante 3 cuadros o mas; mas de 15 mm por cuadro es patinaje; meta p95 bajo 15 mm por tramo de 100 cuadros, con el derrape declarado aparte. La deriva se informa tambien en pixeles (regla 11) y las pisadas por segundo contra la velocidad (regla 7).
+
 ## Fuentes
 
 - [Epic Games: Root Motion](https://dev.epicgames.com/documentation/en-us/unreal-engine/root-motion-in-unreal-engine) — movimiento derivado de la raiz.
 - Historial de trabajo de Miles: la caminata que repetia la pierna y la que parecia correr.
+- Trabajo de un corto y su video de gameplay, animados por claves en Blender (2026-11): la carrera que "corria en el lugar" sin patinar, el patinaje de las persecuciones resuelto replanificando el recorrido, y el derrape que mas le gusto al docente.

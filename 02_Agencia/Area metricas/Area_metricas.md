@@ -177,7 +177,7 @@ Cada separación ataca un anti-patrón documentado de la disciplina:
 | Diseño ≠ Lectura | **metric shopping**: el KPI se congela antes del dato, y quien lee no lo puede tocar. Es la *versión congelada* de Calidad, aplicada a la pregunta |
 | Lectura ≠ Validación | **causalidad por correlación**: quien construyó una explicación es el peor juez de si el dato la sostiene. Es *el que construye es el peor juez de lo que construyó*, de Arte |
 
-**Honestidad que el área le debe al resto:** a diferencia de las siete sillas de Arte, **ninguna de estas separaciones tiene todavía un defecto medido en Vaultrum** que la justifique. Salen de los errores que la industria repite, no de un caso propio. El primer caso las confirma o las funde, y si dos sillas resultan ser una sola, se funden sin ceremonia.
+**Honestidad que el área le debe al resto:** a diferencia de las sillas de Arte, **ninguna de estas separaciones tiene todavía un defecto medido en Vaultrum** que la justifique. Salen de los errores que la industria repite, no de un caso propio. El primer caso las confirma o las funde, y si dos sillas resultan ser una sola, se funden sin ceremonia.
 
 ---
 

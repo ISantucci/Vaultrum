@@ -1,6 +1,6 @@
 ---
 name: "vaultrum-arte"
-description: "Área de Arte de Vaultrum. Úsala cuando haya que construir, medir o mejorar assets 3D de un proyecto (modelado, escala y proporción, presupuesto de polígonos, paleta y coherencia visual, verificación de malla, entrega .glb/.fbx), o cuando haya que pedirle una imagen o una animación a ChatGPT/OpenAI, Codex u otro generador: portada, key art, concept, avatar, hoja de referencia para modelar, o sprites y ciclos animados (caminata, salto, saludo, estados de UI). Cuatro modos: Escala (dimensión maestra y presupuesto, ANTES del primer asset), Producción (el asset verificado), Pasada (mejorar un set que ya existe) y Encargo (el prompt al generador, escrito para que salga a la primera, y la lista para chequear lo que vuelve; las secuencias se miden con animacion.py). Verifica por instrumento y nunca por ojo. Produce ART. No define reglas ni balance (Game Design), no diseña el espacio jugable (Level Design), no dicta cuántas señales entran (UI/UX) y no integra en el motor (Programación)."
+description: "Área de Arte de Vaultrum. Úsala cuando haya que construir, medir o mejorar assets 3D de un proyecto (modelado, escala y proporción, presupuesto de polígonos, paleta y coherencia visual, verificación de malla, entrega .glb/.fbx), o cuando haya que pedirle una imagen o una animación a ChatGPT/OpenAI, Codex u otro generador: portada, key art, concept, avatar, hoja de referencia para modelar, o sprites y ciclos animados (caminata, salto, saludo, estados de UI); y cuando haya que animar por claves en Blender un video (personaje, cámara, efectos, luz, interfaz) o hacer su sonido. Cuatro modos: Escala (dimensión maestra y presupuesto, ANTES del primer asset), Producción (el asset verificado), Pasada (mejorar un set que ya existe) y Encargo (el prompt al generador, escrito para que salga a la primera, y la lista para chequear lo que vuelve; las secuencias se miden con animacion.py). Verifica por instrumento y nunca por ojo. Produce ART. No define reglas ni balance (Game Design), no diseña el espacio jugable (Level Design), no dicta cuántas señales entran (UI/UX) y no integra en el motor (Programación)."
 ---
 
 # Área de Arte — construir con ley y verificar con instrumento
@@ -50,6 +50,15 @@ Encargo de        Principios de animacion (la tabla  Claves por tipo de         
 animacion         de control y el principio en       animacion o Sprites en       Motion graphics y UI si es
                   juego) · Curvas e interpolacion ·  memoria                      interfaz
                   Personalidad en el movimiento
+Animacion en      Principios de animacion ·          —                            Rigging y skinning · Actions
+Blender (08)      Curvas e interpolacion                                          y NLA · VFX · Motion graphics
+                  + reglas RA-010 a RA-015                                        y UI · Blender por MCP
+Sonido (09)       game feel: 06 - Cada efecto        —                            —
+                  afirma algo · 07 - Todo efecto
+                  tiene frecuencia y techo
+                  + regla RA-016
+Entrega de        —                                  —                            Render y entrega de video
+video (07)
 ```
 
 Una decisión de oficio sin nota que la sostenga se dice como **hueco** —*el Core no lo cubre*— y no se contesta de memoria como si fuera criterio.
@@ -94,7 +103,7 @@ Dos trampas declaradas, las dos medidas:
 - **Ley 2:** el clasificador `macizo / intermedio / cáscara` es una razón contra el bbox, y el bbox miente en pieza casi plana, pieza inclinada y objeto con varias islas. **Se lee `espesor_eq_mm`, no la clase.**
 - **Ley 3:** `RA-008.5` — verificar prueba la **malla**, no la **colocación**. Una verificación sobre geometría suelta no dice nada del asset que se va a exportar.
 
-## Las siete sillas
+## Las nueve sillas
 
 Cada separación existe porque un defecto real la justifica. Ninguna se inventó por simetría.
 
@@ -111,6 +120,10 @@ Cada separación existe porque un defecto real la justifica. Ninguna se inventó
                         No dicta cuantas senales entran: eso es UI/UX.
 06 Verificador_Malla    leyes 1-3, DESPUES de emparentar. NO TOCA GEOMETRIA.
 07 Integrador_Entrega   la ley 6. Solo si hay entrega externa.
+08 Animador             anima por claves en Blender un video, por bloques.
+                        Lo mide 05 en cada bloque y Calidad al cierre: NO SE APRUEBA SOLO.
+09 Sonidista            por ahora: la banda del video, desde la tabla de eventos de 08.
+                        La miden 07 en el MP4 y Calidad, con una persona que escucha.
 ```
 
 **El que construye es el peor juez de lo que construyó**, y por eso `03` y `06` no son la misma silla. **El verificador no repara**, y por eso `06` y `04` tampoco: si arreglara lo que encuentra, nadie revisaría el arreglo — que es literalmente el defecto que tuvo el verificador.
@@ -125,6 +138,16 @@ Cada separación existe porque un defecto real la justifica. Ninguna se inventó
 `06` corre **dos veces** y la segunda no es ceremonia: es la consecuencia de que `04` y `05` modifican geometría y materiales.
 
 Los tres pasos condicionales **declaran su omisión** cuando no corren. Una omisión declarada es criterio; una omisión silenciosa es un hueco.
+
+Si lo que se produce es un video animado por claves en Blender, el orden es por bloques, y nadie se aprueba solo:
+
+```txt
+08 anima un bloque -> 05 lo mide sobre cuadros renderizados -> 08 aplica las
+   correcciones -> recien ahi el bloque siguiente
+09 hace la banda desde la tabla de eventos y los contactos de 08, y la vuelve
+   a correr con cada mapa de cuadros nuevo
+07 renderiza, arma y mide el MP4 (con el pico del audio) -> Calidad -> VE
+```
 
 ## Modo Encargo: pedirle a un generador
 
@@ -208,6 +231,8 @@ etiquetas   solo el nombre de cada vista. SIN cotas, sin numeros, sin barra
 **Las líneas guía son una hipótesis, no una ley.** Atacan el 26% del mortero obligando a las vistas a compartir alturas, y todavía no se probaron: en la próxima hoja, `02` mide la discrepancia y se sabe. Y aunque funcionen, `02` lee en dos vistas igual.
 
 ### Si es una ANIMACIÓN
+
+Si se anima adentro, por claves en Blender, no es Encargo: es Producción con `08`, y su orden está en *Modo Producción, en orden*.
 
 Los doce principios con su control de juego viven en el Core (`Principios de animacion`): la preparación corta en la acción del jugador y larga en el aviso del enemigo, el collider que no se deforma, los cuadros de animación que no son de simulación. La animación de Miles la hizo Codex, y las correcciones del owner dejaron tres reglas: `RA-010` (identidad y movimiento son dos criterios), `RA-011` (locomoción por apoyos) y `RA-012` (secuencia, alfa y entrega). El encargo no se escribe con las siete partes de una pieza: se escribe con estas doce líneas, porque lo que vuelve no es una imagen sino un recurso que el juego va a mover.
 
@@ -338,6 +363,8 @@ Antes de crear cualquier nota, el emplazamiento lo decide Arquitectura y es vinc
 ## Límites
 
 No define reglas ni balance (Game Design). No diseña el espacio jugable (Level Design). No define **cuántas** señales entran ni por qué canal (UI/UX: el arte ejecuta el presupuesto y verifica que se cumpla, no lo dicta). No programa ni integra en el motor (Programación). No define alcance (Producción). No decide dónde vive una nota (Arquitectura). No mergea al Core (Conocimiento).
+
+El sonido vive en el área por ahora, por decisión del owner del 2026-12-01 (`Area_arte` §Límites). Qué comunica un sonido en el juego lo siguen decidiendo Game Design y UI/UX.
 
 **La dirección de arte la trae el owner.** El área lee una referencia, la mide, deriva lo que falta y la construye con ley. No inventa el lenguaje visual del juego.
 

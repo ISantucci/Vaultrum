@@ -9,6 +9,7 @@ Verificar la ley 6: lo que se entrega se parsea. El instrumento lee el archivo e
 - Un `ART-XXX.n` con `06_Flujo_Verificacion_Malla` cerrado en verde.
 - Un pedido de entrega en formato externo: `.glb`, `.fbx`.
 - El contrato del cliente: nomenclatura, ejes, unidades, qué puede venir adentro del archivo.
+- O un video: el `.blend` congelado de `08_Flujo_Animacion` y la banda de `09_Flujo_Sonido`.
 
 Es condicional. Sin entrega externa, no corre.
 
@@ -50,6 +51,24 @@ De ahí la regla del flujo: el contrato del cliente le gana a la convención int
 ## Ajustar, no afirmar
 
 Regla de `RA-007`: una especificación medible se ajusta, no se afirma. La Figura_Humana cerró en 75.00 kg y 1.750 m porque se ajustó hasta dar, no porque alguien escribiera que los daba.
+
+---
+
+## Si lo entregado es un video
+
+El archivo entregado es el MP4, y con él la copia del `.blend`. Cada paso sale de `Render y entrega de video`:
+
+```txt
+1  render   desde el .blend del disco, congelado por copia; a carpeta propia y con
+            estado; solo lo que el comparador marca como cambiado
+2  armado   por tramos que se cuentan; el final sin recodificar el video
+3  MP4      medido: codec, tamano, cuadros por segundo, cuadros, duracion, LUFS y pico
+4  .blend   censo de lo que nada usa, claves redundantes contra una copia intacta,
+            copia de entrega con su estado de apertura
+5  guia     la del paquete; lo que lleva lo pide vaultrum-produccion
+```
+
+Es la ley 6 con otro exportador: el pico se mide en el MP4 porque el codificador lo mueve, igual que el exportador mueve un nombre de malla. En un video el flujo no cierra acá: pasa a Calidad.
 
 ---
 
