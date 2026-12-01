@@ -57,6 +57,8 @@ dónde entraría     adentro: junto a Arte, con el presupuesto de comunicación 
 
 Lo que ya hay: UI/UX presupuesta el canal sonoro como una señal más, y el game feel del Core nombra el sonido como parte de la respuesta.
 
+Y, por ahora, el Área de Arte hace la banda de un video: la silla `09_Sonidista` y la regla `RA-016` (decisión del owner, 2026-12-01). Es un punto de partida para esta área, no su reemplazo: el caso que la abre sigue siendo el de arriba.
+
 ---
 
 ## Narrativa

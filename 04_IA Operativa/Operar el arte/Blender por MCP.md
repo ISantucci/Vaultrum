@@ -60,6 +60,58 @@ Medidas sobre sesiones reales de un proyecto de arte. Una sesión gastó **~20.7
                                                  conoce: la API cambia entre versiones
 ```
 
+## Operar Blender por su consola, en sesiones largas
+
+**Caso:** un agente que maneja Blender por su consola de Python o por un puente, en la computadora del owner, en sesiones largas con cortes. Salió de un corto y su video de gameplay operados así (2026-11). Las reglas de arriba siguen valiendo; estas son las de la consola y las de trabajar sin esa computadora.
+
+```txt
+1  una orden por vez; se guarda al cerrar cada   con Blender ocupado, la orden siguiente
+   Action                                        pega lo ultimo del portapapeles dos veces.
+                                                 Una sesion cortada perdio una hora de
+                                                 trabajo sin guardar
+2  cada script limpia las variables y verifica   una variable que quedo en la consola piso
+   el nombre de destino                          un resultado, irrecuperable, y otra guardo
+                                                 una prueba encima de una version
+3  cada version es un archivo nuevo desde la     tabla por version: que agrega y si es
+   ultima estable                                usable; las malas se rotulan "no usar". Lo
+                                                 descartado va a _to_delete/ si el borrado
+                                                 esta deshabilitado
+4  los datos viven en un archivo y un solo       poses, eventos y tiempos en un archivo de
+   script rearma                                 datos; el armado reconstruye desde la
+                                                 version estable. Asi una version salio sin
+                                                 tocar el montaje (0,0 mm)
+5  antes de correr una herramienta vieja, se     dos auditorias se pisaron porque escribian
+   respaldan sus salidas fijas                   siempre el mismo archivo
+6  nada al frente de Blender, y una sola         una ventana de acceso remoto al frente
+   instancia                                     freno dos renders; pedir "abrir Blender"
+                                                 con uno abierto lanza otra instancia. Una
+                                                 captura oscura es Blender ocupado, no
+                                                 cerrado: no se abre nada encima
+7  lo que no necesita la computadora del owner   audio, mapas de cuadros e informes corren
+   no corre ahi                                  sin Blender; censos y comparadores, con
+                                                 Blender como modulo de Python en el
+                                                 espacio propio. Lo que asi no se ve (abrir
+                                                 la interfaz, renderizar) se declara no
+                                                 comprobado. El owner corto el uso de su
+                                                 computadora al menos cinco veces en el
+                                                 cierre
+8  en cada Blender corre un solo bloque de       el control visual corre aparte, sobre
+   trabajo por vez                               cuadros ya renderizados. Una cola de
+                                                 trabajos en segundo plano fue bloqueada
+9  correr el tiempo de todo el video es una      parte tiras y curvas, corre marcadores y
+   herramienta, no un arreglo a mano             fin; el corrimiento es multiplo del
+                                                 periodo de las capas ciclicas; tiene topes
+                                                 de tiempo y de vueltas (un bucle colgo
+                                                 Blender). Se verifica cada cuadro contra
+                                                 su mapa
+10 despues de modificar una curva, las claves    se vuelven a buscar. Y abrir un archivo
+   agarradas ya no valen                         desde la consola deja la orden escrita: se
+                                                 limpia la linea antes de pegar la
+                                                 siguiente
+```
+
+Fuente: trabajo de un corto y su video de gameplay, animados por claves en Blender por la consola de Python (2026-11), con la computadora del owner disponible solo a ratos.
+
 ## Dos trampas de la herramienta, y cómo las compensa la IA
 
 Las leyes y el contrato del Área de Arte **no cambian**. Lo que la IA tiene que saber es dónde la herramienta exporta o mide distinto de lo que la ley dice, y compensarlo al operarla. Decisión del owner, 2026-10-04.

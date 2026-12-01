@@ -171,6 +171,31 @@ Con lo mínimo reunido, formalizá:
 
 Numeración: revisá los índices antes de numerar; mantené relación 1:1 `TL ↔ RQ`. Dónde aterriza: `<Proyecto>/01_Produccion/`, según la regla **Dónde aterriza cada salida** de `02_Indice Agencia`. La ruta del proyecto sale del cuaderno; **nunca se escribe adentro de `Vaultrum/`**. Si no hay carpeta de proyecto, no la inventes: devolvé a Producción. Actualizá el índice **del proyecto** (el cuaderno). Cada RQ marca si es **jugable** (necesita GDS) o no, y si **Métricas aplica**.
 
+### Si el entregable lo juzga un tercero
+
+Un trabajo práctico, una demo, un pitch: lo aprueba alguien que no es el owner. Su criterio entra en el `TL`, no al final.
+
+```txt
+cada crítica de quien evalúa   -> un RQ con aceptación comprobable ("el torso baja de forma
+                                  medible"), y en la lista de control de quien revisa
+un avance a quien evalúa       -> mientras queda tiempo de corregir; su devolución se registra
+                                  textual y pasa a tarea
+la guía de defensa             -> RQ desde el primer día: cada criterio de la consigna y dónde se ve
+"nada por código"              -> se aclara en el seteo: ¿sin código dentro del archivo, o hecho
+                                  a mano? Se entrega una declaración que se pueda verificar
+el render o la build final     -> arranca con los bloques auditados, no por reloj. Si el owner
+                                  pide un avance antes, lo abierto se cierra con algo provisorio
+                                  y se dice qué es provisorio
+```
+
+**El paquete trae su guía:** qué abrir, dónde está el sonido, el rango, las cámaras por marcadores, el recorrido con sus cuadros aproximados, los prefijos de los nombres, qué no hay adentro (controladores, simulaciones, scripts) y qué no viaja y por qué.
+
+**Avanza** `RA-012` §Regla 7 ("Para 3D se suman rig, pesos, acciones separadas, escala, ejes y exportacion."): el manifiesto es para quien integra; la guía es para quien juzga sin haberlo hecho.
+
+Antes de entregar, el Validador de Entrega abre el paquete en la versión y la máquina de quien lo recibe (pregunta 10) y recorre la defensa criterio por criterio.
+
+Pasó: con un avance visto a tiempo, quien evaluaba marcó los menús y se corrigieron antes de entregar. La guía de defensa se pidió tres horas antes de entregar, y no estaba. El trabajo se hizo en una versión del programa y se abrió en una anterior, sin probarlo antes.
+
 ## Paso 3 — Pivotear entre áreas (orquestación) hasta comienzo de desarrollo
 
 Con TL + RQ listos, coordiná el hilo. Por cada RQ:
@@ -224,6 +249,8 @@ alcance nuevo     toca un hilo que el SOL no cubre, un RQ Pausado o un archivo f
 Antes de cada pasada que toca código, corré `fase.py` sobre el proyecto: una parada activa sobre el hilo que se va a tocar —S8, código sin diseño— la frena. Decíselo al owner en una línea: qué caso es y qué falta. El tercer caso le cuesta un prompt, y es el prompt que evita reescribir después. Al terminar la pasada, el gate de forma de arriba.
 
 Precedente: un proyecto real, nueve pasadas en un día; las dos últimas implementaron el modo juego sin `UXS` ni `GDS`, con un `RQ` pausado y la parada S8 anotada en el propio cuaderno. Cada pedido era chico, y ninguno se clasificó.
+
+En lo que se mira cuadro por cuadro —una animación, un video—, cada frase del owner va a una tabla con sus cuadros y se mira antes de arreglar, con lo inferido marcado: *"el brazo se va para atrás en la caminata"* era el saludo, y la caminata estaba bien. Un pedido de tiempo (*"más lento"*) vuelve como número de cuadros y hoja comparada, y si se agrega tiempo se sacan acciones: un "más lento" aplicado sin eso más que duplicó un tramo, y el owner lo sintió pesado.
 
 ### Índice de áreas — cómo se abre cada una
 

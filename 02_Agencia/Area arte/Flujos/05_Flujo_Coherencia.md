@@ -10,6 +10,7 @@ Medir la paleta del conjunto: que el color salga de una paleta cerrada, y que la
 - En modo Producción es condicional: corre si el asset trae materiales nuevos.
 - En modo Pasada corre siempre, sobre el set completo.
 - En modo Escala corre junto a `01_Director_Escala` y cierra la mitad A del `ART-XXX.n`.
+- En una animación de video corre por bloque, sobre los cuadros renderizados de `08_Flujo_Animacion`, antes de que arranque el bloque siguiente. Ahí mide la lectura de cámara, luz y efectos (`05_Guardian_Visual`, En una animación de video).
 
 ---
 

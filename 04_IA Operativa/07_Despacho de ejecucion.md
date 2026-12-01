@@ -77,10 +77,13 @@ orquestar la cadena, decidir,        Claude: Claude Code,       es donde se deci
 editar el sistema (Modo Owner)       Cowork, claude.ai          fuerte con el vault cargado      (su cosecha de IA)
 modelar 3D en Blender                Claude + MCP de Blender    necesita el DCC, y el            un registro de arte: 12 assets, 9 reglas
                                                                 instrumento corre adentro        (su pasada de AiCare)
+animar 3D por claves en Blender      Claude + consola de Python necesita el DCC; un bloque por   una animacion de un corto en
+                                     de Blender (o MCP)         vez                              Blender (2026-11)
 ejecutar un EJ con contrato cerrado  Codex, por la bandeja      contrato escrito: ejecutar es    la bandeja todavia no corrio
                                                                 mecanico                         (RQ-010.1): es criterio, no dato
 review adversarial                   Codex                      no es mas barato: es AJENO       REVIEW_Codex_20260828:
                                                                                                  7 hallazgos, los 7 reales
+                                                                                                 y una animacion auditada bloque por bloque (2026-11)
 imagen: portada, key art, concept,   ChatGPT / OpenAI           el area escribe el encargo       portada de Miles, a la primera;
 hoja de referencia                                              y el owner lo corre              hoja del mortero (RA-005)
 animacion 2D: sprites, ciclos,       Codex                      genera los cuadros y arma el     las animaciones de Miles

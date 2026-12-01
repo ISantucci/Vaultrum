@@ -34,6 +34,25 @@ Deuda abierta: la ley 5 nunca se midió. El censo del archivo del área da ~40 m
 
 ---
 
+## En una animación de video
+
+En un video animado en Blender, el Guardián es la **mirada ajena** de `08_Animador`: mide cada bloque sobre cuadros renderizados, antes de que arranque el siguiente. Es la revisión que pide `VFX` —alguien que no hizo el efecto dice qué ve—, y existe porque quien animaba se aprobó solo.
+
+Mide lo que se lee, no cómo se animó:
+
+```txt
+RA-014   nada entre la lente y el evento · tamano del gesto en pantalla · donde cae
+         el personaje en el corte · el gesto otra vez despues de mover la camara ·
+         el esquive en px · el ultimo plano que se mueve hasta el fundido
+RA-015   el color en el render · el titileo · los saltos de luz sin evento ·
+         la luz a los dos lados de cada corte
+VFX      el grosor segun el plano · el efecto del piso · que ve quien no lo hizo
+```
+
+Corre aparte, sobre los cuadros ya renderizados, no sobre el Blender que está animando. Devuelve a `08_Animador` cada hallazgo con su cuadro y su número; no corrige la animación, igual que no cambia un color. Lo que juzga mirando lo dice como juicio, no como medición. El bloque siguiente no arranca hasta que las correcciones estén aplicadas (`08_Flujo_Animacion`).
+
+---
+
 ## La pregunta abierta
 
 Hay una pregunta que el Guardián no puede responder solo y tiene que llevarle a UI/UX:
@@ -58,6 +77,10 @@ Core · Principios de arte     Valor antes que tono · Paleta cerrada ·
                               Coherencia del conjunto · Silueta legible
 IA Operativa · 08             Legibilidad: el procedimiento de silueta, valor y
                               daltonismo a escala real
+IA Operativa · 08             VFX: Blender sin simulacion (lectura)
+Area arte · Reglas            RA-014 (oclusion, tamano del gesto, corte) ·
+                              RA-015 (color en el render, titileo, saltos de luz,
+                              luz en el corte)
 ```
 
 ---

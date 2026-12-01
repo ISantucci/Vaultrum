@@ -8,6 +8,7 @@ Igual que `UXS`, y por el mismo motivo: **la mitad A de `ART` corre antes que el
 
 ```txt
 ART aplica    — el entregable tiene assets visuales propios: <cuáles>
+ART aplica    — animación por claves: <qué> (08 Animador) · sonido: <qué> (09 Sonidista)
 ART no aplica — <qué dimensión falta> : <por qué falta>
                 (usa assets de terceros, es sólo lógica, es una herramienta
                  sin representación visual…)

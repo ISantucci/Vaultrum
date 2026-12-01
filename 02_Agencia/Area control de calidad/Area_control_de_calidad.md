@@ -135,6 +135,7 @@ build          instalación, arranque, integridad, guardado compatible, permisos
 datos          tablas y configuraciones: completitud, unidades, referencias rotas, contradicciones
 telemetría     los eventos del MET-XXX.n: disparan, una sola vez, a tiempo, con sus parámetros,
                en el entorno correcto y con el signo correcto
+animación      movimiento, cámara, efectos, interfaz y sonido de un video o clip
 ```
 
 El de datos importa más de lo que parece: una tabla de balance con una referencia rota produce una falla igual de real que una línea de código mal escrita, y no la ve ninguna prueba de gameplay.
@@ -240,6 +241,10 @@ Lo que el área aprende de un sistema no muere en un ticket. Cada sistema releva
 Viven en `Modelos/`, se crean cuando existe el primero —nada se pre-crea— y usan la plantilla del área. Es lo que convierte al control de calidad en **una biblioteca acumulativa de vulnerabilidades**, en vez de una colección de tickets muertos.
 
 Cuando un modelo deja de ser de este proyecto y pasa a ser criterio reutilizable, no se promueve solo: se deriva al Área de Conocimiento, que decide qué vuelve al Core.
+
+### [[Modelo_de_prueba_Animacion]]
+
+El primero: cómo falla un video animado —movimiento, cámara, efectos, interfaz y sonido— y por qué ningún número reemplaza a una persona que lo ve entero y lo escucha.
 
 ---
 

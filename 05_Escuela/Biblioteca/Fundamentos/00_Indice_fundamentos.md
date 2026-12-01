@@ -74,6 +74,10 @@ profundiza Pilares 3 y 4 — confirmar/advertir/ubicar, jerarquía de mezcla, fa
 
 proceso — el verbo único, qué pregunta responde cada prototipo, presupuesto de contenido, feature freeze · EST-006 Mision Lote Biblioteca Agosto26 · En la Biblioteca
 
+### [[18_Cine_y_montaje_del_corto_animado|Cine y montaje del corto animado]]
+
+profundiza Pilar 4 aplicado a video lineal — criterio de plano, movimiento, continuidad, ritmo, composición, lente, luz y mecanismo en Blender 5.3, con lista de chequeo para seis planos; reglas marcadas manual verificado / oficio / hipótesis · EST-030 Mision Cine y montaje corto animado · En validación
+
 
 ---
 
@@ -89,7 +93,7 @@ proceso — el verbo único, qué pregunta responde cada prototipo, presupuesto 
 
 ## Indexados en el Core
 
-Estos libros están indexados desde `Experiencia de juego` (`01_VaultrumCore/.../05_Experiencia de juego/`). El Core guarda el puntero; el peso vive acá y se carga on-demand.
+Estos libros están indexados desde `Experiencia de juego` (`01_VaultrumCore/.../05_Experiencia de juego/`). El Core guarda el puntero; el peso vive acá y se carga on-demand. El `18` está En validación y todavía no se indexa: el Core indexa lo promovido.
 
 Un libro **no** se copia al Core. Que un fundamento se promueva a criterio propio del Core lo decide el Área de Conocimiento con aprobación del owner — y en ese caso deja de ser referencia y pasa a ser regla.
 

@@ -42,12 +42,29 @@ Declararla no es un trámite. Deja escrito que ese asset nunca se leyó fuera de
 
 ---
 
+## Cuando lo entregado es un video
+
+Un video también es una entrega externa: el archivo entregado es el MP4, con la copia del `.blend`. Misma razón de la silla: el codificador le subió el pico a una mezcla que estaba en ley.
+
+Carga `Render y entrega de video`; la secuencia está en `07_Flujo_Entrega`:
+
+```txt
+ANTES DE RENDERIZAR   la copia congelada del .blend y el tiempo por cuadro
+MIENTRAS              el comparador y los cuadros de control
+ANTES DE ENTREGAR     los tramos, el MP4 con su pico, y la copia limpia del .blend
+```
+
+Los niveles del MP4 son la revisión de `09_Sonidista`. Como acá el Integrador produce lo que entrega, no cierra: el video pasa a Calidad.
+
+---
+
 ## De dónde parte
 
 ```txt
 Core · Principios de arte     Transform origen y unidades: los ejes de cada motor
 IA Operativa · 08             Blender por MCP (la exportacion) · Sprites y animacion 2D
                               (el paquete y el motor)
+                              · Render y entrega de video (el MP4 y la copia del .blend)
 ```
 
 Consulta **on-demand**; el contrato del cliente le sigue ganando a cualquier convención.

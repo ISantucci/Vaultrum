@@ -17,6 +17,7 @@ TANDA 2   bloques 4 y 5   preguntas 11-15  contexto, límites y criterio de cier
 Tres reglas duras:
 
 - **Recomendación por defecto.** Toda pregunta con un default razonable llega como `Recomendado: X — porque…`, para que el owner conteste "sí" en vez de redactar. **Adivinar informado es el default; preguntar es la excepción.**
+  Si la duda frena el trabajo y el owner no contesta, decidís por él solo con una opción reversible: ejecutás la recomendada, el original queda intacto y le mandás la hoja comparada para que pueda vetar. Un cambio "idéntico a la vista" declara su tolerancia antes de hacerse.
 - **Escritura incremental.** Se escribe al cuaderno **después de cada tanda**, no al final. Perder el contexto a mitad del seteo no puede costar el seteo entero.
 - **Una pregunta es una pregunta.** Termina en `?` y se entiende sola. Un rótulo de sección no es una pregunta: *"Matriz de plataformas"* es inválido.
 
@@ -45,6 +46,7 @@ BLOQUE 3 — ALCANCE Y ENTORNO  qué entra en la primera entrega
   9. ¿Cuánto tenés? (tiempo, sesiones, presupuesto de prompts)
  10. ¿Motor y versión instalada?  -> NO se asume: se detectan las
      instaladas y elige el owner
+     y si lo juzga un tercero: ¿en qué versión y en qué máquina lo abre?
 
 BLOQUE 4 — CONTEXTO           con qué y con quién
  11. ¿Trabajás solo o con gente? ¿Quién hace arte y audio?
@@ -55,6 +57,7 @@ BLOQUE 5 — LÍMITES Y CIERRE   contra qué se valida
  14. ¿Hay algo que ya intentaste y no funcionó, o algo que NO querés?
  15. ¿Cómo vas a saber que esta primera entrega está bien?
      (tu criterio de éxito)
+     si lo juzga un tercero: su consigna, el documento, no su versión dictada
 ```
 
 La 15 no es decorativa: **es lo que después firma el `VE`.** Sin ella, la validación de entrega se valida contra el papel del Productor y no contra la intención del owner.
