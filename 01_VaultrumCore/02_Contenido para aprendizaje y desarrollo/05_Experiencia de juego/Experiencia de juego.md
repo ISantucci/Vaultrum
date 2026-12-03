@@ -47,7 +47,7 @@ La experiencia: lo que el Core no sabia y la Escuela destila. Dos estantes, y de
 
 ### Estante de Fundamentos (transversal a todo genero)
 
-Los cinco primeros son el marco; los doce siguientes profundizan un pilar de `05` cada uno. Se carga **el que hace falta**, no el estante.
+Los cinco primeros son el marco; los trece siguientes profundizan un pilar de `05` cada uno. Se carga **el que hace falta**, no el estante.
 
 | Libro | Que responde | Cuando cargarlo |
 |-------|--------------|-----------------|
@@ -68,6 +68,7 @@ Los cinco primeros son el marco; los doce siguientes profundizan un pilar de `05
 | 15_Muerte_reintento_y_checkpoints | el costo de la muerte como perilla, checkpoints, muerte instructiva | cuando el jugador puede perder |
 | 16_Audio_como_gameplay | confirmar / advertir / ubicar; jerarquia de mezcla; redundancia visual | cuando el audio tiene que **informar**, no acompanar |
 | 17_Scope_prototipado_y_cierre | el verbo unico, que pregunta responde cada prototipo, feature freeze | al abrir un proyecto y al no poder cerrarlo |
+| 18_Cine_y_montaje_del_corto_animado | plano, movimiento, continuidad, ritmo, composicion, lente y luz de un corto lineal, y su mecanismo en Blender 5.3; reglas marcadas manual / oficio / hipotesis | al planificar y revisar los planos de un video animado, no la camara de juego |
 
 **Diferencia entre los dos grandes:** el Playbook ordena el canon por *para que sirve*; `05_Fundamentos_de_experiencia_ludica` lo ordena por *por que se siente bien* y aterriza en un gate. Se usan juntos, no se reemplazan.
 
@@ -80,6 +81,8 @@ Los cinco primeros son el marco; los doce siguientes profundizan un pilar de `05
 | Arcade | Paleta-y-pelota | 01_Pong |
 | Plataformas | Plataformero 2D de precision | 02_Plataformero_2D |
 | Estrategia | Tower defense de colocacion libre y camara fija, con la economia de la partida y el balance medido con bots | 04_Tower_Defense |
+| Incremental | Clicker con automatizacion y prestigio: costo exponencial contra produccion lineal, el click que no muere y la variante contra 07 y 08 | 14_Incremental_clicker |
+| Incremental | Idle arcade 3D: personaje que camina, pilas a la vista, trabajadores y que le queda al avatar al automatizar | 15_Idle_arcade_3D |
 
 El estante crece de a un libro por genero, por mision de la Escuela.
 

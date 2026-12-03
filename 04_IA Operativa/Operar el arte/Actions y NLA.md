@@ -12,7 +12,7 @@ En Blender, por su consola de Python o por MCP (`Blender por MCP`):
 
 1. **El NLA va por pistas con función.** Cuerpo (dos pistas alternadas con mezcla lineal), recorrido, mirada y correcciones en modo aditivo, respiración. Mezcla según la junta: 0 cuadros si encadenan, 4-6 con el reposo, ~8 entre caminar y correr. La pose de entrada de cada tira sale de la curva evaluada de la anterior. El NLA no extrapola ciclos ni deja partir una tira con transición pegada.
    Por qué: con asas automáticas las uniones "inventaban rebotes"; con la pose de entrada evaluada, 19 uniones dieron 0,0 mm.
-   **Avanza** `18_Cine_y_montaje_del_corto_animado` §R45 y R47 ("las pistas se apilan y la superior manda", "Una acción por tira"; R45 es [M] sin segunda lectura del manual): aquí además cada pista tiene una función y la mezcla depende de la junta.
+   **Avanza** `18_Cine_y_montaje_del_corto_animado` §R45 y R47 ("las pistas se apilan y la superior manda", "Una acción por tira"; R45 es [M], releída en el manual 5.3 el 2026-12-03; el manual también deja mezclar las pistas): aquí además cada pista tiene una función y la mezcla depende de la junta.
 2. **Se pule con capas aditivas de pocas claves.** Tiras en modo ADD, extrapolación NOTHING, claves de pose: 38 claves en 5 curvas alcanzaron. No se ponen claves cada 2 cuadros sobre una Action compartida.
    Por qué: un arreglo de cadera con claves cada 2 cuadros, casi horneado, duplicó los rebotes de cadera de la carga que el owner había aprobado; con capas aditivas, el auditor lo aceptó.
    **Avanza** `Curvas e interpolacion` §Menos claves ("A menos claves, más fácil de manipular"): la capa aditiva deja la Action original intacta y el arreglo, en pocas claves.

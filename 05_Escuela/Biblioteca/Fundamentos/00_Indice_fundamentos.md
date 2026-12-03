@@ -76,7 +76,7 @@ proceso — el verbo único, qué pregunta responde cada prototipo, presupuesto 
 
 ### [[18_Cine_y_montaje_del_corto_animado|Cine y montaje del corto animado]]
 
-profundiza Pilar 4 aplicado a video lineal — criterio de plano, movimiento, continuidad, ritmo, composición, lente, luz y mecanismo en Blender 5.3, con lista de chequeo para seis planos; reglas marcadas manual verificado / oficio / hipótesis · EST-030 Mision Cine y montaje corto animado · En validación
+profundiza Pilar 4 aplicado a video lineal — criterio de plano, movimiento, continuidad, ritmo, composición, lente, luz y mecanismo en Blender 5.3, con lista de chequeo para seis planos; reglas marcadas manual verificado / oficio / hipótesis · EST-030 Mision Cine y montaje corto animado · En la Biblioteca
 
 
 ---
@@ -93,7 +93,7 @@ profundiza Pilar 4 aplicado a video lineal — criterio de plano, movimiento, co
 
 ## Indexados en el Core
 
-Estos libros están indexados desde `Experiencia de juego` (`01_VaultrumCore/.../05_Experiencia de juego/`). El Core guarda el puntero; el peso vive acá y se carga on-demand. El `18` está En validación y todavía no se indexa: el Core indexa lo promovido.
+Estos libros están indexados desde `Experiencia de juego` (`01_VaultrumCore/.../05_Experiencia de juego/`). El Core guarda el puntero; el peso vive acá y se carga on-demand.
 
 Un libro **no** se copia al Core. Que un fundamento se promueva a criterio propio del Core lo decide el Área de Conocimiento con aprobación del owner — y en ese caso deja de ser referencia y pasa a ser regla.
 

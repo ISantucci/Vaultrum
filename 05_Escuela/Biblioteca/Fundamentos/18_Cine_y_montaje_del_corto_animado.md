@@ -1,6 +1,7 @@
 ---
 tipo: fundamento
-estado: En validación
+estado: En la Biblioteca
+firma: Escuela Vaultrum · destilado por el Destilador de Estudio (EST-030) · manual de Blender 5.3 releído el 2026-12-03 por Producción con el navegador de la app, autorizado por el owner; el Validador de Estudio juzgó sobre ese registro y leyó por sí mismo solo la página Output (2026-12-01) · lectura independiente del Validador de Estudio, posterior a la última corrección (2026-12-03) · aprobado por el owner (2026-12-03)
 mision: EST-030_Mision_Cine_y_montaje_corto_animado
 profundiza: Pilar 4 — Claridad y legibilidad (aplicado a video lineal, no a juego)
 cruza: 11_Camara_y_encuadre, 12_Pacing_y_estructura
@@ -17,7 +18,7 @@ cruza: 11_Camara_y_encuadre, 12_Pacing_y_estructura
 
 ## 1. Cómo se lee
 Cada regla lleva una marca de qué tan firme es:
-- **[M]** leída en el manual de Blender 5.3 por quien destiló el libro (consultado 2026-11-13); la segunda lectura independiente (2026-12-01) solo pudo abrir la página de Output, y las otras cuatro páginas quedan sin segunda lectura.
+- **[M]** leída en el manual de Blender 5.3 por quien destiló el libro (consultado 2026-11-13) y releída el 2026-12-03 por Producción, que no escribió ni corrigió el libro, en las páginas de marcadores, cámaras, Follow Path y NLA (R27, R28, R31, R39, R40, R44, R45): coinciden con el manual 5.3. R48 se comprobó en parte (2026-12-01).
 - **[C]** consenso de oficio. **No la verifiqué contra una fuente consultada en esta misión**; es el canon de la disciplina.
 - **[H]** hipótesis propia para un corto calmo de ~40 s. Se ajusta con el animatic.
 - **[no verificado]** no leí la página del manual ni hay fuente de oficio; es un punto de partida.
@@ -91,11 +92,11 @@ Cada regla lleva una marca de qué tan firme es:
 ## 9. Blender 5.3
 Verificado en el manual 5.3 salvo lo marcado.
 - **Cortes.** **R39 [M]** *Bind Camera to Markers* (Ctrl-B) enlaza la cámara activa al marcador; sin marcador seleccionado, lo crea. El marcador toma el nombre del objeto y muestra un ícono de cámara; moverlo mueve el cuadro del corte. Una cámara por plano (`P1_General`, etc.).
-- **Follow Path.** **R40 [M]** *Animate Path* anima el tiempo de evaluación con el cuadro de la escena; sin él, el objeto no se mueve. Con *Fixed Position* se anima *Offset Factor* de 0 a 1. *Follow Curve* gira el objeto con *Forward* y *Up*, que deben ser distintos o la restricción falla. **R41 [H]** Un travelling lateral sin giro va sin *Follow Curve*, para que la cámara no rote con la curva.
+- **Follow Path.** **R40 [M]** *Animate Path* anima el tiempo de evaluación con el cuadro de la escena; sin él, el objeto no se mueve salvo que se anime el tiempo de evaluación a mano. Con *Fixed Position* se anima *Offset Factor* de 0 a 1. *Follow Curve* gira el objeto con *Forward* y *Up*, que deben ser distintos o la restricción falla. **R41 [H]** Un travelling lateral sin giro va sin *Follow Curve*, para que la cámara no rote con la curva.
 - **Track To.** **R42 [no verificado]** No leí la página. Uso de oficio: *Track To* sobre un vacío si el objetivo se mueve; si es estático, claves directas.
 - **Foco.** **R43 [H]** Para cambiar el foco entre dos objetos, mové un vacío usado como *Focus Object*, o animá *Focus Distance* sin objeto.
-- **Guías.** **R44 [M]** *Safe Areas* (márgenes de acción y de título, por defecto del estándar EBU) y *Passepartout* (oscurece fuera del cuadro) se activan en la cámara. Las guías de tercios no estaban en lo que leí: **no verificadas**.
-- **NLA.** **R45 [M]** Las *Action Strips* son instancias de acciones; las pistas se apilan y la superior manda; *Tab* entra en modo de edición (*Tweak*). **R46 [no verificado]** *Push Down* y el blend entre tiras no figuran en lo leído. **R47 [H]** Una acción por tira (`Idle`, `Walk`, `Encender`); la misma acción se reutiliza como dos tiras (P2 y P6).
+- **Guías.** **R44 [M]** *Safe Areas* (márgenes de acción y de título, por defecto del estándar EBU) y *Passepartout* (oscurece fuera del cuadro) se activan en la cámara. *Composition Guides* → *Thirds* dibuja líneas de tercios en el cuadro.
+- **NLA.** **R45 [M]** Las *Action Strips* son instancias de acciones; las pistas se apilan y la superior manda; el manual también deja mezclarlas; *Tab* entra en modo de edición (*Tweak*). **R46 [no verificado]** *Push Down* no figura en lo leído; la mezcla de pistas y la tira de transición (menú *Add*) aparecen sin detalle y no se comprobaron. **R47 [H]** Una acción por tira (`Idle`, `Walk`, `Encender`); la misma acción se reutiliza como dos tiras (P2 y P6).
 - **Salida.** **R48 [M]** *Output* tiene *File Format* (PNG por defecto), *Overwrite* y *Placeholders*: *Overwrite* apagado con *Placeholders* encendido permite repartir un render entre varias máquinas; reanudar con ellos no lo confirmé en el manual. *Encoding* fija contenedor y codec. **R49 [no verificado]** 25 fps, MPEG-4 y H.264 no los confirmé en el manual: se miden en el MP4 resultante.
 
 ## 10. Errores típicos

@@ -65,6 +65,6 @@ Formato mínimo: `UXS no aplica — <qué dimensión falta> : <por qué falta>`.
 
 Si tres o más `GDS` del timeline van a compartir definiciones (geometría, paleta, contrato de eventos), Game Design abre un **`GDS-XXX.0`** — marco común que cuelga del `TL`, no de un `RQ`. Se registra en el `TL` como parte del alcance.
 
-El Productor decide **qué área toca y en qué orden**, según el RQ. No ejecuta el trabajo de esas áreas: las invoca con el insumo correcto y espera su salida.
+El Productor decide **qué área toca y en qué orden**, según el RQ. No ejecuta el trabajo de esas áreas: las invoca con el insumo correcto y espera su salida. Cada vez que un área arranca o entrega, la tarjeta de ese trabajo se mueve (Paso 1.6).
 
 **Comienzo de desarrollo =** hay `TL` + al menos un `RQ` con entorno definido, y (si es jugable) su `GDS` y las specs de nivel/interfaz que apliquen, listos para que Programación arranque.

@@ -300,13 +300,27 @@ while ($true) {
         } else {
             $argumentos = $perfil.args
             Push-Location -LiteralPath $destino
+            # STDERR DE UN EJECUTOR NO ES UN FALLO
+            # Codex escribe su encabezado por stderr, y Claude Code los avisos de sus
+            # hooks. Con $ErrorActionPreference = 'Stop' y 2>&1, PowerShell 5.1
+            # convierte la primera linea de stderr de un comando nativo en un error
+            # que corta la orden antes de ejecutarla: volvia "ERROR ejecutando codex:
+            # OpenAI Codex v..." a los 5 segundos (ordenes 142 y 143, 2026-11-13).
+            # El perfil codex nunca habia corrido en esta maquina por eso.
+            # Durante la invocacion la preferencia baja a 'Continue', y cada registro
+            # de stderr se guarda como texto plano. El fallo real lo dice el exit
+            # code del ejecutor, que se lee abajo; la excepcion queda para cuando el
+            # comando no se puede lanzar.
+            $prefAnterior = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
             try {
-                $salida = ($texto | & $cmdOrden.Name @argumentos 2>&1 | Out-String)
+                $salida = ($texto | & $cmdOrden.Name @argumentos 2>&1 | ForEach-Object { "$_" } | Out-String)
                 $codigo = $LASTEXITCODE
             } catch {
                 $salida = "ERROR ejecutando ${nombreEjec}: $_"
                 $codigo = 1
             } finally {
+                $ErrorActionPreference = $prefAnterior
                 Pop-Location
             }
         }

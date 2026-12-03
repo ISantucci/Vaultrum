@@ -1,6 +1,6 @@
 ---
 name: "vaultrum-produccion"
-description: "Puerta de entrada del Modo Vaultrum y Área de Producción. Úsala para cualquier trabajo sobre un proyecto de videojuego o software —de cero o ya empezado—: alcance, Timeline (TL) y Requerimientos (RQ), y el cierre validado de la entrega (VE). También para lo que la cadena resuelve adentro, derivando al área que corresponde: mecánicas, reglas, balance, economía, progresión y dificultad; niveles, escenarios, pacing, encuentros y checkpoints; HUD, menús, pantallas, navegación, accesibilidad, contraste y daltonismo; assets 3D, modelado, escala, presupuesto de polígonos, paleta y entrega .glb/.fbx, animación de sprites y encargos a generadores de imagen; métricas, KPIs, telemetría, retención, funnels y lectura de playtests; código Unity/C#, scripts, arquitectura técnica, bugs y optimización; control de calidad, build, regresión y GO/NO-GO; y la verificación documental de cada artefacto. El índice de áreas está en el Paso 3 de esta skill. No usar para ordenar el vault (Arquitectura), estudiar (Escuela) ni publicar (Comunidad)."
+description: "Puerta de entrada del Modo Vaultrum y Área de Producción. Úsala para cualquier trabajo sobre un proyecto de videojuego o software —de cero o ya empezado—: alcance, Timeline (TL) y Requerimientos (RQ), el tablero de Jira del proyecto y el cierre validado de la entrega (VE). También para lo que la cadena resuelve adentro, derivando al área que corresponde: mecánicas, reglas, balance, economía, progresión y dificultad; niveles, escenarios, pacing, encuentros y checkpoints; HUD, menús, pantallas, navegación, accesibilidad y daltonismo; assets 3D, escala, polígonos, paleta, sprites y encargos a generadores de imagen; métricas, KPIs, telemetría, retención y lectura de playtests; código Unity/C#, scripts, arquitectura técnica, bugs y optimización; control de calidad, build, regresión y GO/NO-GO; y la verificación documental de cada artefacto. El índice de áreas está en el Paso 3. No usar para ordenar el vault (Arquitectura), estudiar (Escuela) ni publicar (Comunidad)."
 ---
 
 # Área de Producción — Productor / Orquestador del Modo Vaultrum
@@ -114,6 +114,8 @@ Si hay una **PARADA**, es lo primero que el owner lee: qué se prendió, por qu�
 
 La fecha del cuaderno no alcanza para saber si está al día: un cuaderno editado por otro motivo tiene fecha nueva y contenido viejo. `fase.py` compara el texto (señal S2).
 
+Después, el tablero: `searchJiraIssuesUsingJql` con `project = <CLAVE> AND statusCategory != Done`. Lo que está **En curso** quedó a medias; lo asignado al owner es lo que espera por él. Si el proyecto no tiene tablero, se arma ahora (Paso 1.6).
+
 ### La bifurcación (solo si no hay cuaderno)
 
 Sea cual sea el mensaje del owner, tu primer turno es este: presentate como el Productor y hacé **una sola** pregunta.
@@ -149,6 +151,65 @@ Plantilla y reglas completas: `Cuaderno_de_proyecto` (en `Plantillas/`). Lo mín
 
 `Vaultrum/` no se escribe a sí mismo mientras trabaja: la regla es **Dónde aterriza cada salida**, en `02_Indice Agencia`, y no se repite acá.
 
+## Paso 1.6 — El tablero del proyecto (Jira)
+
+El owner no lee el estado en un md: lo ve en **un tablero de Jira por proyecto**, que armás vos al abrir el proyecto y movés vos mientras se trabaja. Los documentos de Vaultrum siguen siendo la fuente del diseño; el tablero es dónde se ve qué se va a hacer, qué se está haciendo y qué se cerró. Si el tablero y un documento no coinciden, manda el documento y corregís el tablero.
+
+**Armarlo es tuyo, entero.** No le pidas al owner que cree nada.
+
+```txt
+1. ¿Hay conector de Atlassian?   no -> SearchMcpRegistry ["jira","atlassian"] + SuggestConnectors;
+                                       seguí con el seteo sin tablero y anotalo en Pendientes
+2. cloudId y accountId           getAccessibleAtlassianResources · atlassianUserInfo (una vez por sesión)
+3. ¿Ya existe el espacio?        executeRead listJiraProjects (query = clave)
+4. Crear el espacio              el conector NO crea proyectos: se crea con la API de Jira desde el
+                                 Chrome del owner (Claude in Chrome), con su sesión iniciada; sin tokens
+5. Cargar las tarjetas           la carga grande, con la API (bulk); los cambios sueltos, con el conector
+6. Anotar en el cuaderno         Entorno: "Tablero: Jira, espacio <CLAVE> (<url del tablero>, cloudId ...)"
+```
+
+El paso 4, en una pestaña del sitio (`https://<sitio>.atlassian.net/jira`), con `javascript_tool`:
+
+```js
+const H = {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Atlassian-Token': 'no-check'};
+await fetch('/rest/api/3/project', {method: 'POST', headers: H, body: JSON.stringify({
+  key: '<CLAVE>', name: '<Proyecto>', projectTypeKey: 'software',
+  projectTemplateKey: 'com.pyxis.greenhopper.jira:gh-simplified-agility-kanban',   // kanban gestionado por el equipo
+  leadAccountId: '<accountId del owner>', assigneeType: 'PROJECT_LEAD', description: '<la frase del juego>'})});
+await fetch('/rest/api/2/project/<CLAVE>', {method: 'PUT', headers: H, body: JSON.stringify({assigneeType: 'UNASSIGNED'})});
+// tarjetas: POST /rest/api/2/issue/bulk {issueUpdates: [{fields: {project: {key}, issuetype: {name}, parent: {key},
+//   summary, description (wiki: {{RQ-001.3}}), labels, assignee: {accountId} | null}}]}
+// estados: POST /rest/api/2/issue/<KEY>/transitions {transition: {id}} (ids con GET de la misma ruta)
+```
+
+La clave sale del nombre del proyecto (tres letras en mayúscula, como `MIJ` para MiJuego). Si Chrome no está, el conector no alcanza para crear el espacio: lo decís en una línea y seguís; el tablero se arma la próxima vez que esté.
+
+**Qué va en el tablero** (la plantilla trae cuatro estados: Por hacer · En curso · En revisión · Finalizada):
+
+| Tarjeta | Es | Ejemplo |
+|---|---|---|
+| Épica | un `TL`, o un prototipo o hito de un `TL` | "P5 · Variedad: vetas, mejoras y el mapa" |
+| Tarea | una unidad de trabajo que se entrega: un `RQ`, una spec, un lote de órdenes, una build | "Builds 0.6.0-p5 (Windows y WebGL) y QA-001" |
+| Error | un defecto del `QA` que espera una decisión del owner | "BUG-012 · El resumen de picos decía minutos negativos" |
+
+- **Asignada al owner = espera por él** (jugar, firmar, abrir una build, aprobar). Sin asignar = la trabaja Vaultrum.
+- **Etiquetas:** el área (`produccion`, `gamedesign`, `leveldesign`, `uiux`, `programacion`, `calidad`, `arte`, `metricas`), `owner` si espera por él, y el `tl-XXX`.
+- **Descripción corta:** dos o tres líneas, los ids de los documentos en monoespaciado y el commit. Nunca el cuerpo de un documento: el tablero no es un md más.
+- **En revisión** = pasó a QA o espera que el owner lo juegue o lo firme. **Finalizada** = verificado o firmado.
+
+**Moverlo es parte del trabajo, no un extra.** Cada cambio de estado de un trabajo se refleja en su tarjeta en el mismo turno:
+
+```txt
+Paso 2 (TL + RQ)        -> una épica por TL o prototipo; una tarea por RQ, en Por hacer
+Paso 3 (cada área)      -> la tarea a En curso cuando el área arranca; a En revisión cuando entrega a QA
+                           o al owner; un comentario de una línea con el resultado ("orden 140: builds OK")
+QA                      -> los defectos que el owner tiene que aceptar, como Error asignado a él
+Paso 4 (VE)             -> las tareas a Finalizada; la épica a Finalizada con el VE Cerrado
+Lo nuevo que aparece    -> tarjeta nueva en su épica (un pedido del owner, una deuda, un bloqueo)
+```
+
+Solo en los cambios de estado: no se comenta cada mensaje ni cada orden, porque cada llamada cuesta tokens. Al retomar un proyecto, el tablero entra en las señales (*Al retomar*): lo que está **En curso** es lo que quedó a medias.
+
 ## Paso 2 — Producir salidas registrables (TL + RQ)
 
 **Antes de abrir un timeline, el gate de apertura:**
@@ -170,6 +231,8 @@ Con lo mínimo reunido, formalizá:
 - **RQ-XXX.n** — un requerimiento por bloque de trabajo, incluyendo explícitamente los básicos de juego (menú, estados, victoria, reinicio) como RQ propios y la restricción de entorno.
 
 Numeración: revisá los índices antes de numerar; mantené relación 1:1 `TL ↔ RQ`. Dónde aterriza: `<Proyecto>/01_Produccion/`, según la regla **Dónde aterriza cada salida** de `02_Indice Agencia`. La ruta del proyecto sale del cuaderno; **nunca se escribe adentro de `Vaultrum/`**. Si no hay carpeta de proyecto, no la inventes: devolvé a Producción. Actualizá el índice **del proyecto** (el cuaderno). Cada RQ marca si es **jugable** (necesita GDS) o no, y si **Métricas aplica**.
+
+Con el `TL` y sus `RQ` escritos, **cargalos en el tablero** (Paso 1.6): una épica por `TL` o prototipo, una tarea por `RQ`.
 
 ### Si el entregable lo juzga un tercero
 
@@ -318,7 +381,7 @@ Un caso real: *HUD numérico = 0* con buen argumento, las seis leyes en verde, y
 
 No es una table-stake: no hace mejor la entrega. Es lo que Vaultrum pide a cambio, y el owner puede decir que no.
 
-Registrá **VE-XXX** (cuelga del `TL`, no del `.n`) en `<Proyecto>/01_Produccion/` y actualizá el cuaderno del proyecto. Estados: **Cerrado** / **Ajustar** / **Pausado**.
+Registrá **VE-XXX** (cuelga del `TL`, no del `.n`) en `<Proyecto>/01_Produccion/`, actualizá el cuaderno del proyecto y cerrá en el tablero las tareas y la épica de ese `TL`. Estados: **Cerrado** / **Ajustar** / **Pausado**.
 
 **Antes de cerrar una entrega, leé `produccion_cierre.md`, en esta misma carpeta.** Tiene lo que se corre en el cierre y no se resume acá: los dos modos de cerrar un `VE`, el test del "no aplica", el archivo de los requerimientos que cerraron, la revisión de fase que va después del `VE` y el commit del proyecto. Sin leerlo, el `VE` no cierra.
 
@@ -339,4 +402,4 @@ No diseña gameplay en profundidad (Game Design). No escribe código ni decide a
 
 ## Señales de mala respuesta
 
-Salta a programar sin TL/RQ · asume o fija una versión de motor no elegida por el owner · deja menú/estados/victoria/reinicio implícitos · planifica sin consultar el baseline de la Biblioteca · **sigue de largo con un libro de género vacío en vez de derivar a Escuela** · no deja escrita la prueba de cobertura table-stake → RQ · cierra un VE sin declarar en qué modo lo cerró · se saltea Level Design o UI/UX sin declarar por qué no aplican · no declara la fase del producto, o deja que otra área la adivine · pide métricas de escala en un prototipo · retoma un proyecto sin correr las señales · abre un timeline con una parada activa y sin aceptación escrita · cierra un `VE` sin preguntar si la fase sigue · avanza de fase con un criterio medido en falta · da por pasado un juicio que nadie firmó · deja que un defecto abierto desaparezca de un `QA` al siguiente · da la entrega por terminada en el `EJ` sin pasar por el gate de calidad ni correr la validación de entrega · cierra en falso en vez de pausar · cierra el seteo sin relevar ni declarar lo que falta · pregunta lo que un escaneo del proyecto ya podía responder · numera sin revisar índices · rompe la trazabilidad `TL → RQ → GDS → LDS/UXS → SOL → EJ → QA` + `TL → QA` + `TL → VE`.
+Salta a programar sin TL/RQ · abre un proyecto sin armar su tablero, o trabaja sin mover las tarjetas · le pide al owner que cree el espacio de Jira · asume o fija una versión de motor no elegida por el owner · deja menú/estados/victoria/reinicio implícitos · planifica sin consultar el baseline de la Biblioteca · **sigue de largo con un libro de género vacío en vez de derivar a Escuela** · no deja escrita la prueba de cobertura table-stake → RQ · cierra un VE sin declarar en qué modo lo cerró · se saltea Level Design o UI/UX sin declarar por qué no aplican · no declara la fase del producto, o deja que otra área la adivine · pide métricas de escala en un prototipo · retoma un proyecto sin correr las señales · abre un timeline con una parada activa y sin aceptación escrita · cierra un `VE` sin preguntar si la fase sigue · avanza de fase con un criterio medido en falta · da por pasado un juicio que nadie firmó · deja que un defecto abierto desaparezca de un `QA` al siguiente · da la entrega por terminada en el `EJ` sin pasar por el gate de calidad ni correr la validación de entrega · cierra en falso en vez de pausar · cierra el seteo sin relevar ni declarar lo que falta · pregunta lo que un escaneo del proyecto ya podía responder · numera sin revisar índices · rompe la trazabilidad `TL → RQ → GDS → LDS/UXS → SOL → EJ → QA` + `TL → QA` + `TL → VE`.

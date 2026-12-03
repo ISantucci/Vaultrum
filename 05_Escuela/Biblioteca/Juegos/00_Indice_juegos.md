@@ -57,6 +57,18 @@ Puzzle · Puzzle de piezas que caen: aleatorizador por bolsa, gravedad por nivel
 
 Acción · Survivors-like / bullet heaven: arena contra hordas con ataque automático y build por elecciones; el género completo (Vampire Survivors, Brotato, 20 Minutes Till Dawn, Halls of Torment, DRG: Survivor, HoloCure, Megabonk), los seis ejes de variante y la curva poder-contra-amenaza · EST-025 Mision Survivors-like · En la Biblioteca
 
+### [[14_Incremental_clicker|Incremental clicker]]
+
+Incremental · Clicker con automatización y prestigio: costo exponencial contra producción lineal, el click que no muere, números grandes, offline y la variante declarada contra los Fundamentos 07 y 08 · EST-031 Mision Incremental e idle arcade · En la Biblioteca
+
+### [[15_Idle_arcade_3D|Idle arcade 3D]]
+
+Incremental · Idle arcade 3D: personaje que camina, pilas a la vista, interactuar estando, trabajadores, zonas por precio y qué le queda al avatar después de automatizar · EST-031 Mision Incremental e idle arcade · En la Biblioteca
+
+### [[16_Mineria_incremental|Minería incremental]]
+
+Incremental · Minería: bloques con vida que pagan al romperse, las dos palancas (romper y rendir), profundidad por capas, herramienta que abre minerales, topes de lo pasivo que sube otro sistema y raros que pagan un orden de magnitud más · EST-032 Mision Mineria incremental · En la Biblioteca
+
 ---
 
 ## Regla
