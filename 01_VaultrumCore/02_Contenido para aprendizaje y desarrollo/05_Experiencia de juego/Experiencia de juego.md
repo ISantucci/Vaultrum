@@ -80,6 +80,17 @@ Los cinco primeros son el marco; los doce siguientes profundizan un pilar de `05
 | Arcade | Paleta-y-pelota | 01_Pong |
 | Plataformas | Plataformero 2D de precision | 02_Plataformero_2D |
 | Estrategia | Tower defense de colocacion libre y camara fija, con la economia de la partida y el balance medido con bots | 04_Tower_Defense |
+| Ritmo | Rhythm tap de carriles: un toque por nota, velocidad creciente, dos errores reales | 08_Rhythm_tap |
+| Social / Party | Plataforma social de minijuegos mobile: sala en vivo, reto diario de grupo y proximidad en transito | 13_Social_de_minijuegos |
+| Cartas | Truco argentino online: bazas con apuestas cantadas, 1v1 y parejas | 14_Truco_online |
+| Deportes / mesa | Pool de 8 bolas mobile por turnos, fisica determinista | 15_Pool |
+| Puzzle | Memoria de pares: grilla boca abajo, versus por turnos | 16_Memoria_pares |
+| Puzzle | Sudoku de solucion unica, 6x6 y 9x9, mismo tablero para todos | 17_Sudoku |
+| Deportes | Tanda de penales 1v1 con eleccion simultanea | 18_Penales |
+| Palabras | Tutti frutti: letra, categorias, Basta, validacion de palabras | 19_Tutti_frutti |
+| Dados | Generala argentina, dados en el servidor | 20_Generala |
+| Cartas | Escoba de 15 con baraja española | 21_Escoba_de_15 |
+| Cartas | Solitario con baraja española, repartos ganables | 22_Solitario_espanol |
 
 El estante crece de a un libro por genero, por mision de la Escuela.
 

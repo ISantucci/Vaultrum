@@ -35,7 +35,7 @@ Sigilo · Sigilo top-down 2D con conos de visión, estados de alerta y evasión;
 
 ### [[08_Rhythm_tap|Rhythm tap]]
 
-Ritmo · Rhythm tap de carriles (Piano Tiles): ventanas de acierto, relación entre velocidad de caída y cadencia, latencia de audio en la web · EST-022 Mision Lote Juegos Web y Sigilo · En validación
+Ritmo · Rhythm tap de carriles (Piano Tiles): ventanas de acierto, relación entre velocidad de caída y cadencia, latencia de audio en la web · EST-022 Mision Lote Juegos Web y Sigilo · En la Biblioteca
 
 ### [[09_Snake|Snake]]
 
@@ -52,6 +52,46 @@ Puzzle · Puzzle de palabras diario con feedback por letra: regla de colores con
 ### [[12_Tetris|Tetris]]
 
 Puzzle · Puzzle de piezas que caen: aleatorizador por bolsa, gravedad por nivel, lock delay, rotación, DAS · EST-022 Mision Lote Juegos Web y Sigilo · En validación
+
+### [[13_Social_de_minijuegos|Social de minijuegos]]
+
+Social / Party · Plataforma social de minijuegos mobile: sala en vivo con chat (Plato), reto diario de grupo (playus) y proximidad en tránsito sin referente; el pique como producto, temporada por posición · EST-025 Mision Social de minijuegos · En la Biblioteca
+
+### [[14_Truco_online|Truco online]]
+
+Cartas · Truco argentino online: bazas con apuestas cantadas, 1v1/2v2/3v3, a 15 o 30, contra personas o la máquina; la máquina tiene que mentir; duración por relación · EST-026 Mision Lote minijuegos Bondi · En la Biblioteca
+
+### [[15_Pool|Pool]]
+
+Deportes / mesa · Pool de 8 bolas mobile por turnos: línea guía, potencia, efecto, reloj, física determinista; tacos cosméticos · EST-026 Mision Lote minijuegos Bondi · En la Biblioteca
+
+### [[16_Memoria_pares|Memoria (pares)]]
+
+Puzzle · Memoria de pares: tiempo de vista, bloqueo de tercera carta, grillas por duración, versus por turnos · EST-026 Mision Lote minijuegos Bondi · En la Biblioteca
+
+### [[17_Sudoku|Sudoku]]
+
+Puzzle · Sudoku de solución única, mini 6×6 y 9×9; dificultad por técnicas, mismo tablero para todos · EST-026 Mision Lote minijuegos Bondi · En la Biblioteca
+
+### [[18_Penales|Penales]]
+
+Deportes · Tanda de penales 1v1: elección simultánea más ejecución, historial visible, sin lag · EST-026 Mision Lote minijuegos Bondi · En la Biblioteca
+
+### [[19_Tutti_frutti|Tutti frutti]]
+
+Palabras · Tutti frutti: letra, categorías, ¡Basta!, validación tolerante con listas curadas, sin chat libre · EST-026 Mision Lote minijuegos Bondi · En la Biblioteca
+
+### [[20_Generala|Generala]]
+
+Dados · Generala argentina: servida, escalera al as, generala doble; dados en el servidor con semilla verificable · EST-026 Mision Lote minijuegos Bondi · En la Biblioteca
+
+### [[21_Escoba_de_15|Escoba de 15]]
+
+Cartas · Escoba de 15: sumar 15, escobas, conteo declarado; motor compartido con el truco · EST-026 Mision Lote minijuegos Bondi · En la Biblioteca
+
+### [[22_Solitario_espanol|Solitario español]]
+
+Cartas · Solitario con baraja española: palos alternados, repartos ganables verificados, mismo reparto para todos · EST-026 Mision Lote minijuegos Bondi · En la Biblioteca
 
 ---
 

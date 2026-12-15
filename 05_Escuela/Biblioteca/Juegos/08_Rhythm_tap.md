@@ -2,7 +2,7 @@
 tipo: juego
 genero: Ritmo
 subtipo: Rhythm tap de carriles (4 carriles, un toque por nota, velocidad creciente; el error es tocar mal o dejar pasar)
-estado: En validación
+estado: En la Biblioteca
 mision: EST-022_Mision_Lote_Juegos_Web_y_Sigilo
 cruza: 02_Game_feel, 06_Dificultad_y_curva, 09_Onboarding_y_tutorial, 10_Input_y_respuesta, 12_Pacing_y_estructura, 14_UI_HUD_y_menus, 15_Muerte_reintento_y_checkpoints, 16_Audio_como_gameplay, 01_Bucle_de_simulacion, 05_Endless_runner
 ---
