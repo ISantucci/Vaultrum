@@ -92,6 +92,8 @@ nivel 3  autónomo: rutea, ejecuta y cosecha; aparece solo si algo falla
 
 **Condición para pasar a nivel 3:** que `despacho.py` muestre una serie de ejecuciones delegadas con tasa de fallo estable y baja, medida y no estimada. Sin ese número, subir de nivel es intuición — que es lo que el Core le prohíbe a cualquier optimización.
 
+**Desde el 2026-12-21 esa escalera la lleva su legajo** (`04_IA Operativa/09_Legajos de agentes`), igual que la de cualquier puesto: el nivel 1 de acá es R1 a R3 en la tarea `planificacion`, y el nivel 3 es R4, que la primera vez confirma el owner. A los puestos que despacha también les lee el legajo antes de cada orden.
+
 ---
 
 ## Salida esperada

@@ -43,9 +43,14 @@ El segundo presupuesto de la capa: no qué contexto se carga, sino **dónde corr
 ### [[08_Operar el arte]]
 Cómo opera la IA las herramientas de arte —Blender, Unreal— y **cómo se le pide** a Vaultrum un trabajo de arte: legibilidad, rigging, texturizado, sprites, motion graphics y UI, VFX. No decide dónde corre el trabajo (eso es `07`): contesta cómo se opera una vez que corre ahí.
 
+### [[09_Legajos de agentes]]
+El legajo de cada puesto de `Agentes/`: su XP y, por tipo de tarea, su **nivel de preparación** (R1 a R4) con el estilo de atención que le corresponde —ordenar, entrenar, participar, delegar—, tomado del liderazgo situacional. Cada trabajo se firma al pie del archivo y en un registro encadenado. Lo lleva AiCare; el Despacho lo consulta antes de cada orden.
+
 ### Herramientas/
 
 `contar_contexto.py` — el contador real de contexto. Mapa del vault por capa, archivos más pesados, costo de una carga concreta contra un presupuesto, y diff antes/después de podar. Es el Profiler de esta capa.
+
+`legajo.py` — los legajos de agentes: firma, evaluación, nivel de preparación por tarea, estilo para la próxima orden e informe de estado. Su registro es historial de uso y no viaja: cada copia arranca en cero.
 
 `vaultrum_trace.py` — el grabador. Anota qué hizo Vaultrum mientras trabaja **sin gastar contexto en anotarlo**: lo invoca Claude Code como hook de tipo `command`, recibe el evento por stdin y su salida no se re-inyecta al contexto, así que cuesta cero tokens. Su regla dura es que si algo falla sale con código 0 y no escribe nada — un grabador roto no puede romper una sesión de trabajo.
 

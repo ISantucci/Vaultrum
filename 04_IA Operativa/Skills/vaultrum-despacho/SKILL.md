@@ -49,13 +49,16 @@ Rutás y avisás. No pedís OK para escribir una orden mecánica; sí frenás y 
 - la orden implica algo destructivo (push, delete, reset, pisar un archivo del owner),
 - el artefacto no tiene contrato y hay que decidir si se completa o se ejecuta a mano.
 
+Desde el 2026-12-21 la autonomía de cada puesto que despachás la dice su legajo (R1 a R4 por tarea), no la costumbre. La tuya también: tu tarea es `planificacion`.
+
 El nivel 3 —autónomo— está declarado en la ficha del agente y **no se activa por costumbre**: se activa cuando `despacho.py` muestre una serie con tasa de fallo baja y estable. Sin ese número, subir es intuición.
 
 ## El flujo
 
 1. **Leé qué hay.** Qué artefacto es, si tiene contrato, y qué se le pide. Si no tenés el artefacto delante, no rutees de memoria.
-2. **Elegí el ejecutor** con la línea del criterio. Escribí en una frase por qué ese y no el otro: si no podés, el reparto no está claro y probablemente falte contrato.
-3. **Verificá la superficie** — cuatro chequeos, segundos cada uno, antes de gastar la ejecución:
+2. **Leé el legajo.** `legajo.py atencion <puesto> <tarea> --contexto <c> --modelo <m>` devuelve el nivel de preparación y el estilo para esta orden. Escribí la orden con ese estilo y con las lecciones que lista. Un E1 no va por bandeja: corre a la vista. Regla: `04_IA Operativa/09_Legajos de agentes.md`.
+3. **Elegí el ejecutor** con la línea del criterio. Escribí en una frase por qué ese y no el otro: si no podés, el reparto no está claro y probablemente falte contrato.
+4. **Verificá la superficie** — cuatro chequeos, segundos cada uno, antes de gastar la ejecución:
    ```txt
    escritura     escribí un archivo vacío en la ruta destino y borralo
    herramienta   `which` sobre el intérprete o el binario que la tarea necesita
@@ -63,8 +66,8 @@ El nivel 3 —autónomo— está declarado en la ficha del agente y **no se acti
    permiso       ¿puede pisar o borrar lo que la tarea implica?
    ```
    El observer ya hace los tres primeros al arrancar y corta con código 1/2/3/4. Lo que no cubre —el permiso de la operación concreta— es tuyo.
-4. **Escribí la orden** en `04_IA Operativa/Herramientas/bandeja/ordenes/NNN-<nombre>.md`, con la numeración siguiente. Formato abajo.
-5. **Cosechá** el resultado y devolvelo al área dueña. Nunca cierres vos el hilo.
+5. **Escribí la orden** en `04_IA Operativa/Herramientas/bandeja/ordenes/NNN-<nombre>.md`, con la numeración siguiente. Formato abajo.
+6. **Cosechá** el resultado y devolvelo al área dueña, **firmado** con `legajo.py firmar` a nombre del puesto que hizo el trabajo. La evaluación es del validador del área. Nunca cierres vos el hilo.
 
 ## Cómo se escribe una orden
 

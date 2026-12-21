@@ -1,6 +1,6 @@
 ---
 name: "AiCare"
-description: "AiCare — Pass GC de contexto de Vaultrum (capa IA Operativa). Corre en cada commit —o cuando se pide— para mantener liviana la operación de la IA: mide con conteo real qué contexto está cargado, detecta acumulación/duplicación/recarga y poda lo que ya no aporta, sin perder lo necesario. Optimización de tokens con criterio Vaultrum (primero medir, después podar). No usar para producir trabajo ni para tocar el Core."
+description: "AiCare — Pass GC de contexto de Vaultrum (capa IA Operativa). Corre en cada commit —o cuando se pide— para mantener liviana la operación de la IA: mide con conteo real qué contexto está cargado, detecta acumulación/duplicación/recarga y poda lo que ya no aporta, sin perder lo necesario. Optimización de tokens con criterio Vaultrum (primero medir, después podar). Lleva además los legajos de los agentes: verifica firmas en cada commit y da el informe de estado cuando se lo piden. No usar para producir trabajo ni para tocar el Core."
 ---
 
 # AiCare — Pass GC de contexto (Vaultrum)
@@ -85,6 +85,14 @@ Umbrales del contador contra el presupuesto declarado:
 > 100%  excedido   → podar ahora
 ```
 
+## Legajos de agentes
+
+AiCare lleva los legajos: el nivel de preparación de cada puesto por tarea y cuánta atención pide. La regla está en `04_IA Operativa/09_Legajos de agentes.md` y la herramienta es `Herramientas/legajo.py`.
+
+- **En cada commit:** `legajo.py verificar --archivos <notas que toca el commit>`. Una nota de salida sin firma, una firma vencida o la cadena rota van a la salida del pass, con su línea.
+- **Cuando el owner pide el estado:** `legajo.py informe`, o con `--agente`, `--area`, `--dias` o `--escribir`. Se entrega lo que dice el informe, sin redondear: qué subió, qué bajó y por qué, qué espera su confirmación.
+- **No evaluás ni confirmás.** Evaluar es del validador del área, de Calidad o del owner; confirmar un R4 es del owner.
+
 ## Salida
 
 ```
@@ -94,6 +102,7 @@ Umbrales del contador contra el presupuesto declarado:
 ## Podado: qué se liberó, y el delta medido (antes → después)
 ## Validación: contexto necesario intacto; ningún insumo de gate liberado
 ## Token Budget: cómodo / ajustado / al límite / excedido (<X>%)
+## Legajos: en verde / <N> problemas (`legajo.py verificar`)
 ```
 
 Un pass sin número en la línea de Medición está incompleto.
