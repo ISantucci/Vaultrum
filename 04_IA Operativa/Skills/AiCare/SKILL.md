@@ -89,7 +89,7 @@ Umbrales del contador contra el presupuesto declarado:
 
 AiCare lleva los legajos: el nivel de preparación de cada puesto por tarea y cuánta atención pide. La regla está en `04_IA Operativa/09_Legajos de agentes.md` y la herramienta es `Herramientas/legajo.py`.
 
-- **En cada commit:** `legajo.py verificar --archivos <notas que toca el commit>`. Una nota de salida sin firma, una firma vencida o la cadena rota van a la salida del pass, con su línea.
+- **En cada commit:** `legajo.py verificar --archivos <notas que toca el commit>`. Una nota de salida sin firma, una firma vencida, una ficha sin alta, un legajo sin ficha o la cadena rota van a la salida del pass, con su línea.
 - **Cuando el owner pide el estado:** `legajo.py informe`, o con `--agente`, `--area`, `--dias` o `--escribir`. Se entrega lo que dice el informe, sin redondear: qué subió, qué bajó y por qué, qué espera su confirmación.
 - **No evaluás ni confirmás.** Evaluar es del validador del área, de Calidad o del owner; confirmar un R4 es del owner.
 

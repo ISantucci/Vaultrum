@@ -104,7 +104,29 @@ Hay una sola línea por nota, y la herramienta la mantiene al día. Solo en nota
 
 ## El registro no viaja
 
-Es historial de uso, como los `ARQ` y los `00_Registro_*`, así que está en `.gitignore`. Quien clona Vaultrum recibe esta regla y `legajo.py`, y sus legajos arrancan en cero. Los de esta copia también arrancaron en cero: todos los puestos en R1 y sin XP (decisión del owner, 21/12).
+Es historial de uso, como los `ARQ` y los `00_Registro_*`, así que está en `.gitignore`. Quien clona Vaultrum recibe esta regla y `legajo.py`, y sus legajos arrancan en cero. Los de esta copia también arrancaron en cero: el 21/12 se les dio el alta a los 61 puestos, todos en R1 y sin XP (decisión del owner).
+
+---
+
+## Recursos humanos: alta, traslado y baja
+
+El legajo es el área de recursos humanos de Vaultrum. La **ficha** de `Agentes/` describe el puesto; el **legajo** es el expediente de quien lo ocupa.
+
+```txt
+contratar   1. se escribe la ficha del puesto en Agentes/ de su área, como siempre
+            2. alta:  legajo.py alta --agente <puesto> --motivo "qué caso lo abrió"
+            3. arranca en R1 y sin XP: E1 Ordenar en todo, y el owner mira
+               su primer trabajo de cada tarea
+trabajar    cada trabajo se firma y se evalúa; el informe es su evaluación de desempeño
+trasladar   si el puesto cambia de nombre o de área:
+            legajo.py traslado --de <viejo> --a <nuevo>
+            el legajo lo sigue: trabajos, XP, niveles y lecciones
+baja        legajo.py baja: el legajo queda como historia y el puesto ya no firma
+```
+
+**Sin alta no se firma.** AiCare controla en cada commit que toda ficha tenga su alta y que todo legajo vigente tenga su ficha. Un puesto nuevo sin alta, o una ficha que se movió sin traslado, aparecen en `verificar`.
+
+El caso que ya se ve venir: el Sonidista vive en Arte hasta que abra el Área de Audio. Ese día su ficha se muda y su legajo se traslada con ella: no arranca de cero.
 
 ---
 
@@ -119,6 +141,7 @@ el validador al cerrar su gate:    legajo.py evaluar        (del área, Calidad 
 AiCare       en cada commit:       legajo.py verificar --archivos <notas que toca el commit>
              cuando el owner pide el estado: legajo.py informe
 el owner     legajo.py confirmar, cuando un agente tiene R4 pendiente
+al contratar legajo.py alta, después de escribir la ficha; traslado y baja cuando corresponda
 ```
 
 ## Comandos
@@ -130,7 +153,10 @@ python "04_IA Operativa/Herramientas/legajo.py" atencion balanceador diseno --co
 python "04_IA Operativa/Herramientas/legajo.py" perfil balanceador
 python "04_IA Operativa/Herramientas/legajo.py" informe [--agente X] [--area calidad] [--dias 7] [--escribir]
 python "04_IA Operativa/Herramientas/legajo.py" verificar --archivos <notas>
-python "04_IA Operativa/Herramientas/legajo.py" agentes      # los 61 puestos
+python "04_IA Operativa/Herramientas/legajo.py" alta --agente <puesto> --motivo "qué caso lo abrió"
+python "04_IA Operativa/Herramientas/legajo.py" traslado --de <viejo> --a <nuevo> --motivo "..."
+python "04_IA Operativa/Herramientas/legajo.py" baja --agente <puesto> --motivo "..."
+python "04_IA Operativa/Herramientas/legajo.py" agentes      # los 61 puestos, con su fecha de alta
 python "04_IA Operativa/Herramientas/legajo.py" tipos        # los tipos de tarea
 ```
 
@@ -151,4 +177,4 @@ Los puestos salen de las carpetas `Agentes/`: un puesto nuevo tiene legajo apena
 - Que la bandeja acepte modelo y esfuerzo por orden (punto 5 de *Despacho por mérito*) y firme sola al cosechar.
 - Calibrar los umbrales con los primeros cincuenta trabajos evaluados.
 
-> **Firma** · participaron: aicare (L-0001)
+> **Firma** · participaron: aicare (L-0001, L-0063)

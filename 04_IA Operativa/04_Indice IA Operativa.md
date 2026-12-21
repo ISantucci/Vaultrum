@@ -44,7 +44,7 @@ El segundo presupuesto de la capa: no qué contexto se carga, sino **dónde corr
 Cómo opera la IA las herramientas de arte —Blender, Unreal— y **cómo se le pide** a Vaultrum un trabajo de arte: legibilidad, rigging, texturizado, sprites, motion graphics y UI, VFX. No decide dónde corre el trabajo (eso es `07`): contesta cómo se opera una vez que corre ahí.
 
 ### [[09_Legajos de agentes]]
-El legajo de cada puesto de `Agentes/`: su XP y, por tipo de tarea, su **nivel de preparación** (R1 a R4) con el estilo de atención que le corresponde —ordenar, entrenar, participar, delegar—, tomado del liderazgo situacional. Cada trabajo se firma al pie del archivo y en un registro encadenado. Lo lleva AiCare; el Despacho lo consulta antes de cada orden.
+El legajo de cada puesto de `Agentes/`: su XP y, por tipo de tarea, su **nivel de preparación** (R1 a R4) con el estilo de atención que le corresponde —ordenar, entrenar, participar, delegar—, tomado del liderazgo situacional. Cada trabajo se firma al pie del archivo y en un registro encadenado, y cada puesto nuevo tiene alta antes de trabajar: es el área de recursos humanos de Vaultrum. Lo lleva AiCare; el Despacho lo consulta antes de cada orden.
 
 ### Herramientas/
 

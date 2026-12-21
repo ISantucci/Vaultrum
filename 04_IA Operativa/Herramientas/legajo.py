@@ -23,6 +23,12 @@ La regla completa esta en `04_IA Operativa/09_Legajos de agentes.md`.
     legajo.py verificar [--archivos a.md b.md ...] [--reponer]
     legajo.py agentes | tipos
 
+    RECURSOS HUMANOS: un puesto nuevo primero tiene ficha en Agentes/, despues alta.
+    legajo.py alta      --agente A --motivo "que caso lo abrio" [--por owner]
+    legajo.py altas     --motivo "..."                da de alta toda ficha sin legajo
+    legajo.py traslado  --de A --a B --motivo "..."   cambio de nombre o de area: el legajo lo sigue
+    legajo.py baja      --agente A --motivo "..."     el legajo queda como historia
+
 POR QUE EXISTE
 El Despacho decidia a ojo cuanta atencion darle a cada orden, y un proyecto mostro
 el costo (20/12): un modelo barato paso el control de forma y dejo escrito como
@@ -240,11 +246,22 @@ def area_de(agente):
     return agente.split(".", 1)[0]
 
 
-def resolver(nombre, owner=False):
+def registrados(regs):
+    """Puestos que aparecen en el registro aunque ya no tengan ficha."""
+    out = []
+    for ev in regs:
+        for k in ("agente", "de", "a"):
+            v = ev.get(k)
+            if ev.get("tipo") in ("alta", "baja", "traslado", "trabajo") and v and v not in out:
+                out.append(v)
+    return out
+
+
+def resolver(nombre, owner=False, extra=()):
     n = norm_id(nombre)
     if owner and n == OWNER:
         return OWNER
-    ags = agentes()
+    ags = list(agentes()) + [x for x in extra if x not in agentes()]
     if n in ags:
         return n
     cands = [k for k in ags if k.split(".", 1)[-1] == n]
@@ -435,26 +452,65 @@ def medir(st):
     return 1, oficio, palabra
 
 
+def actual(alias, ag):
+    """El nombre de hoy de un puesto: sigue los traslados."""
+    vistos = set()
+    while ag in alias and ag not in vistos:
+        vistos.add(ag)
+        ag = alias[ag]
+    return ag
+
+
 def estado(regs):
     """Reproduce el registro en orden. El nivel vigente no se guarda: se
-    recalcula siempre desde la evidencia, asi nadie lo puede escribir a mano."""
+    recalcula siempre desde la evidencia, asi nadie lo puede escribir a mano.
+    Un traslado hace que todo lo anterior del puesto se cuente con su nombre
+    de hoy: el legajo sigue al agente."""
+    alias = OrderedDict((ev["de"], ev["a"]) for ev in regs
+                        if ev.get("tipo") == "traslado" and ev.get("de") and ev.get("a"))
     trabajos = OrderedDict()
     tareas = OrderedDict()
+    personal = OrderedDict()
     xp = defaultdict(float)
     ignoradas = []
 
     def st_de(ag, t):
+        ag = actual(alias, ag)
         if (ag, t) not in tareas:
             tareas[(ag, t)] = tarea_nueva()
         return tareas[(ag, t)]
 
+    def legajo_de(ag):
+        if ag not in personal:
+            personal[ag] = {"alta": None, "baja": None, "antes": [], "traslado": None}
+        return personal[ag]
+
     for ev in regs:
         tipo = ev.get("tipo")
-        if tipo == "trabajo":
-            trabajos[ev["id"]] = {"ev": ev, "eval": None}
+        if tipo == "alta":
+            p = legajo_de(ev["agente"])
+            if p["alta"] is None or p["baja"] is not None:
+                p["alta"], p["baja"] = ev, None
+            else:
+                ignoradas.append(ev.get("id"))
+        elif tipo == "baja":
+            legajo_de(ev["agente"])["baja"] = ev
+        elif tipo == "traslado":
+            viejo, nuevo = legajo_de(ev["de"]), legajo_de(ev["a"])
+            viejo["traslado"] = ev
+            if nuevo["alta"] is None:
+                nuevo["alta"] = viejo["alta"]
+            nuevo["antes"].append(ev["de"])
+        elif tipo == "trabajo":
+            evc = OrderedDict(ev)
+            evc["agente"] = actual(alias, ev["agente"])
+            if evc["agente"] != ev["agente"]:
+                evc["antes"] = ev["agente"]
+            trabajos[ev["id"]] = {"ev": evc, "eval": None}
         elif tipo == "evaluacion":
             tr = trabajos.get(ev.get("ref"))
-            if (tr is None or tr["eval"] is not None or ev.get("por") == tr["ev"]["agente"]
+            if (tr is None or tr["eval"] is not None
+                    or actual(alias, ev.get("por")) == tr["ev"]["agente"]
                     or ev.get("resultado") not in RESULTADOS
                     or ev.get("control") not in CONTROLES
                     or ev.get("palabra") not in PALABRAS):
@@ -504,7 +560,43 @@ def estado(regs):
                 ignoradas.append(ev.get("id"))
         elif tipo == "leccion":
             st_de(ev["agente"], ev["tarea"])["lecciones"].append(ev)
-    return {"trabajos": trabajos, "tareas": tareas, "xp": xp, "ignoradas": ignoradas}
+    xp_actual = defaultdict(float)
+    for ag, v in xp.items():
+        xp_actual[actual(alias, ag)] += v
+    return {"trabajos": trabajos, "tareas": tareas, "xp": xp_actual, "ignoradas": ignoradas,
+            "personal": personal, "alias": alias}
+
+
+def rrhh(est):
+    """(tipo, puesto, texto) de lo que no cierra entre fichas y legajos."""
+    fichas = agentes()
+    out = []
+    for ag in fichas:
+        p = est["personal"].get(ag)
+        if p is None or p["alta"] is None:
+            out.append(("sin_alta", ag, "`%s` tiene ficha y no tiene alta: "
+                        "`legajo.py alta --agente %s --motivo \"...\"`." % (ag, ag)))
+        elif p["baja"] is not None:
+            out.append(("ficha_de_baja", ag, "`%s` está de baja pero su ficha sigue en `%s`: "
+                        "se reincorpora con `alta` o se saca la ficha." % (ag, fichas[ag])))
+    for ag, p in est["personal"].items():
+        if (p["alta"] is not None and p["baja"] is None and p["traslado"] is None
+                and ag not in fichas):
+            out.append(("sin_ficha", ag, "`%s` tiene legajo y su ficha ya no está: "
+                        "`legajo.py traslado --de %s --a <puesto>` si cambió de nombre o de área, "
+                        "o `legajo.py baja --agente %s`." % (ag, ag, ag)))
+    return out
+
+
+def rrhh_lineas(est, entra=lambda g: True):
+    """Las lineas de RRHH, con las altas faltantes juntas si son muchas."""
+    todo = [x for x in rrhh(est) if entra(x[1])]
+    sin = [g for tipo, g, _ in todo if tipo == "sin_alta"]
+    if len(sin) <= 3:
+        return [txt for _, _, txt in todo]
+    resto = [txt for tipo, _, txt in todo if tipo != "sin_alta"]
+    return ["%d puestos tienen ficha y no tienen alta (%s, …): `legajo.py altas --motivo \"...\"`."
+            % (len(sin), ", ".join(sin[:3]))] + resto
 
 
 def atencion(est, agente, tarea, contexto="", modelo=""):
@@ -608,6 +700,14 @@ def cmd_firmar(a):
         r = resolver(n)
         if r not in ags:
             ags.append(r)
+    personal = estado(leer())["personal"]
+    for ag in ags:
+        p = personal.get(ag)
+        if p is None or p["alta"] is None:
+            fallar("%s no tiene alta: sin legajo no se firma. Primero "
+                   "`legajo.py alta --agente %s --motivo \"...\"`." % (ag, ag))
+        if p["baja"] is not None:
+            fallar("%s está de baja desde el %s: no firma." % (ag, p["baja"]["t"][:10]))
     clave, ab = clave_artefacto(a.artefacto)
     h = huella(ab)
     if h is None:
@@ -734,9 +834,23 @@ def cmd_atencion(a):
     return 0
 
 
+def linea_personal(p):
+    if p is None or p["alta"] is None:
+        return "Sin alta: no tiene legajo abierto y no puede firmar."
+    al = p["alta"]
+    s = "Alta: %s · por %s · %s" % (al["t"][:10], al.get("por", OWNER), al.get("motivo") or "sin motivo")
+    if p["antes"]:
+        s += " · antes fue %s" % ", ".join(p["antes"])
+    if p["baja"] is not None:
+        s += "\n**Baja:** %s · %s" % (p["baja"]["t"][:10], p["baja"].get("motivo") or "sin motivo")
+    return s
+
+
 def cmd_perfil(a):
-    ag = resolver(a.agente)
-    est = estado(leer())
+    regs = leer()
+    ag = resolver(a.agente, extra=registrados(regs))
+    est = estado(regs)
+    ag = actual(est["alias"], ag)
     xp = est["xp"].get(ag, 0.0)
     trs = [tr for tr in est["trabajos"].values() if tr["ev"]["agente"] == ag]
     filas = filas_tareas(est, ag)
@@ -752,7 +866,8 @@ def cmd_perfil(a):
                                      ("r4_pendiente", st["pendiente_r4"])])
                         for t, st, of, pa, _ in filas])]), ensure_ascii=False, indent=2))
         return 0
-    L = ["# Legajo — %s" % ag, "", "Ficha: `%s`" % agentes().get(ag, "—"),
+    L = ["# Legajo — %s" % ag, "", "Ficha: `%s`" % agentes().get(ag, "— (ya no está)"),
+         linea_personal(est["personal"].get(ag)),
          "XP %d · nivel %d · %s" % (round(xp), nivel_xp(xp), barra(xp)),
          "Trabajos: %d firmados · %d evaluados · %d sin evaluar" % (
              len(trs), sum(1 for tr in trs if tr["eval"]), sum(1 for tr in trs if not tr["eval"])),
@@ -822,7 +937,27 @@ def cmd_informe(a):
             "R%d: %d" % (n, cuenta[n]) for n in (1, 2, 3, 4)))
     L.append("- XP total: %d" % round(sum(v for k, v in est["xp"].items() if entra(k))))
 
-    pend = []
+    pers = [(g, p) for g, p in est["personal"].items() if entra(g)]
+    con_alta = [g for g, p in pers if p["alta"] is not None and p["baja"] is None
+                and p["traslado"] is None]
+    L += ["", "## Personal", "",
+          "- Con alta: %d · de baja: %d · trasladados: %d" % (
+              len(con_alta), sum(1 for _, p in pers if p["baja"] is not None),
+              sum(1 for _, p in pers if p["traslado"] is not None))]
+    movs_p = OrderedDict()
+    for g, p in pers:
+        for clase, ev in (("Alta", p["alta"]), ("Baja", p["baja"]), ("Traslado", p["traslado"])):
+            ct = cuando(ev["t"]) if ev else None
+            if ct and ct >= desde and (clase != "Alta" or not p["antes"]):
+                k = (clase, ev["t"][:10], ev.get("motivo") or "sin motivo")
+                movs_p.setdefault(k, []).append(
+                    "%s → %s" % (ev["de"], ev["a"]) if clase == "Traslado" else g)
+    for (clase, f, motivo), gs in movs_p.items():
+        L.append("- %s %s, %d puesto%s (%s): %s" % (
+            clase, f, len(gs), "" if len(gs) == 1 else "s", motivo,
+            ", ".join(gs) if len(gs) <= 6 else "%s y %d más" % (", ".join(gs[:6]), len(gs) - 6)))
+
+    pend = ["- **RRHH:** " + txt for txt in rrhh_lineas(est, entra)]
     for (ag, t), st in est["tareas"].items():
         if entra(ag) and st["pendiente_r4"]:
             pend.append("- **R4 pendiente:** %s en %s, desde el %s. Se confirma con "
@@ -893,8 +1028,9 @@ def cmd_verificar(a):
             print("Línea de firma repuesta en `%s`." % clave)
             continue
         probs.append("Firma: " + texto_firma(clave, que, ev))
-    probs += ["Registro: %s no tuvo efecto (trabajo inexistente, ya evaluado, autoevaluación "
-              "o confirmación sin R4 pendiente)." % i for i in est["ignoradas"]]
+    probs += ["Registro: %s no tuvo efecto (trabajo inexistente, ya evaluado, autoevaluación, "
+              "alta repetida o confirmación sin R4 pendiente)." % i for i in est["ignoradas"]]
+    probs += ["RRHH: " + txt for txt in rrhh_lineas(est)]
     firmados = set(tr["ev"].get("artefacto") for tr in est["trabajos"].values())
     for f in a.archivos or []:
         clave, ab = clave_artefacto(f)
@@ -913,9 +1049,74 @@ def cmd_verificar(a):
 def cmd_agentes(a):
     est = estado(leer())
     activos = set(tr["ev"]["agente"] for tr in est["trabajos"].values())
+    sin = 0
     for ag, ruta in agentes().items():
-        print("%s %-42s %s" % ("*" if ag in activos else " ", ag, ruta))
-    print("\n%d puestos · * con trabajos firmados" % len(agentes()))
+        p = est["personal"].get(ag)
+        alta = p["alta"]["t"][:10] if p and p["alta"] and not p["baja"] else "sin alta  "
+        sin += alta.startswith("sin")
+        print("%s %s %-42s %s" % ("*" if ag in activos else " ", alta, ag, ruta))
+    print("\n%d puestos · %d sin alta · * con trabajos firmados" % (len(agentes()), sin))
+    return 0
+
+
+def cmd_alta(a):
+    ag = resolver(a.agente)
+    p = estado(leer())["personal"].get(ag)
+    if p and p["alta"] is not None and p["baja"] is None:
+        fallar("%s ya tiene alta desde el %s." % (ag, p["alta"]["t"][:10]))
+    ev = agregar(OrderedDict([("tipo", "alta"), ("agente", ag), ("ficha", agentes()[ag]),
+                              ("motivo", a.motivo), ("por", resolver(a.por, owner=True))]))
+    print("%s · alta de %s%s. Arranca en R1 y sin XP: E1 Ordenar en todo, y su primer "
+          "trabajo de cada tarea lo mira el owner." % (
+              ev["id"], ag, " (reincorporación)" if p and p["baja"] is not None else ""))
+    return 0
+
+
+def cmd_altas(a):
+    personal = estado(leer())["personal"]
+    hechos = []
+    for ag, ficha in agentes().items():
+        p = personal.get(ag)
+        if p is None or p["alta"] is None:
+            hechos.append(agregar(OrderedDict([
+                ("tipo", "alta"), ("agente", ag), ("ficha", ficha), ("motivo", a.motivo),
+                ("por", resolver(a.por, owner=True))])))
+    if not hechos:
+        print("Toda ficha tiene su alta: nada que hacer.")
+        return 0
+    print("%d alta%s, de %s a %s. Arrancan en R1 y sin XP." % (
+        len(hechos), "" if len(hechos) == 1 else "s", hechos[0]["id"], hechos[-1]["id"]))
+    return 0
+
+
+def cmd_baja(a):
+    regs = leer()
+    ag = resolver(a.agente, extra=registrados(regs))
+    est = estado(regs)
+    p = est["personal"].get(ag)
+    if p is None or p["alta"] is None or p["baja"] is not None:
+        fallar("%s no tiene un alta vigente." % ag)
+    ev = agregar(OrderedDict([("tipo", "baja"), ("agente", ag), ("motivo", a.motivo),
+                              ("por", resolver(a.por, owner=True))]))
+    n = sum(1 for tr in est["trabajos"].values() if tr["ev"]["agente"] == ag)
+    print("%s · baja de %s. El legajo queda como historia: %d trabajo%s, %d XP." % (
+        ev["id"], ag, n, "" if n == 1 else "s", round(est["xp"].get(ag, 0))))
+    return 0
+
+
+def cmd_traslado(a):
+    regs = leer()
+    de = resolver(a.de, extra=registrados(regs))
+    hacia = resolver(a.a)
+    if de == hacia:
+        fallar("el traslado va de un puesto a otro distinto.")
+    p = estado(regs)["personal"].get(de)
+    if p is None or p["alta"] is None or p["baja"] is not None or p["traslado"] is not None:
+        fallar("%s no tiene un alta vigente para trasladar." % de)
+    ev = agregar(OrderedDict([("tipo", "traslado"), ("de", de), ("a", hacia),
+                              ("motivo", a.motivo), ("por", resolver(a.por, owner=True))]))
+    print("%s · %s pasa a ser %s. El legajo lo sigue: trabajos, XP, niveles y lecciones."
+          % (ev["id"], de, hacia))
     return 0
 
 
@@ -985,6 +1186,26 @@ def main(argv=None):
     sub.add_parser("agentes", help="los puestos con legajo")
     sub.add_parser("tipos", help="los tipos de tarea")
 
+    s = sub.add_parser("alta", help="abrir el legajo de un puesto nuevo")
+    s.add_argument("--agente", required=True)
+    s.add_argument("--motivo", required=True)
+    s.add_argument("--por", default=OWNER)
+
+    s = sub.add_parser("altas", help="dar de alta toda ficha sin legajo")
+    s.add_argument("--motivo", required=True)
+    s.add_argument("--por", default=OWNER)
+
+    s = sub.add_parser("baja", help="cerrar un legajo; queda como historia")
+    s.add_argument("--agente", required=True)
+    s.add_argument("--motivo", required=True)
+    s.add_argument("--por", default=OWNER)
+
+    s = sub.add_parser("traslado", help="el puesto cambia de nombre o de área")
+    s.add_argument("--de", required=True)
+    s.add_argument("--a", required=True)
+    s.add_argument("--motivo", required=True)
+    s.add_argument("--por", default=OWNER)
+
     a = p.parse_args(argv)
     REGISTRO = a.registro
     if not a.cmd:
@@ -993,7 +1214,8 @@ def main(argv=None):
     return {"firmar": cmd_firmar, "evaluar": cmd_evaluar, "leccion": cmd_leccion,
             "confirmar": cmd_confirmar, "atencion": cmd_atencion, "perfil": cmd_perfil,
             "informe": cmd_informe, "verificar": cmd_verificar, "agentes": cmd_agentes,
-            "tipos": cmd_tipos}[a.cmd](a) or 0
+            "tipos": cmd_tipos, "alta": cmd_alta, "altas": cmd_altas, "baja": cmd_baja,
+            "traslado": cmd_traslado}[a.cmd](a) or 0
 
 
 if __name__ == "__main__":
