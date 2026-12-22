@@ -181,6 +181,8 @@ El trabajo de un proyecto vive en la carpeta del proyecto. `Vaultrum/` no se esc
 
 La carpeta existe si un área efectivamente escribió algo ahí: **nada se pre-crea**.
 
+**Todo puesto nuevo tiene alta antes de su primer trabajo, y todo lo que escribe un agente se firma.** Al contratar un agente se escribe su ficha en `Agentes/` y se le da el alta con `legajo.py alta`: arranca en R1. Al entregar, el puesto que hizo el trabajo firma con `legajo.py`, y el validador que cierra el gate lo evalúa. La firma queda en una línea al pie de la nota, con los agentes que participaron, y en el registro de legajos. Regla completa: `04_IA Operativa/09_Legajos de agentes`.
+
 | Área | Escribe en | |
 |------|-----------|---|
 | Producción | `<Proyecto>/01_Produccion/` | `TL` · `RQ` · `VE` |
